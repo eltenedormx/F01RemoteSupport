@@ -55,7 +55,7 @@ Function Choose
   Pop $Install
   SendMessage $Install ${WM_SETFONT} $2 1
   SetCtlColors $Install 17375B transparent
-  ${NSD_CreateLabel} 17u 70u 92% 25u "Guarda F01 Remote para futuras consultas. Podrás abrirlo desde el menú Inicio de tu usuario."
+  ${NSD_CreateLabel} 17u 70u 92% 25u "Guarda F01 Remote y crea accesos directos en el escritorio y en el menú Inicio."
   Pop $0
   ${NSD_CreateLabel} 4u 108u 96% 26u "Autoriza el acceso solo si solicitaste soporte y verificaste los seis dígitos con tu técnico."
   Pop $0
@@ -81,12 +81,14 @@ Section
   ClearErrors
   SetOutPath "$Root"
   ${If} $Mode == "install"
+    File /oname=f01pro.ico "Remote.ico"
     WriteUninstaller "$INSTDIR\Uninstall.exe"
-    CreateShortcut "$SMPROGRAMS\F01 Remote.lnk" "$INSTDIR\F01RemoteSupport.exe"
+    CreateShortcut "$SMPROGRAMS\F01 Remote.lnk" "$INSTDIR\F01RemoteSupport.exe" "" "$INSTDIR\f01pro.ico" 0
+    CreateShortcut "$DESKTOP\F01 Remote.lnk" "$INSTDIR\F01RemoteSupport.exe" "" "$INSTDIR\f01pro.ico" 0
     WriteRegStr HKCU "${UNKEY}" "DisplayName" "F01 Remote"
     WriteRegStr HKCU "${UNKEY}" "Publisher" "F01"
     WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
-    WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\F01RemoteSupport.exe"
+    WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\f01pro.ico"
     Exec '"$Root\F01RemoteSupport.exe"'
   ${Else}
     DetailPrint "Cierra F01 Remote para terminar."
@@ -99,6 +101,8 @@ Section
 SectionEnd
 Section "Uninstall"
   Delete "$SMPROGRAMS\F01 Remote.lnk"
+  Delete "$DESKTOP\F01 Remote.lnk"
+  Delete "$INSTDIR\f01pro.ico"
   !include "${REMOVE_LIST}"
   Delete "$INSTDIR\Uninstall.exe"
   RMDir "$INSTDIR"
