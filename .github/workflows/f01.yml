@@ -6,7 +6,7 @@ on:
       platform:
         description: Portable Lite packages
         type: choice
-        options: [all, windows, windows-x64, windows-arm64, macos, linux]
+        options: [all, windows, windows-x64, windows-arm64, macos, macos-arm64, linux]
         default: all
       rdp:
         description: Also build the optional RDP client on Linux. Its result never fails the packages.
@@ -108,11 +108,11 @@ jobs:
             build*/CMakeFiles/CMakeConfigureLog.yaml
 
   macos:
-    if: inputs.platform == 'all' || inputs.platform == 'macos'
+    if: inputs.platform == 'all' || startsWith(inputs.platform, 'macos')
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-15-intel]
+        runner: ${{ fromJSON(inputs.platform == 'macos-arm64' && '["macos-26"]' || '["macos-26","macos-15-intel"]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 120
     steps:
