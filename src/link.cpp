@@ -432,6 +432,9 @@ int Link::postInternet(uintptr_t user,quint32 type,const uint8_t *ptr,size_t siz
 void Link::internetEvent(quint32 type,QByteArray data) {
     if (type==7 && data.size()==1) {
         how=data[0]==0?Parting::Ended:data[0]==1?Parting::Returning:Parting::Lost;
+        if (phase==Phase::Live)
+            qCInfo(lcNet).noquote()<<tag()<<"transport close category:"
+                <<(how==Parting::Ended?"peer ended":how==Parting::Returning?"peer restarting":"connection lost");
         routine=how!=Parting::Lost; // The other side closed the session itself.
         return;
     }

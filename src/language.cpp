@@ -10,6 +10,10 @@
 
 namespace flux::Language {
 namespace {
+bool f01Desktop() {
+    return QCoreApplication::organizationName()==QStringLiteral("F01") &&
+           QCoreApplication::applicationName().startsWith(QStringLiteral("F01 Remote Support"));
+}
 QByteArray read(const QString &code) {
     QFile file(":/languages/"+code+".txt");
     return file.open(QIODevice::ReadOnly)?file.readAll():QByteArray();
@@ -18,6 +22,7 @@ QByteArray read(const QString &code) {
 class Words final : public QTranslator {
 public:
     bool load(const QString &code) {
+        f01=f01Desktop();
         english=read("en");other=read(code);
         words.reserve(english.count('\n'));
         QByteArrayView from(english),to(other);
@@ -33,12 +38,20 @@ public:
         QByteArray lines;
         if (key.contains('\n')) key=lines=key.toByteArray().replace('\n',"\\n");
         const auto found=words.constFind(key);
-        if (found==words.cend()) return {};
-        auto result=QString::fromUtf8(*found);
+        // Apply the display name after lookup. Keys, legal notices, paths and
+        // computer names supplied later through QString::arg stay unchanged.
+        const bool rename=f01 && key.contains("FluxDesk") &&
+            !key.contains("authors") && !key.contains("modified version") &&
+            !key.contains("license") && !key.contains("Downloads >") &&
+            !key.contains("printer called") && !key.contains("://");
+        if (found==words.cend() && !rename) return {};
+        auto result=QString::fromUtf8(found==words.cend()?key:*found);
+        if (rename) result.replace(QStringLiteral("FluxDesk"),QStringLiteral("F01 Remote"));
         if (result.contains('\\')) result.replace("\\n","\n");
         return result;
     }
 private:
+    bool f01=false;
     static QByteArrayView line(QByteArrayView &rest) {
         const auto end=rest.indexOf('\n');
         const auto result=end<0?rest:rest.first(end);
@@ -107,7 +120,7 @@ bool joined() {return QStringList{"ar","bn","hi","th","ur"}.contains(inUse);}
 bool use(const QString &code) {
     delete std::exchange(active,nullptr);
     inUse="en";
-    if (code!="en") {
+    if (code!="en" || f01Desktop()) {
         auto words=std::make_unique<Words>();
         if (!words->load(code) || !QCoreApplication::installTranslator(words.get())) return false;
         active=words.release();inUse=code;

@@ -51,4 +51,12 @@ int main(int argc,char **argv) {
     }
     check(Language::use("en") && tr("Settings")=="Settings","English did not come back");
     check(!Language::use("xx") && Language::current()=="en","A language that does not exist loaded");
+    QCoreApplication::setOrganizationName("F01");
+    QCoreApplication::setApplicationName("F01 Remote Support Lite");
+    for (const auto &code:QStringList{"en","es"}) {
+        check(Language::use(code),"F01 language missing");
+        const auto title=tr("FluxDesk  /  Session %1  /  %2  ·  %3 × %4  ·  %5");
+        check(title.startsWith("F01 Remote  /") && title.contains("%5"),"Wrong remote session title");
+        check(tr("%1 is a modified version of FluxDesk.").contains("FluxDesk"),"Missing legal attribution");
+    }
 }

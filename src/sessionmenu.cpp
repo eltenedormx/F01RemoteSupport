@@ -26,7 +26,7 @@ public:
         setFixedSize(28,28);move(8,8);
     }
     void paintEvent(QPaintEvent *) override {
-        static const auto tile=ui::appTile(96);
+        static const auto tile=brand::branded ? mark().pixmap(96,96).toImage() : ui::appTile(96);
         QPainter p(this);p.setRenderHint(QPainter::SmoothPixmapTransform);
         p.setRenderHint(QPainter::Antialiasing);
         p.setOpacity(underMouse() || isDown() || isChecked() ? 1. : .52);
