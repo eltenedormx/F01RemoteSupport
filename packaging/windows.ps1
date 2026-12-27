@@ -65,6 +65,9 @@ if (!$PackageOnly) {
     }
     if ($LASTEXITCODE) { throw 'Tests failed' }
 }
+# CMake writes brand/program on the first build. Refresh before staging.
+$target=Get-FluxWindowsTarget $Lite.IsPresent
+$edition=$target.Name
 # Keep earlier portable installs usable while building the next release.
 $version=(Get-Item -LiteralPath "$build\$($target.Program).exe").VersionInfo.ProductVersion
 if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Build a versioned FluxDesk executable before packaging.' }

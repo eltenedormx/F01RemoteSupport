@@ -1,0 +1,8 @@
+{
+  "name": "F01 Remote Support",
+  "organization": "F01",
+  "id": "com.f01mx.RemoteSupport",
+  "fileName": "F01RemoteSupport",
+  "accent": "#234877",
+  "icon": "icon.png"
+}
