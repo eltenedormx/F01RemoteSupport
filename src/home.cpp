@@ -174,8 +174,13 @@ static QPixmap sidebarLogo(bool compact) {
         // A renamed build shows its own icon and name, never the FluxDesk logo.
         const int side=compact?22:28;
         QFont f=QApplication::font();f.setPixelSize(compact?15:18);f.setWeight(QFont::Bold);
+        // Reserve the edition badge and row spacing in both sidebar layouts.
+        const auto title=product==QStringLiteral("F01 Remote Support") ? QStringLiteral("F01 Remote") : product;
+        const int room=compact?66:92;
+        while (f.pixelSize()>9 && QFontMetrics(f).horizontalAdvance(title)>room)
+            f.setPixelSize(f.pixelSize()-1);
         const QFontMetrics metrics(f);
-        const auto name=metrics.elidedText(product,Qt::ElideRight,compact?96:132);
+        const auto name=metrics.elidedText(title,Qt::ElideRight,room);
         const int width=side+8+metrics.horizontalAdvance(name);
         QPixmap pm(width*3,side*3);pm.fill(Qt::transparent);pm.setDevicePixelRatio(3);
         QPainter p(&pm);p.setRenderHint(QPainter::Antialiasing);
