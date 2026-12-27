@@ -209,9 +209,7 @@ QFrame *Home::sidebar() {
     identity->addWidget(label(tr("LITE"),"edition"),0,Qt::AlignVCenter);
 #endif
     identity->addStretch();
-    if (!brand::isF01()) {
-        auto *by=maker();by->setContentsMargins(6,0,0,0);v->addSpacing(1);v->addWidget(by);
-    }
+    auto *by=maker();by->setContentsMargins(6,0,0,0);v->addSpacing(1);v->addWidget(by);
     auto *group=new QButtonGroup(this);
     auto nav=[&](QString title,Icon glyph,QString id) {
         auto *b=action(title,glyph,id,Tone::Side);
