@@ -1,12 +1,20 @@
 ﻿Unicode true
 RequestExecutionLevel user
+!define MUI_ICON "Remote.ico"
+!define MUI_UNICON "Remote.ico"
+!define MUI_INSTFILESPAGE_PROGRESSBAR "smooth"
 !include "MUI2.nsh"
 !include "nsDialogs.nsh"
 Name "F01 Remote"
 Caption "F01 Remote"
 OutFile "${OUTPUT}"
-Icon "Remote.ico"
-UninstallIcon "Remote.ico"
+!getdllversion "${PAYLOAD}\F01RemoteSupport.exe" F01VER
+VIProductVersion "${F01VER1}.${F01VER2}.${F01VER3}.${F01VER4}"
+VIAddVersionKey "ProductName" "F01 Remote"
+VIAddVersionKey "CompanyName" "F01"
+VIAddVersionKey "FileDescription" "F01 Remote · Asistencia remota"
+VIAddVersionKey "FileVersion" "${F01VER1}.${F01VER2}.${F01VER3}"
+VIAddVersionKey "LegalCopyright" "F01 · Ver LICENSE y NOTICE"
 BrandingText "F01  ·  f01mx.com"
 SetCompressor /SOLID zlib
 InstallDir "$LOCALAPPDATA\Programs\F01RemoteSupport"
@@ -27,24 +35,31 @@ Function .onInit
   StrCpy $Mode "once"
 FunctionEnd
 Function Choose
+  !insertmacro MUI_HEADER_TEXT "F01 Remote" "Elige cómo recibir soporte remoto."
+  GetDlgItem $1 $HWNDPARENT 1
+  SendMessage $1 ${WM_SETTEXT} 0 "STR:Continuar"
   nsDialogs::Create 1018
   Pop $0
   ${If} $0 == error
     Abort
   ${EndIf}
-  ${NSD_CreateLabel} 0 0 100% 18u "¿Cómo quieres usar F01 Remote?"
-  Pop $0
-  ${NSD_CreateRadioButton} 0 22u 100% 14u "Usar una vez"
+  CreateFont $2 "Segoe UI" 10 700
+  ${NSD_CreateRadioButton} 4u 4u 96% 17u "Usar una vez"
   Pop $Once
+  SendMessage $Once ${WM_SETFONT} $2 1
+  SetCtlColors $Once 17375B transparent
   ${NSD_Check} $Once
-  ${NSD_CreateLabel} 12u 38u 96% 24u "Abre el programa sin instalarlo. Cierra la aplicación al terminar el soporte."
+  ${NSD_CreateLabel} 17u 23u 92% 24u "Abre F01 Remote sin instalarlo. Al terminar el soporte, cierra la aplicación."
   Pop $0
-  ${NSD_CreateRadioButton} 0 65u 100% 14u "Instalar para este usuario"
+  ${NSD_CreateRadioButton} 4u 51u 96% 17u "Instalar en este equipo"
   Pop $Install
-  ${NSD_CreateLabel} 12u 81u 96% 24u "Agrega un acceso al menú Inicio. Podrás desinstalarlo desde Aplicaciones."
+  SendMessage $Install ${WM_SETFONT} $2 1
+  SetCtlColors $Install 17375B transparent
+  ${NSD_CreateLabel} 17u 70u 92% 25u "Guarda F01 Remote para futuras consultas. Podrás abrirlo desde el menú Inicio de tu usuario."
   Pop $0
-  ${NSD_CreateLabel} 0 111u 100% 26u "Permite el acceso solo si solicitaste soporte y verificaste el código con tu técnico."
+  ${NSD_CreateLabel} 4u 108u 96% 26u "Autoriza el acceso solo si solicitaste soporte y verificaste los seis dígitos con tu técnico."
   Pop $0
+  SetCtlColors $0 234877 transparent
   nsDialogs::Show
 FunctionEnd
 Function Leave
