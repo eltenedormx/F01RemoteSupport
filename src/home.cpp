@@ -175,7 +175,7 @@ static QPixmap sidebarLogo(bool compact) {
         const int side=compact?22:28;
         QFont f=QApplication::font();f.setPixelSize(compact?15:18);f.setWeight(QFont::Bold);
         // Reserve the edition badge and row spacing in both sidebar layouts.
-        const auto title=product==QStringLiteral("F01 Remote Support") ? QStringLiteral("F01 Remote") : product;
+        const auto title=brand::isF01() ? QStringLiteral("F01 Remote") : product;
         const int room=compact?66:92;
         while (f.pixelSize()>9 && QFontMetrics(f).horizontalAdvance(title)>room)
             f.setPixelSize(f.pixelSize()-1);
@@ -209,7 +209,9 @@ QFrame *Home::sidebar() {
     identity->addWidget(label(tr("LITE"),"edition"),0,Qt::AlignVCenter);
 #endif
     identity->addStretch();
-    auto *by=maker();by->setContentsMargins(6,0,0,0);v->addSpacing(1);v->addWidget(by);
+    if (!brand::isF01()) {
+        auto *by=maker();by->setContentsMargins(6,0,0,0);v->addSpacing(1);v->addWidget(by);
+    }
     auto *group=new QButtonGroup(this);
     auto nav=[&](QString title,Icon glyph,QString id) {
         auto *b=action(title,glyph,id,Tone::Side);
