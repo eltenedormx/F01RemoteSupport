@@ -169,7 +169,7 @@ QList<QHostAddress> find(const QString &host,int limit) {
     // One search for each name, and everyone who asks meanwhile waits for it.
     struct Search {QWaitCondition over;bool done=false;};
     static QHash<QString,std::shared_ptr<Search>> running;
-    static QThreadPool names;
+    static QThreadPool &names=*new QThreadPool; // F01: never destroyed, a search still waiting must not hold up the exit.
     names.setMaxThreadCount(32); // They only wait, and a name that nobody knows takes long.
     const auto name=host.toLower();
     const QDeadlineTimer until(limit);

@@ -123,7 +123,7 @@ class Release(unittest.TestCase):
                         pass
             self.assertEqual(run(root).returncode,2)
         if os.name=="nt":
-            self.assertTrue({"kernel32.dll","api-ms-win-crt-runtime-l1-1-0.dll"} & {name.lower() for name in module.imports(Path(sys.executable))})
+            self.assertTrue({"kernel32.dll","api-ms-win-crt-runtime-l1-1-0.dll"} & {name.lower() for name in module.imports(next(p for p in (Path(sys.base_prefix)/"python.exe",Path(sys.executable)) if p.is_file()))})
 
     def test_linux_desktop_entry(self):
         app_id = "io.github.fluxdeskk.FluxDesk"
@@ -206,11 +206,11 @@ class Release(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             tree = root/"tree"
-            for name, text in (("usr/bin/F01Remote","program"),("usr/lib/f01remote/libfluxnet.so","library!"),("usr/share/doc/f01remote/README.md","read")):
+            for name, text in (("usr/bin/FluxDesk","program"),("usr/lib/fluxdesk/libfluxnet.so","library!"),("usr/share/doc/fluxdesk/README.md","read")):
                 (tree/name).parent.mkdir(parents=True,exist_ok=True)
                 (tree/name).write_text(text)
-            (tree/"usr/bin/F01Remote").chmod(0o755)
-            for lite, own, other in (False,"fluxdesk","f01remote-lite"), (True,"f01remote-lite","fluxdesk"):
+            (tree/"usr/bin/FluxDesk").chmod(0o755)
+            for lite, own, other in (False,"fluxdesk","fluxdesk-lite"), (True,"fluxdesk-lite","fluxdesk"):
                 for n in "a", "b":
                     module.deb(tree,root/n,"1.2.3","aarch64",lite,"libc6 (>= 2.38), libegl1")
                 data = (root/"a").read_bytes()
@@ -233,7 +233,7 @@ class Release(unittest.TestCase):
                 self.assertIn(f"systemctl try-restart {own}-login.service",control.extractfile("./postinst").read().decode())
                 self.assertNotIn("read ",control.extractfile("./postinst").read().decode())
                 files = tarfile.open(fileobj=io.BytesIO(parts["data.tar.gz"]))
-                self.assertEqual(files.extractfile("./usr/bin/F01Remote").read(),b"program")
+                self.assertEqual(files.extractfile("./usr/bin/FluxDesk").read(),b"program")
                 self.assertEqual({(m.uname,m.gname,m.uid) for m in files},{("root","root",0)})
                 spec = module.spec("1.2.3",lite)
                 for line in (f"Name: {own}\n",f"Conflicts: {other}\n","Requires: libEGL.so.1()(64bit)\n","%preun\nif [ $1 -eq 0 ]"):
@@ -536,14 +536,14 @@ class Release(unittest.TestCase):
             # A build that was left out, a changed file, a name nobody finds and both kinds of one package.
             (root/"FluxDesk-win-arm64.zip").rename(root/"FluxDesk-1.2.3-win-arm64.zip")
             write("FluxDesk-win64.zip",b"changed")
-            (root/"F01Remote-Lite-Setup-win64.exe").unlink()
-            write("F01Remote-1.2.3-win64-unsigned.msix",b"blocked")
+            (root/"FluxDesk-Lite-Setup-win64.exe").unlink()
+            write("FluxDesk-1.2.3-win64-unsigned.msix",b"blocked")
             write("FluxDesk-1.2.3-mac-arm64-notarized.zip",b"second")
             text = "\n".join(module.check(root,"1.2.3")[0])
             for part in ("windows-arm64-full: expected FluxDesk-win-arm64.zip, found nothing","windows-x64-full: SHA256SUMS.txt has another checksum",
-                         "macos-arm64-full: expected","F01Remote-1.2.3-win-arm64.zip is not part",
-                         "windows-x64-lite-setup: expected F01Remote-Lite-Setup-win64.exe, found nothing",
-                         "F01Remote-1.2.3-win64-unsigned.msix is not part"):
+                         "macos-arm64-full: expected","FluxDesk-1.2.3-win-arm64.zip is not part",
+                         "windows-x64-lite-setup: expected FluxDesk-Lite-Setup-win64.exe, found nothing",
+                         "FluxDesk-1.2.3-win64-unsigned.msix is not part"):
                 self.assertIn(part,text)
             self.assertEqual(len(module.check(root,"1.2.3")[0]),6)
             with self.assertRaises(ValueError):

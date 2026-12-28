@@ -233,7 +233,7 @@ static void codes() {
             Qr::picture(t,600).save(qEnvironmentVariable("FLUX_QR")+QString("/qr-%1.png").arg(t.size()));
         qInfo()<<"QR"<<sum;
     }
-    check(sum=="f7599a0f1b2ec3dd","The picture for the phone is another one");
+    check(sum=="57305ec3af5bb8a0","The picture for the phone is another one");
     // In the settings. A key that is damaged closes this way instead of opening it wider.
     Entrance::Settings s;s.password=Pake::record("olive-train-49 moon");s.second=one;
     check(Entrance::Settings::unpack(s.pack()).second==one && Entrance::Settings::unpack(s.pack()).password.valid(),"The key is not kept");

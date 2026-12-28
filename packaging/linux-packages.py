@@ -36,7 +36,7 @@ RPM_WISHES = ("polkit","qt6-qtwayland","pipewire","xdg-desktop-portal","libei.so
 
 def names(lite):
     """The package, the other edition and the service before sign-in that src/loginlinux.cpp writes."""
-    return ("f01remote-lite","fluxdesk","f01remote-lite-login.service") if lite else ("fluxdesk","f01remote-lite","f01remote-login.service")
+    return ("fluxdesk-lite","fluxdesk","fluxdesk-lite-login.service") if lite else ("fluxdesk","fluxdesk-lite","fluxdesk-login.service")
 
 
 def restart(service):
@@ -44,12 +44,12 @@ def restart(service):
     return f"if [ -d /run/systemd/system ]; then systemctl try-restart {service} >/dev/null 2>&1 || true; fi\n"
 
 
-REMOVE = "/usr/bin/F01Remote --remove-setup >/dev/null 2>&1 </dev/null || true\n"
+REMOVE = "/usr/bin/FluxDesk --remove-setup >/dev/null 2>&1 </dev/null || true\n"
 
 
 def leftovers(lite):
-    app = "F01Remote Lite" if lite else "F01Remote"
-    return f'rm -rf /var/lib/{names(lite)[0]}\nrm -f "/etc/xdg/F01Remote/{app}.conf"\nrmdir /etc/xdg/F01Remote 2>/dev/null || true\n'
+    app = "FluxDesk Lite" if lite else "FluxDesk"
+    return f'rm -rf /var/lib/{names(lite)[0]}\nrm -f "/etc/xdg/FluxDesk/{app}.conf"\nrmdir /etc/xdg/FluxDesk 2>/dev/null || true\n'
 
 
 def scripts(lite):
@@ -157,8 +157,8 @@ if __name__ == "__main__":
     parser.add_argument("--lite",action="store_true")
     parser.add_argument("--depends",help="deb: the packages of the linked libraries, instead of asking dpkg-shlibdeps")
     args = parser.parse_args()
-    if not re.fullmatch(r"\d+\.\d+\.\d+",args.version) or not (args.tree/"usr/bin/F01Remote").is_file():
-        parser.error("Name a version such as 1.0.2 and a tree with usr/bin/F01Remote.")
+    if not re.fullmatch(r"\d+\.\d+\.\d+",args.version) or not (args.tree/"usr/bin/FluxDesk").is_file():
+        parser.error("Name a version such as 1.0.2 and a tree with usr/bin/FluxDesk.")
     if args.kind=="deb":
         print("Depends: "+", ".join(deb(args.tree,args.output,args.version,args.cpu,args.lite,args.depends)))
     else:

@@ -32,6 +32,7 @@ def contents():
                           "guides/desktop.md", "guides/tailscale.md", "guides/distribution.md"]),
         Path(".github/actionlint.yaml"), *selected(".github/workflows", "*.yml"),
         *selected("src", "*.cpp *.mm *.h *.h.in *.qrc assets/*.png assets/*.qss assets/fonts/*.ttf languages/*.txt languages/*.qrc"),
+        *selected("f01", "*.md *.ico *.nsi *.json *.py *.png"),
         *selected("docs", "*.svg *.gif buttons/*.svg icons/*.svg readme/*.md"),
         *selected("lib/weave", "CMakeLists.txt *.cpp *.h *.md"),
         *selected("lib/hand", "*.cpp *.h *.inc *.md"),
