@@ -225,7 +225,7 @@ QString placeOf(const QString &event) {return QFileInfo("/sys/class/input/"+even
 bool ofViewers(const QString &event,const char *name) {
     // A keyboard can call itself what it likes, but not where the kernel has it.
     const auto at=placeOf(event);
-    return at.contains("/vhci_hcd") || (!qstrncmp(name,"F01Remote ",9) && at.contains("/devices/virtual/input/"));
+    return at.contains("/vhci_hcd") || (!qstrncmp(name,"F01Remote ",10) && at.contains("/devices/virtual/input/"));
 }
 bool evdevPossible() {
     const auto names=events();

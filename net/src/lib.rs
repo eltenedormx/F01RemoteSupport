@@ -57,7 +57,7 @@ const WRONG_TOKEN: &[u8] = b"invalid invitation";
 /// Shown instead of an invitation, to ask whether this viewer would be let in.
 /// Older hosts turn it away with the reason above. Newer ones answer with a byte
 /// for each question and keep the connection, so that a session can start on it.
-const WAITING: &[u8; 16] = b"f01remote/waiting";
+const WAITING: &[u8; 16] = b"f01remote/queue!";
 /// How long such a viewer may stay without another question, and how many may.
 /// The list of saved computers asks every 20 seconds.
 const REST: Duration = Duration::from_secs(if cfg!(test) { 3 } else { 35 });
