@@ -516,7 +516,7 @@ class Release(unittest.TestCase):
                 write(name.replace("{version}","1.2.3"),name.encode())
             for name in form["others"][1:]:
                 write(name.replace("{version}","1.2.3"),b"other")
-            write("FluxDesk-1.2.3-linux-x86_64.flatpak.sha256",b"sum")
+            write("F01Remote-1.2.3-linux-x86_64.flatpak.sha256",b"sum")
             sums()
             problems, chosen = module.check(root,"1.2.3")
             self.assertEqual((problems,len(chosen)),([],32))
@@ -534,16 +534,16 @@ class Release(unittest.TestCase):
             (root/"SHA256SUMS.txt.asc").unlink()
             sums()
             # A build that was left out, a changed file, a name nobody finds and both kinds of one package.
-            (root/"FluxDesk-win-arm64.zip").rename(root/"FluxDesk-1.2.3-win-arm64.zip")
-            write("FluxDesk-win64.zip",b"changed")
-            (root/"FluxDesk-Lite-Setup-win64.exe").unlink()
-            write("FluxDesk-1.2.3-win64-unsigned.msix",b"blocked")
-            write("FluxDesk-1.2.3-mac-arm64-notarized.zip",b"second")
+            (root/"F01Remote-win-arm64.zip").rename(root/"F01Remote-1.2.3-win-arm64.zip")
+            write("F01Remote-win64.zip",b"changed")
+            (root/"F01Remote-Lite-Setup-win64.exe").unlink()
+            write("F01Remote-1.2.3-win64-unsigned.msix",b"blocked")
+            write("F01Remote-1.2.3-mac-arm64-notarized.zip",b"second")
             text = "\n".join(module.check(root,"1.2.3")[0])
-            for part in ("windows-arm64-full: expected FluxDesk-win-arm64.zip, found nothing","windows-x64-full: SHA256SUMS.txt has another checksum",
-                         "macos-arm64-full: expected","FluxDesk-1.2.3-win-arm64.zip is not part",
-                         "windows-x64-lite-setup: expected FluxDesk-Lite-Setup-win64.exe, found nothing",
-                         "FluxDesk-1.2.3-win64-unsigned.msix is not part"):
+            for part in ("windows-arm64-full: expected F01Remote-win-arm64.zip, found nothing","windows-x64-full: SHA256SUMS.txt has another checksum",
+                         "macos-arm64-full: expected","F01Remote-1.2.3-win-arm64.zip is not part",
+                         "windows-x64-lite-setup: expected F01Remote-Lite-Setup-win64.exe, found nothing",
+                         "F01Remote-1.2.3-win64-unsigned.msix is not part"):
                 self.assertIn(part,text)
             self.assertEqual(len(module.check(root,"1.2.3")[0]),6)
             with self.assertRaises(ValueError):

@@ -5,7 +5,7 @@
 Every package must be there under its name, listed in SHA256SUMS.txt with the
 right checksum, and nothing may be there that the format does not know. Installers
 count as much as the other packages. The app and the website find a package only by its name.
-With --signed, as for the releases of FluxDesk itself, the list of checksums must be
+With --signed, as for the releases of F01Remote itself, the list of checksums must be
 signed and the Mac apps notarized, because the release notes say so.
 """
 import argparse

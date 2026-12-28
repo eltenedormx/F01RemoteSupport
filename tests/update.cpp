@@ -199,7 +199,7 @@ void versions() {
         const bool flatpak=part[2]=="flatpak";
         QStringList names;
         for (const auto &name:format.value(key).toArray()) names<<name.toString().replace("{version}","1.2.3");
-        const Update::Build build{"FluxDesk",flatpak?"flatpak":part[0]=="macos"?"mac":part[0],part[1]=="x64"?"x86_64":part[1],part[2]=="lite",false};
+        const Update::Build build{"F01Remote",flatpak?"flatpak":part[0]=="macos"?"mac":part[0],part[1]=="x64"?"x86_64":part[1],part[2]=="lite",false};
         check(build.packages("1.2.3")==names,"the app looks for "+build.packages("1.2.3").join(", ")+" as "+key);
     }
     // The installers that a copy looks for by itself. deb and rpm packages belong to the system.
