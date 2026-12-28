@@ -170,6 +170,9 @@ bool Recorder::open(const Picture &first) {
     for (const auto k:kinds) for (bool once=true;;once=false) {
         auto path=wanted;
         if (k!=plan.kind) path=QFileInfo(wanted).dir().filePath(QFileInfo(wanted).completeBaseName()+"."+MovieFile::suffix(k));
+        // F01: two recorders starting together must not take the same name. Held until the file exists.
+        static std::mutex naming;
+        const std::lock_guard one(naming);
         path=Recordings::numbered(path);
         file=MovieFile::make(k);
         const auto size=plan.pictures?MovieFile::fitting(k,display):QSize();

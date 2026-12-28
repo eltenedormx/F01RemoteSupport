@@ -4,6 +4,11 @@ F01Remote es una versión modificada de FluxDesk. Se conservan LICENSE, NOTICE, 
 
 ## Diciembre de 2026
 
+### FluxDesk 1.0.2
+- Dos grabaciones que empiezan a la vez ya no usan el mismo nombre de archivo (una sobrescribía a la otra).
+- El programa ya no se queda abierto mientras falta responder una búsqueda de nombre en la red.
+- La compilación de Windows necesita zlib.
+
 ### Audio, video y HDR
 - Cancelación de eco más ligera: cálculos vectorizados en x64 y sin valores subnormales.
 - Quick Sync: tope de bits para imágenes pequeñas, búfer mayor a muchos cuadros por segundo y sin filtro de bloques por encima de Full HD.
