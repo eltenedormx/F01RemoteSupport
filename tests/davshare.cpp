@@ -555,7 +555,7 @@ int main(int argc,char **argv) {
         {
             DriveShare flooded(root,false);
             // Keep the reply queue saturated even on slow test machines.
-            flooded.setRate(1);
+            flooded.setPace({1,8,16});
             std::vector<QByteArray> sent;
             QString why;
             QObject::connect(&flooded,&DriveShare::send,&flooded,[&](QByteArray m){sent.push_back(m);});
