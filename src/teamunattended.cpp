@@ -434,7 +434,7 @@ void Workspace::unattended() {
         control->setEnabled(team->rules()["allow"].toInt()&32);control->setChecked(control->isEnabled() && consent && consent->control);
         if (!control->isEnabled()) control->setToolTip(tr("The team policy allows viewing only."));
         fieldsLayout->addRow(QString(),control);
-        v->addWidget(note(tr("While FluxDesk is open and signed in here, the people you choose can connect without asking. "
+        v->addWidget(note(tr("While F01Remote is open and signed in here, the people you choose can connect without asking. "
                           "Named people must also be in a chosen group. A notice names whoever is connected and can end the visit. "
                           "Turning this off ends a visit in progress at once.")));
         auto *row=new QHBoxLayout;v->addLayout(row);
@@ -453,7 +453,7 @@ void Workspace::unattended() {
             if (!why.isEmpty()) return state->setText(why);
             state->setText(tr("Saving…"));
             client->allow(next,[w=QPointer<Workspace>(this),state](QString error){
-                if (w) state->setText(error.isEmpty()?tr("On. The workspace lists this computer while FluxDesk is open and signed in."):error);
+                if (w) state->setText(error.isEmpty()?tr("On. The workspace lists this computer while F01Remote is open and signed in."):error);
             });
         },"primary");
         form->setEnabled(allow->isChecked());save->setEnabled(allow->isChecked());

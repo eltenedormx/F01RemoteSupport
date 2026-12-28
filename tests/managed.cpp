@@ -156,7 +156,7 @@ int main(int argc,char **argv) {
     QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);
     QTemporaryDir temp;
     if (!temp.isValid()) return 2;
-    app.setOrganizationName("FluxDesk");app.setApplicationName("ProfileTests");
+    app.setOrganizationName("F01Remote");app.setApplicationName("ProfileTests");
     QSettings::setDefaultFormat(QSettings::IniFormat);QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
     qunsetenv("FLUXDESK_RELAY_URL");qunsetenv("FLUXDESK_PUBLIC_RELAYS");
     styleApp();

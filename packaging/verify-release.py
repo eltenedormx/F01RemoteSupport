@@ -97,10 +97,10 @@ def verify(path):
             for name in expected:
                 assert checksum(archive.read(name)) == checksum((base/name.removeprefix(prefix)).read_bytes()), name
             build = build_dir(edition)
-            for name in ("FluxDesk.exe","FluxPath.exe","FluxScreen.exe","FluxService.exe","fluxnet.dll"):
+            for name in ("FluxDesk.exe","F01RemotePath.exe","F01RemoteScreen.exe","F01RemoteService.exe","F01RemoteNet.dll"):
                 assert archive.read(prefix+name) == (build/name).read_bytes()
             # Both run as administrator, so the application only starts the ones it was built with.
-            for name in ("FluxScreen.exe","FluxService.exe"):
+            for name in ("F01RemoteScreen.exe","F01RemoteService.exe"):
                 assert hashlib.sha256(archive.read(prefix+name)).hexdigest().encode() in archive.read(prefix+"FluxDesk.exe")
             for name in ("licenses/VirtualDisplayDriver.txt","licenses/ViGEmBus.txt","platforms/qwindows.dll","tls/qopensslbackend.dll","Qt6Widgets.dll","Qt6PrintSupport.dll",
                          "Qt6Concurrent.dll","Qt6Multimedia.dll","multimedia/windowsmediaplugin.dll","imageformats/qjpeg.dll",
@@ -165,7 +165,7 @@ def include_platform_package(name):
 def record_comparison(path):
     data = json.loads(path.read_bytes())
     expected = {f"{build}/{name}": checksum((Path(build)/name).read_bytes()).lower()
-                for build in ("build","build-lite") for name in ("FluxDesk.exe","FluxPath.exe","FluxScreen.exe","FluxService.exe","fluxnet.dll")}
+                for build in ("build","build-lite") for name in ("FluxDesk.exe","F01RemotePath.exe","F01RemoteScreen.exe","F01RemoteService.exe","F01RemoteNet.dll")}
     if (data["source"] != checksums["FluxDesk-source.zip"].lower() or data["mismatches"] != []
             or data["first"] != expected or data["second"] != expected):
         raise ValueError("Rebuild results do not match the packaged source and binaries.")

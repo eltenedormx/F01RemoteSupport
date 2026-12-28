@@ -111,7 +111,7 @@ static int checkSizes(const QString &only) {
 int main(int argc,char **argv) {
     qputenv("FLUXDESK_RELAY_ONLY","1");
     QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("FluxDesk");app.setApplicationVersion(FLUX_VERSION);
+    app.setOrganizationName("F01Remote");app.setApplicationName("F01Remote");app.setApplicationVersion(FLUX_VERSION);
     const QString folder=app.arguments().value(1,"gallery"),only=app.arguments().value(2);
     if (folder!="--check") QDir().mkpath(folder);
     QTemporaryDir scratch;

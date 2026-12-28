@@ -47,20 +47,20 @@ extern "C" {
 // message. Further lines of a message are indented. A message that comes again
 // right away is counted instead of written again.
 namespace flux {
-Q_LOGGING_CATEGORY(lcApp,"flux.app",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcSession,"flux.session",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcNet,"flux.net",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcCapture,"flux.capture",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcVideo,"flux.video",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcAudio,"flux.audio",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcInput,"flux.input",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcFiles,"flux.files",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcPrint,"flux.print",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcUsb,"flux.usb",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcRecording,"flux.recording",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcTeam,"flux.team",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcAccess,"flux.access",QtInfoMsg)
-Q_LOGGING_CATEGORY(lcRemote,"flux.remote",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcApp,"f01remote.app",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcSession,"f01remote.session",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcNet,"f01remote.net",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcCapture,"f01remote.capture",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcVideo,"f01remote.video",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcAudio,"f01remote.audio",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcInput,"f01remote.input",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcFiles,"f01remote.files",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcPrint,"f01remote.print",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcUsb,"f01remote.usb",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcRecording,"f01remote.recording",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcTeam,"f01remote.team",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcAccess,"f01remote.access",QtInfoMsg)
+Q_LOGGING_CATEGORY(lcRemote,"f01remote.remote",QtInfoMsg)
 
 namespace {
 // A file holds up to 4 MiB, and the four before it stay as name.1.log to
@@ -233,7 +233,7 @@ void handle(QtMsgType type,const QMessageLogContext &context,const QString &mess
     if (problem && context.file && context.line)
         text+=" ("+QFileInfo(QString::fromUtf8(context.file)).fileName().toUtf8()+':'+QByteArray::number(context.line)+')';
     const auto now=QDateTime::currentDateTime();
-    const auto head=QByteArray(severity(type))+' '+category.leftJustified(14)+" ["+threadName()+"] ";
+    const auto head=QByteArray(severity(type))+' '+category.leftJustified(19)+" ["+threadName()+"] ";
     {
         const std::lock_guard guard(s.lock);
         const auto ms=now.toMSecsSinceEpoch();
@@ -302,7 +302,7 @@ void crashLine(const char *what,const char *label=nullptr,quint64 code=0,const c
     line.number(quint64(rest/3600000),2);line.add(":");line.number(quint64(rest/60000%60),2);line.add(":");
     line.number(quint64(rest/1000%60),2);line.add(".");line.number(quint64(rest%1000),3);
     line.add(offset<0?" -":" +");line.number(quint64(qAbs(offset)/3600),2);line.add(":");line.number(quint64(qAbs(offset)/60%60),2);
-    line.add(" FATAL flux.app       [crash] ");
+    line.add(" FATAL f01remote.app       [crash] ");
     line.add(what);
     if (label) {line.add(label);line.number(code,8,16);}
     if (module) {line.add(" in ");line.add(module);line.add("+0x");line.number(position,1,16);}
@@ -508,7 +508,7 @@ void start(Role role) {
         QLocale::system().name(),QString::fromUtf8(QTimeZone::systemTimeZoneId()));
     if (!problem.isEmpty()) qCWarning(lcApp).noquote()<<problem<<"Messages go to the console only.";
     else if (!s.console) qCInfo(lcApp).noquote()<<"Log:"<<QDir::toNativeSeparators(s.path)
-        <<"Info and above. QT_LOGGING_RULES=\"flux.*.debug=true\" adds details.";
+        <<"Info and above. QT_LOGGING_RULES=\"f01remote.*.debug=true\" adds details.";
 }
 void environment() {
     auto *app=QCoreApplication::instance();

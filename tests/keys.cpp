@@ -486,7 +486,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("KeysTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("KeysTest");
     try {
         viewer();
 #ifdef __APPLE__

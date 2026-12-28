@@ -53,7 +53,7 @@ QList<DWORD> processes(const wchar_t *program) {
     QList<DWORD> list;
     auto all=CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0);
     PROCESSENTRY32W entry{sizeof(entry)};
-    const auto folder=QDir::toNativeSeparators(qEnvironmentVariable("ProgramFiles")+"/FluxDesk Service/").toLower();
+    const auto folder=QDir::toNativeSeparators(qEnvironmentVariable("ProgramFiles")+"/F01Remote Service/").toLower();
     for (BOOL more=Process32FirstW(all,&entry);more;more=Process32NextW(all,&entry)) {
         if (_wcsicmp(entry.szExeFile,program)) continue;
         auto process=OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION,FALSE,entry.th32ProcessID);
@@ -102,7 +102,7 @@ struct Visit {
     ~Visit() {link.stop();}
 };
 int service(const wchar_t *action) {
-    const auto line=QString("sc.exe %1 FluxDeskHost >nul").arg(QString::fromWCharArray(action));
+    const auto line=QString("sc.exe %1 F01RemoteHost >nul").arg(QString::fromWCharArray(action));
     return system(line.toLocal8Bit().constData());
 }
 // What the cover does with input. Physical keys cannot be pressed by a test, so
@@ -154,7 +154,7 @@ void coverSignals() {
         auto cover=coverDisplays("Laptop",[&](Cover::Event e){std::lock_guard lock(mutex);told.append(e);});
         service.join();CloseHandle(pipe);
         check(token.size()==32,"the service was asked for something else");
-        const auto open=[&](const wchar_t *name){return OpenEventW(EVENT_ALL_ACCESS,FALSE,(L"Local\\FluxDesk.Curtain."+token+name).c_str());};
+        const auto open=[&](const wchar_t *name){return OpenEventW(EVENT_ALL_ACCESS,FALSE,(L"Local\\F01Remote.Curtain."+token+name).c_str());};
         const auto set=[](HANDLE event){return WaitForSingleObject(event,0)==WAIT_OBJECT_0;};
         const HANDLE lift=open(L".lift"),lock=open(L".lock"),up=open(L".up"),signIn=open(L".signin"),ended=open(L".ended");
         SetEvent(up);
@@ -173,7 +173,7 @@ void coverSignals() {
 // A visit without a service. The host's end of the pipe is in this process.
 void companion(const QString &pictures) {
     QLocalServer door;
-    check(door.listen("FluxDesk.Visit.test"+QString::number(QCoreApplication::applicationPid())),"cannot listen");
+    check(door.listen("F01Remote.Visit.test"+QString::number(QCoreApplication::applicationPid())),"cannot listen");
     auto *socket=new QLocalSocket;
     socket->connectToServer(door.serverName());
     check(until(3000,[&]{return door.hasPendingConnections() && socket->state()==QLocalSocket::ConnectedState;}),"cannot connect");
@@ -263,7 +263,7 @@ void cover() {
             wchar_t name[64]{};
             GetClassNameW(w,name,64);
             if (!IsWindowVisible(w)) return TRUE;
-            if (!wcscmp(name,L"FluxDeskCurtain")) {RECT r;GetWindowRect(w,&r);s.areas.append(r);}
+            if (!wcscmp(name,L"F01RemoteCurtain")) {RECT r;GetWindowRect(w,&r);s.areas.append(r);}
             else if (s.areas.isEmpty()) ++s.above;
             return TRUE;
         },LPARAM(&found));
@@ -301,7 +301,7 @@ void cover() {
     qInfo()<<"Lifted"<<gone<<"told"<<told;
     check(seen.areas.size()==displays().size() && !seen.above,"something is above the cover");
     check(qAbs(during.first-before.first)<12 && before.second==255 && during.second==255,"the viewer would see the cover");
-    check(is.x!=was.x && wcscmp(behind,L"FluxDeskCurtain"),"input from afar does not get through");
+    check(is.x!=was.x && wcscmp(behind,L"F01RemoteCurtain"),"input from afar does not get through");
     check(gone && !heard(Cover::Failed),"the cover stayed");
 }
 void run() {
@@ -325,8 +325,8 @@ void run() {
     QElapsedTimer clock;clock.start();
     const auto done=Unattended::setUp(settings,{device});
     const auto remove=qScopeGuard([]{
-        qInfo()<<"Removed"<<int(Unattended::turnOff())<<"left"<<QDir(qEnvironmentVariable("ProgramFiles")+"/FluxDesk Service").exists()
-               <<"service"<<service(L"query")<<"processes"<<processes(L"FluxDesk.exe").size();
+        qInfo()<<"Removed"<<int(Unattended::turnOff())<<"left"<<QDir(qEnvironmentVariable("ProgramFiles")+"/F01Remote Service").exists()
+               <<"service"<<service(L"query")<<"processes"<<processes(L"F01Remote.exe").size();
     });
     qInfo()<<"Set up"<<int(done)<<"in"<<clock.elapsed()<<"ms";
     check(done==Unattended::Outcome::Done,"set up failed");
@@ -349,13 +349,13 @@ void run() {
            <<"Ctrl+Alt+Del"<<visit->cfg.securityKeys;
     check(visit->cfg.control && visit->cfg.securityKeys,"control is missing");
     check(until(15000,[&]{return visit->flags==Files;}),"no companion for files");
-    const auto seen=until(5000,[]{return titleOf(processes(L"FluxDesk.exe")).startsWith("Service test is connected");});
+    const auto seen=until(5000,[]{return titleOf(processes(L"F01Remote.exe")).startsWith("Service test is connected");});
     qInfo()<<"Companion window"<<seen<<"after"<<clock.elapsed()<<"ms";
     check(seen,"nobody here sees the visit");
     // Files arrive with the rights of the person here, in their own folder.
-    const auto target=QDir(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)).filePath("FluxDesk/fluxdesk-service-test.txt");
+    const auto target=QDir(QStandardPaths::writableLocation(QStandardPaths::DownloadLocation)).filePath("F01Remote/f01remote-service-test.txt");
     QTemporaryDir folder;
-    QFile file(folder.filePath("fluxdesk-service-test.txt"));
+    QFile file(folder.filePath("f01remote-service-test.txt"));
     check(!QFile::exists(target) && file.open(QIODevice::WriteOnly) && file.write(QByteArray(300000,'x')+"end")>0,"cannot prepare a file");
     file.close();
     const auto clean=qScopeGuard([&]{QFile::remove(target);});
@@ -368,7 +368,7 @@ void run() {
     QDropEvent drop(QPointF(1,1),Qt::CopyAction,&dropped,Qt::LeftButton,Qt::NoModifier);
     QCoreApplication::sendEvent(&area,&drop);
     if (!until(15000,[&]{return QFileInfo(target).size()==300003;})) {
-        const auto picture=QDir::temp().filePath("fluxdesk-service-test.png");
+        const auto picture=QDir::temp().filePath("f01remote-service-test.png");
         qWarning()<<"See"<<picture<<visit->last.copy().save(picture)<<visit->ended<<visit->why;
         throw std::runtime_error("the file did not arrive");
     }
@@ -392,24 +392,24 @@ void run() {
         visit->link.setPrivacy(true);
         const bool on=until(8000,[&]{return dark==1;});
         const auto took=clock.elapsed();
-        const auto helpers=processes(L"FluxService.exe").size();
+        const auto helpers=processes(L"F01RemoteService.exe").size();
         const int before=visit->frames;
         visit->link.input(0,Input::moveBy({5,5}));visit->link.input(0,Input::moveBy({-5,-5}));
         until(1200,[]{return false;});
         visit->link.setPrivacy(false);
-        const bool lifted=until(5000,[&]{return dark==0;}) && until(3000,[]{return processes(L"FluxService.exe").size()==1;});
+        const bool lifted=until(5000,[&]{return dark==0;}) && until(3000,[]{return processes(L"F01RemoteService.exe").size()==1;});
         qInfo()<<"Privacy mode on after"<<took<<"ms with"<<helpers-1<<"covers, pictures meanwhile"<<visit->frames-before<<"lifted"<<lifted;
         check(on && helpers==3 && lifted && !visit->ended,"privacy mode failed");
     }
     // Another desktop, like the one for signing in.
     const auto home=OpenInputDesktop(0,FALSE,GENERIC_ALL);
-    const auto other=CreateDesktopW(L"FluxDeskTest",nullptr,nullptr,0,GENERIC_ALL,nullptr);
+    const auto other=CreateDesktopW(L"F01RemoteTest",nullptr,nullptr,0,GENERIC_ALL,nullptr);
     check(home && other,"cannot create a desktop");
     DWORD thread=0;
     std::atomic_bool shown{false};
     std::thread painter([&]{
         SetThreadDesktop(other);thread=GetCurrentThreadId();
-        WNDCLASSW type{};type.lpszClassName=L"FluxDesktopTest";type.hInstance=GetModuleHandleW(nullptr);
+        WNDCLASSW type{};type.lpszClassName=L"F01RemotetopTest";type.hInstance=GetModuleHandleW(nullptr);
         type.hbrBackground=CreateSolidBrush(RGB(24,64,140));type.lpfnWndProc=&DefWindowProcW;
         RegisterClassW(&type);
         auto window=CreateWindowExW(WS_EX_TOPMOST,type.lpszClassName,L"",WS_POPUP|WS_VISIBLE,0,0,GetSystemMetrics(SM_CXSCREEN),
@@ -482,15 +482,15 @@ void run() {
     // A restart of the computer looks like this to a viewer.
     service(L"stop");
     check(until(8000,[&]{return visit->ended;}) && visit->link.parting()==Link::Parting::Returning,"no word of coming back");
-    until(1500,[&]{return processes(L"FluxDesk.exe").isEmpty();});
-    check(processes(L"FluxDesk.exe").isEmpty(),"a process stayed behind");
+    until(1500,[&]{return processes(L"F01Remote.exe").isEmpty();});
+    check(processes(L"F01Remote.exe").isEmpty(),"a process stayed behind");
     visit.reset();
     service(L"start");
     clock.restart();
     visit=connectNow(20000);
     qInfo()<<"Back after"<<clock.elapsed()<<"ms";
     // So does a crash, except that nobody says goodbye.
-    for (const auto id:processes(L"FluxDesk.exe")) if (auto process=OpenProcess(PROCESS_TERMINATE,FALSE,id)) {TerminateProcess(process,9);CloseHandle(process);}
+    for (const auto id:processes(L"F01Remote.exe")) if (auto process=OpenProcess(PROCESS_TERMINATE,FALSE,id)) {TerminateProcess(process,9);CloseHandle(process);}
     clock.restart();
     check(until(20000,[&]{return visit->ended;}) && visit->link.parting()==Link::Parting::Lost,"a crash was not noticed");
     qInfo()<<"Crash noticed after"<<clock.elapsed()<<"ms";
@@ -517,7 +517,7 @@ void run() {
         window()->setGeometry(place);
         until(1000,[]{return false;});
         for (const bool crash:{false,true}) {
-            if (crash) {for (const auto id:processes(L"FluxDesk.exe")) if (auto process=OpenProcess(PROCESS_TERMINATE,FALSE,id)) {TerminateProcess(process,9);CloseHandle(process);}}
+            if (crash) {for (const auto id:processes(L"F01Remote.exe")) if (auto process=OpenProcess(PROCESS_TERMINATE,FALSE,id)) {TerminateProcess(process,9);CloseHandle(process);}}
             else service(L"stop");
             check(until(25000,[&]{return !window();}),"the viewer did not notice");
             QString shown;
@@ -536,16 +536,16 @@ void run() {
     }
     visit=connectNow(10000);
     // Someone here can end it from the window, and take the access away.
-    check(until(15000,[&]{return titleOf(processes(L"FluxDesk.exe")).startsWith("Service test");}),"no window the second time");
-    const auto window=FindWindowW(nullptr,reinterpret_cast<const wchar_t *>(titleOf(processes(L"FluxDesk.exe")).utf16()));
+    check(until(15000,[&]{return titleOf(processes(L"F01Remote.exe")).startsWith("Service test");}),"no window the second time");
+    const auto window=FindWindowW(nullptr,reinterpret_cast<const wchar_t *>(titleOf(processes(L"F01Remote.exe")).utf16()));
     PostMessageW(window,WM_CLOSE,0,0);
     check(until(8000,[&]{return visit->ended;}) && visit->link.parting()==Link::Parting::Ended,"closing the window did not end the visit");
     visit.reset();
     visit=connectNow(10000);
     visit->link.stop();visit.reset();
     check(Unattended::revoke(device.key) && Unattended::status().devices.isEmpty(),"cannot take access away");
-    until(3000,[&]{return processes(L"FluxDesk.exe").isEmpty();});
-    check(processes(L"FluxDesk.exe").isEmpty(),"still listening for nobody");
+    until(3000,[&]{return processes(L"F01Remote.exe").isEmpty();});
+    check(processes(L"F01Remote.exe").isEmpty(),"still listening for nobody");
     Visit refused(secret,host);
     check(until(60000,[&]{return refused.ended;}) && !refused.live,"a revoked device connected");
     qInfo()<<"Revoked device was refused."<<refused.why;
@@ -553,7 +553,7 @@ void run() {
 }
 int main(int argc,char **argv) {
     QApplication app(argc,argv);
-    QCoreApplication::setOrganizationName("FluxDesk Tests");
+    QCoreApplication::setOrganizationName("F01Remote Tests");
     QCoreApplication::setApplicationName("Service");
     QSettings().clear();
     QSslSocket::setActiveBackend("openssl");

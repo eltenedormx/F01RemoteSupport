@@ -94,7 +94,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.filePath("settings"));
-    app.setOrganizationName("FluxDesk");app.setApplicationName("LoginWindowTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("LoginWindowTest");
     const uid_t me=getuid();
     const QString home=temp.filePath("home");
     QDir().mkpath(home);
@@ -143,7 +143,7 @@ int main(int argc,char **argv) {
     auto store=*parsed;
     store.uid=me;store.home=home;
     QString why;
-    const QString program="/Library/Application Support/x/LoginWindow/FluxDesk & Co.app/Contents/MacOS/FluxDesk";
+    const QString program="/Library/Application Support/x/LoginWindow/F01Remote & Co.app/Contents/MacOS/F01Remote";
     check(LoginWindow::install(store,places,program,me,&why),"install");
     check(modeOf(places.store())==0600 && modeOf(places.status())==0644,"store private, status readable");
     const auto plist=places.agents+"/"+LoginWindow::label()+".loginwindow.plist";
@@ -152,7 +152,7 @@ int main(int argc,char **argv) {
         f.open(QIODevice::ReadOnly);
         const auto text=f.readAll();
         check(modeOf(plist)==0644 && text.contains("<string>LoginWindow</string>") && text.contains("--login-window") &&
-              text.contains("FluxDesk &amp; Co.app") && text.contains("<key>RunAtLoad</key><true/>"),"LaunchAgent for the login window");
+              text.contains("F01Remote &amp; Co.app") && text.contains("<key>RunAtLoad</key><true/>"),"LaunchAgent for the login window");
         QProcess lint;
         lint.start("/usr/bin/plutil",{"-lint",plist});
         check(lint.waitForFinished(10000) && lint.exitCode()==0,"LaunchAgent is a valid property list");

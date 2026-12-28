@@ -323,7 +323,7 @@ void McpServer::handle(QTcpSocket *socket,const Request &incoming) {
     const bool bearer=authorization.size()>7 && authorization.left(7).toLower()=="bearer ";
     if (!bearer || !sameKey(QByteArrayView(authorization).mid(7).trimmed(),key().toLatin1())) {
         return answer(socket,request,401,json(rpcError({},-32001,QString("%1 needs its key. Copy the setup command again from %1, "
-            "Settings, AI agents.").arg(QCoreApplication::applicationName()))),{{"WWW-Authenticate","Bearer realm=\"FluxDesk\""}});
+            "Settings, AI agents.").arg(QCoreApplication::applicationName()))),{{"WWW-Authenticate","Bearer realm=\"F01Remote\""}});
     }
     QJsonParseError error{};
     const auto document=QJsonDocument::fromJson(request.body,&error);

@@ -136,13 +136,13 @@ void listings() {
                "\r\nresumeobject            {0b5e0002-0000-4000-8000-000000000002}\r\n\r\n";
     };
     const auto found=fluxservice::bootEntries(
-        block("identifier","{current}","FluxDesk safe mode")+block("identifier","{default}","FluxDesk safe mode")+
-        block("identifier","{f1d0c0de-0000-4000-8000-000000000001}","FluxDesk safe mode")+
-        block("identifier","{f1d0c0de-0000-4000-8000-000000000002}","My FluxDesk safe mode")+
-        block("identifier","{f1d0c0de-0000-4000-8000-000000000003}","FluxDesk safe mode (old)")+
-        block("device","ramdisk=[C:]\\Recovery\\Winre.wim,{f1d0c0de-0000-4000-8000-000000000004}","FluxDesk safe mode")+
-        block("\x83\x7b\x83\x7b","{F1D0C0DE-0000-4000-8000-000000000005}","FluxDesk safe mode")+
-        "description             FluxDesk safe mode\r\n",fluxservice::safeModeEntry);
+        block("identifier","{current}","F01Remote safe mode")+block("identifier","{default}","F01Remote safe mode")+
+        block("identifier","{f1d0c0de-0000-4000-8000-000000000001}","F01Remote safe mode")+
+        block("identifier","{f1d0c0de-0000-4000-8000-000000000002}","My F01Remote safe mode")+
+        block("identifier","{f1d0c0de-0000-4000-8000-000000000003}","F01Remote safe mode (old)")+
+        block("device","ramdisk=[C:]\\Recovery\\Winre.wim,{f1d0c0de-0000-4000-8000-000000000004}","F01Remote safe mode")+
+        block("\x83\x7b\x83\x7b","{F1D0C0DE-0000-4000-8000-000000000005}","F01Remote safe mode")+
+        "description             F01Remote safe mode\r\n",fluxservice::safeModeEntry);
     std::vector<std::pair<std::wstring,bool>> expected{{L"{f1d0c0de-0000-4000-8000-000000000001}",true},
         {L"{f1d0c0de-0000-4000-8000-000000000002}",false},{L"{f1d0c0de-0000-4000-8000-000000000003}",false},
         {L"{f1d0c0de-0000-4000-8000-000000000005}",true}};
@@ -157,7 +157,7 @@ void restart(bool german,bool utf16) {
     expect(fluxservice::startSafeBoot(m.store(),made),"safe mode was not prepared");
     const auto copy=narrow(made);
     expect(fluxservice::bootId(made) && m.entries.count(copy) && m.entries[copy].safeboot=="Network","the copy has no safe mode");
-    expect(m.entries[copy].description=="FluxDesk safe mode" && m.order==List{windows},"the copy is in the boot menu");
+    expect(m.entries[copy].description=="F01Remote safe mode" && m.order==List{windows},"the copy is in the boot menu");
     expect(m.sequence==List{copy} && m.registered && m.remembered==made,"the copy does not start once or is not remembered");
     // In safe mode the copy is what runs. The boot sequence is used up.
     m.safeMode=true;m.current=copy;m.sequence.clear();
@@ -212,13 +212,13 @@ void leftovers() {
     // A crash between the copy and writing down its identifier.
     Machine m;
     m.registered=true;
-    m.entries[lost]={"FluxDesk safe mode","Network"};
-    m.entries[theirs]={"My FluxDesk safe mode",""};
-    m.entries[chosen]={"FluxDesk safe mode",""};
+    m.entries[lost]={"F01Remote safe mode","Network"};
+    m.entries[theirs]={"My F01Remote safe mode",""};
+    m.entries[chosen]={"F01Remote safe mode",""};
     m.preferred=chosen;
     fluxservice::settleSafeBoot(m.store());
     expect(!m.entries.count(lost) && !m.registered,"a copy whose identifier got lost stayed");
-    expect(m.entries.count(theirs) && m.entries.count(chosen) && m.entries.count(windows),"an entry that is not FluxDesk's copy went");
+    expect(m.entries.count(theirs) && m.entries.count(chosen) && m.entries.count(windows),"an entry that is not F01Remote's copy went");
     // Someone deleted the copy, or made it the default entry.
     for (bool deleted:{true,false}) {
         Machine n;

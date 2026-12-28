@@ -228,7 +228,7 @@ bool SshHost::valid(QString *why) const {
     }
     // Going there directly instead would be another way than the one asked for.
     if (device.isEmpty() && ignored.contains("ProxyCommand"))
-        return no(tr("Your OpenSSH configuration reaches this computer with a ProxyCommand, which FluxDesk does not run. Choose Edit to save it here, and enter the computers on the way under Through."));
+        return no(tr("Your OpenSSH configuration reaches this computer with a ProxyCommand, which F01Remote does not run. Choose Edit to save it here, and enter the computers on the way under Through."));
     for (const auto &one:environment) if (!one.contains('=')) return no(tr("Enter each variable as NAME=value."));
     return true;
 }
@@ -296,14 +296,14 @@ QJsonObject SshHost::settings(QString *why) const {
     };
     along(jumps,0);
     if (!closed.isEmpty()) {
-        if (why) *why=tr("Your OpenSSH configuration reaches %1 on the way with a ProxyCommand or in a circle, which FluxDesk cannot follow.").arg(closed);
+        if (why) *why=tr("Your OpenSSH configuration reaches %1 on the way with a ProxyCommand or in a circle, which F01Remote cannot follow.").arg(closed);
         return {};
     }
     QJsonObject variables;
     for (const auto &one:environment) variables[one.section('=',0,0).trimmed()]=one.section('=',1);
     if (!variables.contains("LANG"))
         if (const auto lang=qEnvironmentVariable("LANG");!lang.isEmpty()) variables["LANG"]=lang;
-    QJsonObject o{{"host",device.isEmpty()?host:name.isEmpty()?QString("FluxDesk"):name},{"port",port},{"user",user},{"keys",files(keys)},{"only",onlyKeys},
+    QJsonObject o{{"host",device.isEmpty()?host:name.isEmpty()?QString("F01Remote"):name},{"port",port},{"user",user},{"keys",files(keys)},{"only",onlyKeys},
         {"jumps",way},{"forwardAgent",forwardAgent},{"x11",x11},{"compress",compress},{"keepalive",keepalive},{"environment",variables},
         {"trusted",SshHosts::trustedPath()},
         {"knownHosts",QJsonArray{QDir::homePath()+"/.ssh/known_hosts",QDir::homePath()+"/.ssh/known_hosts2",
@@ -401,7 +401,7 @@ QList<SshHost> devices() {
     for (const auto &d:Saved::devices(false)) {
         if (d.shell.size()!=32) continue;
         SshHost h;
-        h.source=SshHost::Source::Device;h.device=d.key;h.name=d.name;h.host="FluxDesk";
+        h.source=SshHost::Source::Device;h.device=d.key;h.name=d.name;h.host="F01Remote";
         h.id="device:"+QString::fromLatin1(d.key.toHex());
         h.user=d.account.isEmpty()?userName():d.account;
         // What was changed for it here, such as another account.
@@ -535,7 +535,7 @@ std::optional<SshHost> typed(QString text,QString *why,const QString &path) {
 QString configBlock(const SshHost &h) {
     auto name=h.title().toLower();
     name.replace(QRegularExpression("[^a-z0-9._-]+"),"-");
-    auto text="Host "+name+"\n    HostName "+(h.device.isEmpty()?h.host:"fluxdesk-"+Launch::savedId(h.device))+"\n    User "+h.user+"\n";
+    auto text="Host "+name+"\n    HostName "+(h.device.isEmpty()?h.host:"f01remote-"+Launch::savedId(h.device))+"\n    User "+h.user+"\n";
     if (h.port!=22) text+="    Port "+QString::number(h.port)+"\n";
     for (const auto &key:h.keys) text+="    IdentityFile \""+shown(key)+"\"\n";
     if (!h.jumps.isEmpty()) text+="    ProxyJump "+h.jumps+"\n";
@@ -615,7 +615,7 @@ bool edit(QWidget *parent,SshHost &h) {
     auto *v=new QVBoxLayout(&d);v->setContentsMargins(22,22,22,22);v->setSpacing(12);
     auto *title=new QLabel(d.windowTitle());title->setObjectName("heading");title->setTextFormat(Qt::PlainText);v->addWidget(title);
     if (!h.ignored.isEmpty()) {
-        auto *left=new QLabel(tr("FluxDesk does not use these settings from your OpenSSH configuration: %1.").arg(h.ignored.join(", "))+
+        auto *left=new QLabel(tr("F01Remote does not use these settings from your OpenSSH configuration: %1.").arg(h.ignored.join(", "))+
             (h.ignored.contains("ProxyCommand")?" "+tr("Enter the computers on the way under Through instead."):QString()));
         left->setObjectName("warning");left->setTextFormat(Qt::PlainText);left->setWordWrap(true);v->addWidget(left);
     }

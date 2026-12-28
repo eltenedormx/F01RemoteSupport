@@ -50,7 +50,7 @@ QString base() {
     while (name.contains("__")) name.replace("__","_");
     while (name.startsWith('_')) name.remove(0,1);
     while (name.endsWith('_')) name.chop(1);
-    return name.isEmpty()?"fluxdesk":name;
+    return name.isEmpty()?"f01remote":name;
 }
 QString sinkName() {return base()+"_mic_feed";}
 QString sourceName() {return base()+"_mic";}
@@ -92,7 +92,7 @@ QString VirtualMicrophone::label() {
     // Quotes would end the description in pactl's arguments.
     QString name=QCoreApplication::applicationName();
     name.remove('\'');name.remove('"');name.remove('\\');
-    return (name.trimmed().isEmpty()?QString("FluxDesk"):name.trimmed())+" microphone";
+    return (name.trimmed().isEmpty()?QString("F01Remote"):name.trimmed())+" microphone";
 }
 std::shared_ptr<VirtualMicrophone> VirtualMicrophone::acquire(QString *why) {
     std::lock_guard lock(guard);

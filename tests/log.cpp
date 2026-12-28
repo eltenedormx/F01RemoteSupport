@@ -33,7 +33,7 @@ QString read(const QString &path) {
 int count(const QString &text,const QString &part) {return int(text.count(part));}
 // What comes before a message from the main thread.
 QString head(const char *level,const char *category,const char *thread="main") {
-    return QString::fromLatin1(level).leftJustified(5)+' '+QString::fromLatin1(category).leftJustified(14)+" ["+thread+"] ";
+    return QString::fromLatin1(level).leftJustified(5)+' '+QString::fromLatin1(category).leftJustified(19)+" ["+thread+"] ";
 }
 }
 int main(int argc,char **argv) {
@@ -44,8 +44,8 @@ int main(int argc,char **argv) {
     qputenv("HOME",QFile::encodeName(home.path()));
     qputenv("XDG_STATE_HOME",QFile::encodeName(home.path()+"/state"));
     QStandardPaths::setTestModeEnabled(true);
-    QCoreApplication::setOrganizationName("FluxDesk");
-    QCoreApplication::setApplicationName("FluxLogCheck");
+    QCoreApplication::setOrganizationName("F01Remote");
+    QCoreApplication::setApplicationName("F01RemoteLogCheck");
     QCoreApplication::setApplicationVersion("9.8.7");
     // Only the file matters here. Thousands of lines on the console would not.
     qInstallMessageHandler([](QtMsgType,const QMessageLogContext &,const QString &){});
@@ -53,7 +53,7 @@ int main(int argc,char **argv) {
     QCoreApplication app(argc,argv);
     const auto path=Log::file();
     check(!path.isEmpty() && QFileInfo::exists(path),"the log file exists: "+path);
-    check(path.endsWith("/FluxLogCheck.log"),"the file is named after the app: "+path);
+    check(path.endsWith("/F01RemoteLogCheck.log"),"the file is named after the app: "+path);
 #ifndef Q_OS_WIN
     check(Log::folder().startsWith(home.path()),"the folder is in the home folder: "+Log::folder());
     struct stat st{};
@@ -61,40 +61,40 @@ int main(int argc,char **argv) {
     check(!stat(QFile::encodeName(Log::folder()).constData(),&st) && (st.st_mode&0777)==0700,"only the owner can open the folder");
 #endif
     auto text=read(path);
-    check(text.contains("===== FluxLogCheck 9.8.7 started as the app, process "),"the start is marked");
-    check(text.contains(head("INFO","flux.app")+"System: "),"the system is described");
+    check(text.contains("===== F01RemoteLogCheck 9.8.7 started as the app, process "),"the start is marked");
+    check(text.contains(head("INFO","f01remote.app")+"System: "),"the system is described");
 
     qCWarning(lcSession).noquote()<<"First warning.";
     for (int i=0;i<4;++i) qCInfo(lcApp)<<"Again.";
     qCInfo(lcApp)<<"Different.";
     qCWarning(lcFiles).noquote()<<"one\ntwo\n";
     qCDebug(lcNet)<<"Hidden detail.";
-    QLoggingCategory::setFilterRules("flux.net.debug=true");
+    QLoggingCategory::setFilterRules("f01remote.net.debug=true");
     qCDebug(lcNet)<<"Shown detail.";
     QLoggingCategory::setFilterRules({});
     std::unique_ptr<QThread> worker(QThread::create([]{qCInfo(lcCapture)<<"From a worker.";}));
     worker->setObjectName("Worker");
     worker->start();worker->wait(5000);
     text=read(path);
-    const QRegularExpression line(R"(^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3} [+-]\d\d:\d\d WARN  flux\.session   \[main\] First warning\.$)",
+    const QRegularExpression line(R"(^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3} [+-]\d\d:\d\d WARN  f01remote\.session   \[main\] First warning\.$)",
                                   QRegularExpression::MultilineOption);
     check(line.match(text).hasMatch(),"a line has the time, zone, level, category, thread and message");
-    check(count(text,"Again.")==1 && text.contains(head("INFO","flux.app")+"Same message 3 more times in "),"repeats are counted, not written");
-    check(text.contains(head("WARN","flux.files")+"one\n    two\n"),"further lines of a message are indented");
-    check(!text.contains("Hidden detail") && text.contains(head("DEBUG","flux.net")+"Shown detail."),"debug only when asked for");
+    check(count(text,"Again.")==1 && text.contains(head("INFO","f01remote.app")+"Same message 3 more times in "),"repeats are counted, not written");
+    check(text.contains(head("WARN","f01remote.files")+"one\n    two\n"),"further lines of a message are indented");
+    check(!text.contains("Hidden detail") && text.contains(head("DEBUG","f01remote.net")+"Shown detail."),"debug only when asked for");
 #ifndef Q_OS_WIN
-    check(text.contains(head("INFO","flux.capture","Worker")+"From a worker."),"a thread is named");
+    check(text.contains(head("INFO","f01remote.capture","Worker")+"From a worker."),"a thread is named");
 #endif
 
     // An earlier owner that never removed its mark did not exit normally.
-    const auto marker=Log::folder()+"/FluxLogCheck.running";
+    const auto marker=Log::folder()+"/F01RemoteLogCheck.running";
     {
         QFile stale(marker);
         check(stale.open(QIODevice::WriteOnly) && stale.write("process 1, started earlier")>0,"a stale mark");
     }
     Log::claim();
     text=read(path);
-    check(text.contains(head("WARN","flux.app")+"The previous run (process 1, started earlier) did not exit normally."),
+    check(text.contains(head("WARN","f01remote.app")+"The previous run (process 1, started earlier) did not exit normally."),
           "an earlier run that did not exit is noted");
     check(read(marker).startsWith(QString("process %1,").arg(QCoreApplication::applicationPid())),"this run marks itself");
 
@@ -111,7 +111,7 @@ int main(int argc,char **argv) {
 #endif
 #ifndef FLUX_LITE
     av_log(nullptr,AV_LOG_ERROR,"A codec complains %d times.\n",3);
-    check(read(path).contains(head("WARN","flux.video")+"FFmpeg: A codec complains 3 times."),"FFmpeg's errors are logged");
+    check(read(path).contains(head("WARN","f01remote.video")+"FFmpeg: A codec complains 3 times."),"FFmpeg's errors are logged");
 #endif
 
     // 4 MiB a file, and four earlier ones.
@@ -119,11 +119,11 @@ int main(int argc,char **argv) {
     for (int i=0;i<26000;++i) qCInfo(lcRecording).noquote()<<i<<filler;
     const auto folder=Log::folder();
     check(QFileInfo(path).size()<4*1024*1024,"the current file stays below 4 MiB");
-    for (int n=1;n<=4;++n) check(QFileInfo::exists(QString("%1/FluxLogCheck.%2.log").arg(folder).arg(n)),QString("file %1 is kept").arg(n));
-    check(!QFileInfo::exists(folder+"/FluxLogCheck.5.log"),"a fifth earlier file is not kept");
+    for (int n=1;n<=4;++n) check(QFileInfo::exists(QString("%1/F01RemoteLogCheck.%2.log").arg(folder).arg(n)),QString("file %1 is kept").arg(n));
+    check(!QFileInfo::exists(folder+"/F01RemoteLogCheck.5.log"),"a fifth earlier file is not kept");
 
     check(Log::finish(3)==3,"finish returns the code");
-    check(read(path).contains(head("INFO","flux.app")+"Exiting with code 3 after "),"the exit is noted");
+    check(read(path).contains(head("INFO","f01remote.app")+"Exiting with code 3 after "),"the exit is noted");
     check(!QFileInfo::exists(marker),"a normal exit removes the mark");
     if (failures) std::fprintf(stderr,"%d log checks failed\n",failures);
     else std::printf("All log checks passed.\n");

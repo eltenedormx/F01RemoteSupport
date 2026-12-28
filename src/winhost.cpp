@@ -125,14 +125,14 @@ public:
     // Not in safe mode, where the copy of the boot entry is what runs.
     int actions() override {return Restart|ShutDown|(safeModeOffered && elevated() && serviceInstalled() && !fluxservice::safeMode()?SafeMode:0);}
     void act(PowerAction action,std::function<void(QString)> done) override {
-        if (!qApp) return done("FluxDesk is not ready.");
+        if (!qApp) return done("F01Remote is not ready.");
         QMetaObject::invokeMethod(qApp,[action,done]{
-            if (!shutdownRight()) return done("Windows did not let FluxDesk "+powerName(action)+" this computer.");
+            if (!shutdownRight()) return done("Windows did not let F01Remote "+powerName(action)+" this computer.");
             std::wstring entry;
             if (action==SafeMode && !safeModeOffered) return done("This version does not restart in safe mode.");
             if constexpr (safeModeOffered) if (action==SafeMode && (!elevated() || !fluxservice::startSafeBoot(fluxservice::bootStore(),entry))) {
                 qCWarning(lcAccess).noquote()<<"Could not prepare a restart in safe mode:"<<(elevated() ?
-                    "the boot entry for safe mode could not be made." : "FluxDesk does not run as an administrator.");
+                    "the boot entry for safe mode could not be made." : "F01Remote does not run as an administrator.");
                 return done("Windows could not prepare safe mode with networking. It needs an administrator.");
             }
             const DWORD reason=SHTDN_REASON_FLAG_PLANNED|SHTDN_REASON_MAJOR_OTHER|SHTDN_REASON_MINOR_OTHER;

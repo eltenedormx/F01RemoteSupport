@@ -131,8 +131,8 @@ QString McpTools::instructions() {
 
 QJsonArray McpTools::definitions() {
     QJsonArray list;
-    list.append(tool("get_status","FluxDesk status",
-        "What FluxDesk is doing now: whether this computer is shared (invitation link, a viewer waiting for approval with its "
+    list.append(tool("get_status","F01Remote status",
+        "What F01Remote is doing now: whether this computer is shared (invitation link, a viewer waiting for approval with its "
         "verification code, the active share), connections being made, open remote sessions with their displays and sizes, "
         "questions waiting for an answer, messages on screen, and saved computers. Call it first, and whenever unsure.",
         schema({}),hints(true,false,true,false)));
@@ -141,7 +141,7 @@ QJsonArray McpTools::definitions() {
         "check_online asks each whether it can be reached now, which takes up to 8 seconds.",
         schema({{"check_online",field("boolean","Ask each saved computer whether it is online now.")}}),hints(true,false,true,true)));
     list.append(tool("connect","Connect to a computer",
-        "Open another computer's screen in FluxDesk. Give the code or invitation link (flux://…) that Show code made on that "
+        "Open another computer's screen in F01Remote. Give the code or invitation link (flux://…) that Show code made on that "
         "computer, or the name or ID of a recent computer with saved access. A code or link needs approval there: "
         "the result then shows a verification code for the person there to compare. Waits until connected, until approval is "
         "needed, or until it fails.",
@@ -215,12 +215,12 @@ QJsonArray McpTools::definitions() {
         schema(keys,{"keys"}),hints(false,true,false,true)));
     list.append(tool("send_files","Send files",
         "Send files or folders from this computer to the other computer of a session, or to the viewer of this computer's share. "
-        "Needs File sharing in that session. They arrive in Downloads, FluxDesk there.",
+        "Needs File sharing in that session. They arrive in Downloads, F01Remote there.",
         schema({{"paths",QJsonObject{{"type","array"},{"items",QJsonObject{{"type","string"}}},{"description","Absolute paths of files or folders here."}}},
                 {"session",field("integer","Session number from get_status. Default: the session in front, or the viewer of this share.")}},{"paths"}),
         hints(false,false,false,true)));
     list.append(tool("clipboard","Read or write the clipboard",
-        "This computer's clipboard. In a remote session FluxDesk keeps text in sync both ways: write here and paste there with "
+        "This computer's clipboard. In a remote session F01Remote keeps text in sync both ways: write here and paste there with "
         "ctrl+v or cmd+v, or copy there and read it here.",
         schema({{"action",choice({"read","write"},"read or write")},{"text",field("string","Text to write.")}},{"action"}),
         hints(false,false,true,false)));
@@ -235,7 +235,7 @@ QJsonArray McpTools::definitions() {
         "(chat, whiteboard, files, recording) and shared files. The other computer may have to allow some.",
         schema(control,{"action"}),hints(false,true,false,true)));
     list.append(tool("settings","Read or change settings",
-        "FluxDesk settings. Without values it only reads them. Keys: video_mode (Motion, Studio, Lossless, Weave), resolution "
+        "F01Remote settings. Without values it only reads them. Keys: video_mode (Motion, Studio, Lossless, Weave), resolution "
         "(native, 2160p, 1440p, 1080p, 720p, 540p), frame_rate (30, 60, 90, 120), target_mbps (5 to 500), "
         "allow_internet_connections (true or false), open_sessions_on (automatic or a monitor number), lost_visits_continue "
         "(0, 60, 120 or 300 seconds), theme (light or dark).",
@@ -249,12 +249,12 @@ QJsonArray McpTools::definitions() {
                 {"display_changes",field("boolean","May change resolutions here without asking.")},
                 {"power_controls",field("boolean","May restart or shut down this computer without asking.")}}),
         hints(false,true,true,false)));
-    list.append(tool("ui_snapshot","Read FluxDesk's windows",
-        "Every visible FluxDesk window, dialog and open menu as text: headings, messages, buttons, switches, fields, lists and "
+    list.append(tool("ui_snapshot","Read F01Remote's windows",
+        "Every visible F01Remote window, dialog and open menu as text: headings, messages, buttons, switches, fields, lists and "
         "their state. Elements have refs like e12 for ui_act. Use it for anything the other tools do not cover.",
         schema({{"window",field("string","A window ref, main, or part of a window title. Default: all windows.")}}),
         hints(true,false,true,false)));
-    list.append(tool("ui_act","Use FluxDesk's windows",
+    list.append(tool("ui_act","Use F01Remote's windows",
         "Act on an element from ui_snapshot by its ref: click, check, uncheck, set_text, select (an option, tab or list row by "
         "its text), double_click, key (such as enter, escape or ctrl+a), focus or close. steps runs several in order. "
         "Returns what changed on screen.",
@@ -265,25 +265,25 @@ QJsonArray McpTools::definitions() {
                     {"items",QJsonObject{{"type","object"},{"properties",QJsonObject{{"ref",field("string","Element ref")},
                         {"action",field("string","As above")},{"value",field("string","As above")}}},{"required",QJsonArray{"ref"}}}}}}}),
         hints(false,true,false,false)));
-    list.append(tool("ui_screenshot","Picture of a FluxDesk window",
-        "A picture of a FluxDesk window: the main window, a dialog or a session window.",
+    list.append(tool("ui_screenshot","Picture of a F01Remote window",
+        "A picture of a F01Remote window: the main window, a dialog or a session window.",
         schema({{"window",field("string","A window ref, main, or part of a window title. Default: the window in front.")}}),
         hints(true,false,true,false)));
-    list.append(tool("search_help","Search the FluxDesk guides",
-        "Passages of the guides that come with FluxDesk, for how a feature works.",
+    list.append(tool("search_help","Search the F01Remote guides",
+        "Passages of the guides that come with F01Remote, for how a feature works.",
         schema({{"query",field("string","What to look for.")}},{"query"}),hints(true,false,true,false)));
-    list.append(tool("read_log","Read the FluxDesk log",
-        "The latest lines of FluxDesk's diagnostic log, for why something failed. It holds no invitations, keys or typed text.",
+    list.append(tool("read_log","Read the F01Remote log",
+        "The latest lines of F01Remote's diagnostic log, for why something failed. It holds no invitations, keys or typed text.",
         schema({{"lines",QJsonObject{{"type","integer"},{"minimum",1},{"maximum",500},{"description","Default 60."}}},
                 {"contains",field("string","Only lines with this text.")}}),hints(true,false,true,false)));
     QJsonObject wait{{"event",choice({"viewer_request","invitation_ready","sharing","sharing_ended","connected","session_ended",
                           "idle","prompt","text","screen_change"},"What to wait for.")},
-                     {"text",field("string","For text: words that should appear in a FluxDesk window.")},
+                     {"text",field("string","For text: words that should appear in a F01Remote window.")},
                      {"seconds",QJsonObject{{"type","integer"},{"minimum",1},{"maximum",120},{"description","Default 30."}}}};
     sessionOptions(wait,false);
     list.append(tool("wait_for","Wait for something",
         "Wait until a viewer asks to connect, the invitation is ready, sharing starts or ends, a connection opens, a session "
-        "ends, FluxDesk is idle, a question appears, text appears in a window, or a remote display changes.",
+        "ends, F01Remote is idle, a question appears, text appears in a window, or a remote display changes.",
         schema(wait,{"event"}),hints(true,false,true,true)));
     return list;
 }
@@ -571,7 +571,7 @@ void McpTools::connectTo(const QJsonObject &args,Reply reply) {
     if (invitation.isEmpty()==name.isEmpty()) return reply(text("Give either invitation or computer.",true));
     if (h->team->signedIn() || h->team->managed())
         return reply(text("This computer uses a team workspace: invitations arrive in its inbox. Open Teams with ui_snapshot and ui_act.",true));
-    if (h->busy()) return reply(text("FluxDesk is busy. This computer: "+shareSummary()+" "+connectionSummary()+" Finish or stop that first.",true));
+    if (h->busy()) return reply(text("F01Remote is busy. This computer: "+shareSummary()+" "+connectionSummary()+" Finish or stop that first.",true));
     sessionsBefore=h->sessionCounter;
     h->showPage(0);
     if (!invitation.isEmpty()) {
@@ -614,7 +614,7 @@ void McpTools::connectTo(const QJsonObject &args,Reply reply) {
 
 void McpTools::share(const QJsonObject &args,Reply reply) {
     auto *h=home;
-    if (h->busy()) return reply(text("FluxDesk is busy. This computer: "+shareSummary()+" "+connectionSummary(),true));
+    if (h->busy()) return reply(text("F01Remote is busy. This computer: "+shareSummary()+" "+connectionSummary(),true));
     if (!h->sessions.isEmpty()) return reply(text("Disconnect from remote computers before sharing this one.",true));
     if (h->team->signedIn())
         return reply(text("In a team workspace you share with a member: open Teams, Members with ui_snapshot and ui_act, choose them, then share_screen.",true));
@@ -878,7 +878,7 @@ void McpTools::pressKeys(const QJsonObject &args,Reply reply) {
         if (lower=="ctrl+alt+delete" || lower=="ctrl+alt+del") {
             // Windows answers this combination only when asked through its own channel.
             if (!s->config.securityKeys)
-                return reply(text("This computer can't receive Ctrl+Alt+Delete. Windows takes it only at its sign-in screen through FluxDesk's service.",true));
+                return reply(text("This computer can't receive Ctrl+Alt+Delete. Windows takes it only at its sign-in screen through F01Remote's service.",true));
             events<<Input{Action::WindowsSecurity};
             continue;
         }
@@ -920,7 +920,7 @@ QJsonObject McpTools::sendFiles(const QJsonObject &args) {
     if (!tools || !(tools->flags&Files))
         return text("File sharing is off in "+where+". The computer that shares turns on File sharing before it invites.",true);
     tools->sendPaths(paths);
-    return text(QString("Sending %1 item%2 to %3, one after another. They arrive in Downloads, FluxDesk there. "
+    return text(QString("Sending %1 item%2 to %3, one after another. They arrive in Downloads, F01Remote there. "
                         "get_status shows while files are still on their way.").arg(paths.size()).arg(paths.size()==1?"":"s").arg(where));
 }
 

@@ -9,7 +9,7 @@ Presence::Label Presence::label(State state) {
     switch (state) {
     case Checking: return {tr("Checking…"),tr("Checking whether this computer can be reached.")};
     case Online: return {tr("Online"),tr("Ready to connect.")};
-    case Offline: return {tr("Offline"),tr("Not answering. FluxDesk is closed or already in a session there, or the computer is off.")};
+    case Offline: return {tr("Offline"),tr("Not answering. F01Remote is closed or already in a session there, or the computer is off.")};
     case Removed: return {tr("No access"),tr("This computer no longer allows this device. Ask for a new code.")};
     case Connected: return {tr("Connected"),tr("You have an open session with this computer.")};
     }

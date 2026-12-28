@@ -102,7 +102,7 @@ void checkContrast() {
 int main(int argc,char **argv) {
     QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);
     QTemporaryDir scratch; if (!scratch.isValid()) return 2;
-    app.setOrganizationName("FluxDesk");app.setApplicationName("FluxDesk");
+    app.setOrganizationName("F01Remote");app.setApplicationName("F01Remote");
     app.setApplicationVersion(FLUX_VERSION);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     qunsetenv("FLUXDESK_RELAY_URL");qunsetenv("FLUXDESK_PUBLIC_RELAYS");
@@ -436,30 +436,30 @@ int main(int argc,char **argv) {
         // Links, --connect and shortcuts only fill in the Connect page. Nothing connects by itself.
         Invite sample;sample.internet=QByteArray(48,'\7')+'\1';sample.key=sample.internet.left(16); // Relay 1.
         const auto invitation=sample.text();
-        const auto given=Launch::parse({"FluxDesk",invitation});
+        const auto given=Launch::parse({"F01Remote",invitation});
         check(Invite::parse(invitation).valid() && given.invitation==invitation && !given.rejected &&
-              Launch::parse({"FluxDesk","--connect",invitation}).invitation==invitation &&
-              Launch::parse(QStringList{"FluxDesk"}+given.arguments()).invitation==invitation,"Invitation argument refused");
+              Launch::parse({"F01Remote","--connect",invitation}).invitation==invitation &&
+              Launch::parse(QStringList{"F01Remote"}+given.arguments()).invitation==invitation,"Invitation argument refused");
         for (const QString &bad:{QString("flux://internet/AAAA"),QString("flux://10.0.0.1:1234/short"),
                                  QString("https://example.com/"),invitation+"#forged",invitation.left(40)}) {
-            const auto refused=Launch::parse({"FluxDesk","--connect",bad});
-            check(refused.empty() && refused.rejected && Launch::parse({"FluxDesk",bad}).empty(),"Invalid invitation accepted");
+            const auto refused=Launch::parse({"F01Remote","--connect",bad});
+            check(refused.empty() && refused.rejected && Launch::parse({"F01Remote",bad}).empty(),"Invalid invitation accepted");
         }
-        check(Launch::parse({"FluxDesk","--connect","4821-0937-5514"}).invitation=="4821 0937 5514" &&
-              Launch::parse({"FluxDesk","--connect","482109375515"}).rejected,"Code argument");
-        check(Launch::parse({"FluxDesk","--saved","../STUDIO"}).empty(),"Malformed saved computer accepted");
+        check(Launch::parse({"F01Remote","--connect","4821-0937-5514"}).invitation=="4821 0937 5514" &&
+              Launch::parse({"F01Remote","--connect","482109375515"}).rejected,"Code argument");
+        check(Launch::parse({"F01Remote","--saved","../STUDIO"}).empty(),"Malformed saved computer accepted");
         auto *recentPages=recent.findChild<QStackedWidget *>();
         auto *recentField=recentPages->widget(0)->findChild<QLineEdit *>();
         check(recent.open(given) && recentPages->currentIndex()==0 && recentField->text()==invitation &&
               recent.focusWidget()==recentField,"Invitation not filled in for review");
         for (int i=0;i<20;++i) {QThread::msleep(5);settle();}
         check(recentPages->currentIndex()==0 && recentField->text()==invitation,"An opened link connected by itself");
-        check(!recent.open(Launch::parse({"FluxDesk","flux://internet/AAAA"})) && recentField->text()==invitation &&
+        check(!recent.open(Launch::parse({"F01Remote","flux://internet/AAAA"})) && recentField->text()==invitation &&
               recent.findChild<QLabel *>("noticeText")->isVisible(),"Rejected link not reported");
         recentField->clear();
         // A shortcut names a saved computer by an id, not its key, and asks before connecting.
         const auto id=Launch::savedId(contact.key);
-        check(recent.open(Launch::parse({"FluxDesk","--saved",id})),"Saved computer not found");
+        check(recent.open(Launch::parse({"F01Remote","--saved",id})),"Saved computer not found");
         auto *ask=recent.findChild<QMessageBox *>("savedShortcut");
         check(ask && ask->isVisible() && ask->text().contains(contact.name) && recentPages->currentIndex()==0,
               "Saved computer opened without asking");

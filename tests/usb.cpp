@@ -1082,8 +1082,9 @@ void cleanup() {
         int towardViewer=0;
         QObject::connect(&w.host,&UsbShare::send,&w.context,[&](QByteArray m){if (m[0]==usb::Urb) ++towardViewer;});
         for (quint32 i=0;i<300;++i) client.write(transfer(100+i,devid,3,true,8));
-        settle(400);
-        check(towardViewer==usb::maxPending-1,QString("the host passed on %1 waiting requests").arg(towardViewer));
+          check(until([&]{return towardViewer>=usb::maxPending-1;}),"the pending USB queue did not fill");
+          settle(400);
+          check(towardViewer==usb::maxPending-1,QString("the host passed on %1 waiting requests").arg(towardViewer));
         w.viewer.remove(w.viewer.items().first().id);
         check(client.closed() && returned(source),"an overloaded device did not go back");
         int failed=0;

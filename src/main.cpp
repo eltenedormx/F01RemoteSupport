@@ -173,7 +173,7 @@ int main(int argc,char **argv) {
     const bool background=app.arguments().contains(QString::fromLatin1(flux::Startup::background)) && request.empty() && !request.rejected;
     QLocalServer activation;
     const auto profile=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
-    const auto name="FluxDesk-"+QCryptographicHash::hash(profile.toUtf8(),QCryptographicHash::Sha256).toHex().left(32);
+    const auto name="F01Remote-"+QCryptographicHash::hash(profile.toUtf8(),QCryptographicHash::Sha256).toHex().left(32);
     QLockFile owner(QDir(profile).filePath("instance.lock"));
     if (!app.arguments().contains("--ui-check") && !profile.isEmpty() && QDir().mkpath(profile)) {
         if (owner.tryLock(0)) {

@@ -70,7 +70,7 @@ $target=Get-FluxWindowsTarget $Lite.IsPresent
 $edition=$target.Name
 # Keep earlier portable installs usable while building the next release.
 $version=(Get-Item -LiteralPath "$build\$($target.Program).exe").VersionInfo.ProductVersion
-if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Build a versioned FluxDesk executable before packaging.' }
+if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Build a versioned executable before packaging.' }
 $release=Join-Path "$root\dist\$version" $target.Directory
 $stage=Join-Path "$root\$build" ("portable-"+[guid]::NewGuid().ToString('N'))
 $out=Join-Path $stage $edition
@@ -78,14 +78,14 @@ foreach ($d in @($out,"$out\platforms","$out\tls","$out\multimedia","$out\imagef
     New-Item -ItemType Directory -Path $d -Force | Out-Null
 }
 Copy-Item "$build\$($target.Program).exe" $out
-Copy-Item "$build\FluxScreen.exe","$build\FluxService.exe" $out
-Copy-Item "$build\FluxPath.exe" $out
-Copy-Item "$build\fluxnet.dll" $out
+Copy-Item "$build\F01RemoteScreen.exe","$build\F01RemoteService.exe" $out
+Copy-Item "$build\F01RemotePath.exe" $out
+Copy-Item "$build\F01RemoteNet.dll" $out
 # The programs were signed while they were built, see packaging/details.cmake.
 if ($env:FLUX_SIGN_COMMAND) {
     $sign=$env:FLUX_SIGN_COMMAND -split ';'
-    & $sign[0] @($sign | Select-Object -Skip 1) "$out\fluxnet.dll"
-    if ($LASTEXITCODE) { throw 'Could not sign fluxnet.dll' }
+    & $sign[0] @($sign | Select-Object -Skip 1) "$out\F01RemoteNet.dll"
+    if ($LASTEXITCODE) { throw 'Could not sign F01RemoteNet.dll' }
 }
 Copy-Item "$QtRoot\plugins\platforms\qwindows.dll" "$out\platforms"
 Copy-Item "$QtRoot\plugins\tls\qopensslbackend.dll" "$out\tls"
@@ -116,27 +116,31 @@ foreach ($dll in Get-ChildItem -Path "$crt\msvcp140*.dll","$crt\vcruntime140*.dl
     Copy-Item -LiteralPath $dll.FullName -Destination $out
 }
 Copy-Item packaging\licenses\* "$out\licenses"
-Copy-Item README.md,LICENSE,NOTICE,TRADEMARKS.md $out
-New-Item -ItemType Directory -Path "$out\guides","$out\docs" -Force | Out-Null
-Copy-Item guides\desktop.md,guides\teams.md,guides\distribution.md "$out\guides"
-Copy-Item docs\mark.svg "$out\docs"
-New-Item -ItemType Directory -Path "$out\team" -Force | Out-Null
-Copy-Item team\*.py,team\*.html,team\*.css,team\*.js,team\*.woff2 "$out\team"
-Copy-Item -LiteralPath packaging\PolicyDefinitions -Destination "$out" -Recurse -Force
+Copy-Item LICENSE,NOTICE,TRADEMARKS.md $out
+# A renamed client ships no FluxDesk readme, guides, logo or team server.
+if ($target.Program -ceq 'FluxDesk') {
+    Copy-Item README.md $out
+    New-Item -ItemType Directory -Path "$out\guides","$out\docs" -Force | Out-Null
+    Copy-Item guides\desktop.md,guides\teams.md,guides\distribution.md "$out\guides"
+    Copy-Item docs\mark.svg "$out\docs"
+    New-Item -ItemType Directory -Path "$out\team" -Force | Out-Null
+    Copy-Item team\*.py,team\*.html,team\*.css,team\*.js,team\*.woff2 "$out\team"
+    Copy-Item -LiteralPath packaging\PolicyDefinitions -Destination "$out" -Recurse -Force
+}
 Set-Content -Path "$out\qt.conf" -Encoding Ascii -Value "[Paths]`nPrefix=.`nPlugins=."
 $env:PATH="$env:SystemRoot\System32;$env:SystemRoot"
 $env:QT_PLUGIN_PATH=''
 $env:QT_QPA_PLATFORM_PLUGIN_PATH=''
 $env:QT_FORCE_STDERR_LOGGING='1'
-Copy-Item "$build\FluxCheck.exe" $out
+Copy-Item "$build\F01RemoteCheck.exe" $out
 try {
     Test-FluxWindowsBinaries $out $arch
     $smoke=Start-Process -FilePath "$out\$($target.Program).exe" -ArgumentList '--check-runtime' -WindowStyle Hidden -Wait -PassThru
     if ($smoke.ExitCode) { throw "Isolated $edition runtime check failed ($($smoke.ExitCode))" }
-    & "$out\FluxCheck.exe"
+    & "$out\F01RemoteCheck.exe"
     if ($LASTEXITCODE) { throw "Isolated $edition self-test failed" }
 } finally {
-    Remove-Item -LiteralPath "$out\FluxCheck.exe" -Force
+    Remove-Item -LiteralPath "$out\F01RemoteCheck.exe" -Force
 }
 $final=Join-Path $release $edition
 New-Item -ItemType Directory -Path $release -Force | Out-Null

@@ -923,7 +923,7 @@ struct UsbShare::State {
             return -1;
         }
         auto record=d.offer.device;
-        record.path="/fluxdesk/"+d.busid;record.busid=d.busid;record.busnum=bus;record.devnum=quint32(d.id);
+        record.path="/f01remote/"+d.busid;record.busid=d.busid;record.busnum=bus;record.devnum=quint32(d.id);
         // The Linux client knows two kinds of hub: up to USB 2 and USB 3.
         if (record.speed>usbip::Super) record.speed=usbip::Super;
         d.client->write(usbip::operation(usbip::RepImport)+usbip::record(record,false));
@@ -1320,7 +1320,7 @@ void UsbPanel::render() {
     };
     const auto items=usb->items();
     if (hosting) {
-        if (!UsbShare::canAttach()) view->rows->addWidget(text(tr("This computer has no USB/IP client that FluxDesk knows. "
+        if (!UsbShare::canAttach()) view->rows->addWidget(text(tr("This computer has no USB/IP client that F01Remote knows. "
                                                                "Devices can be attached on Linux and Windows."),"warning"));
         if (items.isEmpty()) view->rows->addWidget(text(tr("Nothing is lent yet."),"note"));
         const bool tool=!UsbShare::attachTool().isEmpty();
@@ -1343,7 +1343,7 @@ void UsbPanel::render() {
         }
     } else {
         if (!usb->source()) {
-            view->rows->addWidget(text(tr("This copy of FluxDesk cannot lend USB devices."),"warning"));
+            view->rows->addWidget(text(tr("This copy of F01Remote cannot lend USB devices."),"warning"));
             view->refresh->setEnabled(false);
             return;
         }

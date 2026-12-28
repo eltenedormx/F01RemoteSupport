@@ -920,7 +920,7 @@ void put(const QString &path,const QByteArray &data) {
 // with no window, prompt or click on either computer.
 void automaticSave() {
     QTemporaryDir dir;
-    const QDir from(dir.filePath("from")),to(dir.filePath("Downloads/FluxDesk"));
+    const QDir from(dir.filePath("from")),to(dir.filePath("Downloads/F01Remote"));
     const auto large=sampleFile(3*1024*1024+17);
     put(from.filePath("report.txt"),"first");
     put(from.filePath("large.bin"),large);
@@ -1057,7 +1057,7 @@ void dropPlaces() {
     arrives("saved/note (2).txt","note","view-only drop");
     check(asked.isNull() && !QFile::exists(dir.filePath("Desktop/note (1).txt")),"view-only viewer chose a folder");
     for (auto name:{"Desktop","Projects","saved"})
-        check(QDir(dir.filePath(name)).entryList({".fluxdesk*"},QDir::AllEntries|QDir::Hidden).isEmpty(),"temporary file left behind");
+        check(QDir(dir.filePath(name)).entryList({".f01remote*"},QDir::AllEntries|QDir::Hidden).isEmpty(),"temporary file left behind");
 #ifdef Q_OS_WIN
     check(!(GetFileAttributesW(QDir::toNativeSeparators(dir.filePath("Desktop/note.txt")).toStdWString().c_str())&FILE_ATTRIBUTE_HIDDEN) &&
           !(GetFileAttributesW(QDir::toNativeSeparators(dir.filePath("Desktop/Album")).toStdWString().c_str())&FILE_ATTRIBUTE_HIDDEN),"saved file is hidden");
@@ -1883,7 +1883,7 @@ int main(int argc,char **argv) {
 #endif
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("LocalTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("LocalTest");
     try {
         const auto args=app.arguments();
         if (const auto i=args.indexOf("--reconnect-host");i>0) return reconnectHost(args.value(i+1),args.value(i+2));

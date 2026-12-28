@@ -48,7 +48,7 @@ if ($branded) {
     if ($LASTEXITCODE) {throw 'Build of desktop icon helper failed.'}
     Push-Location $assets
     try {
-        & "$build\FluxIcons.exe" --msix
+        & "$build\F01RemoteIcons.exe" --msix
         if ($LASTEXITCODE) {throw 'Tile generation failed.'}
     } finally {Pop-Location}
 }

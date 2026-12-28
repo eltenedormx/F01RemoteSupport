@@ -746,7 +746,7 @@ struct DriveServer::State {
             if (c.headers.contains("authorization") && !std::exchange(wrongSignIn,true))
                 qCWarning(lcFiles).noquote()<<"Refused a"<<QString::fromLatin1(c.method)<<"request to the shared drive"
                                            <<QString("\"%1\" with a wrong sign-in. Later refusals are not logged.").arg(label);
-            return respond(c,401,{{"WWW-Authenticate","Basic realm=\"FluxDesk drive\", charset=\"UTF-8\""}},{},true);
+            return respond(c,401,{{"WWW-Authenticate","Basic realm=\"F01Remote drive\", charset=\"UTF-8\""}},{},true);
         }
         const auto encoding=c.headers.value("transfer-encoding").toLower();
         if (!encoding.isEmpty()) {

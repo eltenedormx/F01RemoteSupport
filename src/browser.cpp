@@ -250,7 +250,7 @@ QString GuestFile::begin(const QString &into,const QString &label,qint64 size,co
     name=portable(label);
     if (name.isEmpty() || size<1 || size>web::maxFile || sha256.size()!=32) return tr("The guest offered an invalid file.");
     if (into.isEmpty() || !QFileInfo(into).isDir()) return tr("Choose a folder for files from the guest.");
-    auto next=std::make_unique<QTemporaryFile>(QDir(into).filePath(".fluxdesk-XXXXXX.part"));
+    auto next=std::make_unique<QTemporaryFile>(QDir(into).filePath(".f01remote-XXXXXX.part"));
     if (!next->open() || next->fileName().isEmpty()) {
         qCWarning(lcFiles).noquote()<<"Could not receive a file from the browser guest in"<<QDir::toNativeSeparators(into)+":"<<next->errorString();
         return tr("Cannot save to the chosen folder.");
@@ -302,7 +302,7 @@ struct BrowserShare::Tap {
 };
 BrowserShare::BrowserShare(Team *client,QWidget *parent,Link::InputSink sink)
     : QDialog(parent),team(client),output(std::move(sink)) {
-    setWindowTitle(tr("FluxDesk · Browser guest"));
+    setWindowTitle(tr("F01Remote · Browser guest"));
     setFixedWidth(520);
     auto *col=new QVBoxLayout(this);col->setContentsMargins(24,24,24,24);col->setSpacing(14);
     auto *title=new QLabel(tr("Share one display"));title->setObjectName("heading");col->addWidget(title);

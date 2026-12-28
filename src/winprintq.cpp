@@ -61,10 +61,10 @@ QueueCommand powershell(QString script) {
 QueueSpec windowsQueue(const QString &viewer,const QString &folder,const QString &tag) {
     QueueSpec spec;
     spec.kind=QueueSpec::Windows;spec.tag=tag;
-    spec.name=QString::fromUtf8("FluxDesk – ")+viewerLabel(viewer);
+    spec.name=QString::fromUtf8("F01Remote – ")+viewerLabel(viewer);
     spec.description=spec.name;
-    spec.location="FluxDesk session";
-    spec.port=QDir::toNativeSeparators(QDir(folder).filePath("fluxdesk-"+tag+".pdf"));
+    spec.location="F01Remote session";
+    spec.port=QDir::toNativeSeparators(QDir(folder).filePath("f01remote-"+tag+".pdf"));
     if (tag.size()!=8 || folder.isEmpty()) spec.name.clear();
     return spec;
 }
@@ -104,7 +104,7 @@ QString spoolFolder() {
 bool spoolPort(const QString &port,const QString &tag,const QString &folder) {
     static const QRegularExpression hex("^[0-9a-f]{8}$");
     const QFileInfo file(QDir::fromNativeSeparators(port)),parent(file.path()),expected(QDir::fromNativeSeparators(folder));
-    if (port.isEmpty() || folder.isEmpty() || !hex.match(tag).hasMatch() || file.fileName()!="fluxdesk-"+tag+".pdf") return false;
+    if (port.isEmpty() || folder.isEmpty() || !hex.match(tag).hasMatch() || file.fileName()!="f01remote-"+tag+".pdf") return false;
 #ifdef _WIN32
     constexpr auto sensitivity=Qt::CaseInsensitive;
 #else
@@ -116,7 +116,7 @@ bool spoolPort(const QString &port,const QString &tag,const QString &folder) {
 void purgeSpool(const QString &port) {
     // Only the files of a session printer in the spool folder, whatever a
     // record in the settings says.
-    static const QRegularExpression own("^fluxdesk-([0-9a-f]{8})\\.pdf$"),part("^fluxdesk-[0-9a-f]{8}\\.pdf\\.[0-9]{1,9}\\.part$");
+    static const QRegularExpression own("^f01remote-([0-9a-f]{8})\\.pdf$"),part("^f01remote-[0-9a-f]{8}\\.pdf\\.[0-9]{1,9}\\.part$");
     const QFileInfo file(QDir::fromNativeSeparators(port));
     const auto match=own.match(file.fileName());
     if (!match.hasMatch() || !spoolPort(port,match.captured(1),spoolFolder())) return;

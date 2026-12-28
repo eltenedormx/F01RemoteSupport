@@ -239,7 +239,7 @@ mod tests {
     #[test]
     fn authorities_count_until_they_are_revoked() {
         use russh::keys::ssh_key::certificate::Builder;
-        let folder = std::env::temp_dir().join(format!("fluxdesk-ca-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("f01remote-ca-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let theirs = folder.join("known_hosts");
         let trust = Trust { own: folder.join("own"), others: vec![theirs.clone()] };
@@ -263,7 +263,7 @@ mod tests {
     }
     #[test]
     fn names_wildcards_hashes_and_changes() {
-        let folder = std::env::temp_dir().join(format!("fluxdesk-trust-{}", std::process::id()));
+        let folder = std::env::temp_dir().join(format!("f01remote-trust-{}", std::process::id()));
         std::fs::create_dir_all(&folder).unwrap();
         let theirs = folder.join("known_hosts");
         let (a, b, c, d) = (key(), key(), key(), key());

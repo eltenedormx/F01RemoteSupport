@@ -183,7 +183,7 @@ void bulk() {
 }
 }
 int main(int argc,char **argv) {
-    QCoreApplication::setOrganizationName("FluxDeskCheck");QCoreApplication::setApplicationName("Freeze check");
+    QCoreApplication::setOrganizationName("F01RemoteCheck");QCoreApplication::setApplicationName("Freeze check");
     QApplication app(argc,argv);
     QTemporaryDir home;
     QStandardPaths::setTestModeEnabled(true);

@@ -7,7 +7,7 @@ Clipboard
 Share the clipboard
 Files
 Send files
-Files from the other computer go to Downloads > FluxDesk
+Files from the other computer go to Downloads > F01Remote
 Stop
 Messages
 Copied
@@ -190,7 +190,7 @@ Version %1
 Project
 Website
 Source code
-FluxDesk license
+F01Remote license
 Notice
 Components
 Network libraries
@@ -282,7 +282,7 @@ The file from the guest did not arrive intact.
 Cannot write the file from the guest.
 The file from the guest does not match its checksum.
 Cannot save the file from the guest.
-FluxDesk · Browser guest
+F01Remote · Browser guest
 Share one display
 An external guest can view this display after approval. No account required. The link expires in five minutes. The session lasts up to 30 minutes.
 The guest can also, once approved and only while checked:
@@ -372,7 +372,7 @@ Too little detail there to follow. Place the mark on an edge or a corner of the 
 A mark lost its object and is hidden. It comes back if the object does. Otherwise place it again.
 A mark did not reach the other camera. Place it again.
 A code has %1 digits. This one has %2.
-FluxDesk · Session tools
+F01Remote · Session tools
 Only available during this connection.
 Revoke session tools
 Save file…
@@ -421,10 +421,10 @@ Could not send %1. %2
 File waiting. Finish the open dialog, then choose Save file in this session.
 Save incoming file (%1)
 More options
-Keep a .fluxpart file on disconnect
+Keep a .f01part file on disconnect
 Resume from partial…
 Select a partial file
-FluxDesk partial (*.fluxpart)
+F01Remote partial (*.f01part)
 Resume from %1
 Print preview
 Already there
@@ -433,7 +433,7 @@ Replace
 Choose a folder for %1 items (%2)
 Drop files or folders here or onto a session window. Use Browse to drag shared files between sessions.
 Drop files onto the remote desktop or an open folder to save them there. Other files are saved in %1.
-Downloads > FluxDesk
+Downloads > F01Remote
 Ask where to save each file
 Opens a Save window on this computer for every incoming file. Includes print preview and resuming partial files.
 No transfer in progress.
@@ -464,7 +464,7 @@ Could not prepare %1 for the other computer.
 Saving to %1 on the other computer.
 Forward shared file
 Receive %1 (%2) from %3 and send it to %4?
-FluxDesk verifies a private temporary copy before offering it to the recipient.
+F01Remote verifies a private temporary copy before offering it to the recipient.
 Whiteboard
 Draw here in blue. The viewer can also mark your shared displays.
 Draw here in blue. For live marks, use Sessions → Mark this display.
@@ -513,8 +513,8 @@ Stop sharing
 Revoke keyboard and mouse access for the rest of this session.
 This device needs a new code after this visit.
 This device needs approval next time. Stop sharing to end this visit.
-Could not remove saved access. Turn off access before sign-in in FluxDesk.
-%1 is connected - FluxDesk
+Could not remove saved access. Turn off access before sign-in in F01Remote.
+%1 is connected - F01Remote
 %1 is connected
 Keyboard and mouse
 View only
@@ -556,7 +556,7 @@ Approve the Windows prompt as an administrator to give %1 administrator access.
 %1 has administrator access. End it in the notice at the top of the screen.
 Administrator access was not allowed.
 The Windows prompt was cancelled. Administrator access is off.
-Administrator access could not start. Keep FluxScreen.exe beside FluxDesk.
+Administrator access could not start. Keep F01RemoteScreen.exe beside F01Remote.
 %1 ended administrator access.
 Administrator access ended because its helper stopped.
 Administrator access has ended.
@@ -566,7 +566,7 @@ Release to copy to the desktop of this computer
 Copy to %1
 %1 does not accept files
 Copy to this computer
-FluxDesk · Browse shared files
+F01Remote · Browse shared files
 Choose up to 96 files. Only their names and sizes are shared. Drag a row onto a session to send or request that file. Withdraw the list to stop sharing it.
 Shared by you
 Shared by your peer
@@ -750,7 +750,7 @@ In a session: send or look at a file
 In a session: go to a screen, or tile all
 In a session: how the connection is doing
 Free software you may share under AGPL 3.0, without warranty. See LICENSE and NOTICE.
-%1 is a modified version of FluxDesk.
+%1 is a modified version of the software named below.
 © 2026 The FluxDesk authors. %1
 Check my connection
 Show log files
@@ -758,7 +758,7 @@ Choose at least one screen.
 This computer is not on a network. Connect to Wi-Fi or plug in a cable, then try again.
 Turn off control, audio, microphones and all collaboration tools for advance approval.
 Preapprove one visit
-Allow %1 to view %2 selected display(s) without another prompt? They have %3 minutes to join with an authenticator. Viewing ends after at most 15 minutes. Keep FluxDesk open.
+Allow %1 to view %2 selected display(s) without another prompt? They have %3 minutes to join with an authenticator. Viewing ends after at most 15 minutes. Keep F01Remote open.
 Viewing preapproved
 Invitation delivered
 Waiting for %1 to connect through %2.
@@ -997,7 +997,7 @@ Connection restored.
 Unsupported display selection. Select fewer or smaller displays.
 Could not create a TLS identity. Check OpenSSL support.
 This network is unavailable. Refresh the list or choose Automatic.
-Paste a complete FluxDesk invitation.
+Paste a complete F01Remote invitation.
 This local invitation requires the same network. Ask for an Automatic link to connect over the internet.
 Cannot create a secure invitation.
 Pair these computers again with a new invitation.
@@ -1010,7 +1010,7 @@ Internet connections are off. Turn them on in Settings or join the same network.
 Could not start the connection. Check your network and try again.
 Could not admit another viewer.
 The other viewer left before the session started.
-Can’t reach this computer. Make sure FluxDesk is open and you still have access.
+Can’t reach this computer. Make sure F01Remote is open and you still have access.
 Invalid internet invitation.
 Invalid internet stream.
 Connection failed.
@@ -1173,7 +1173,7 @@ Idle
 Checking…
 Checking whether this computer can be reached.
 Ready to connect.
-Not answering. FluxDesk is closed or already in a session there, or the computer is off.
+Not answering. F01Remote is closed or already in a session there, or the computer is off.
 No access
 This computer no longer allows this device. Ask for a new code.
 Connected
@@ -1192,7 +1192,7 @@ it is not a readable PDF (QPdfDocument error %1)
 start printing
 start page %1 of %2
 finish printing
-FluxDesk · Local print preview
+F01Remote · Local print preview
 lpadmin did not run, so the printer could not be added.
 Adding a printer needs administrator rights on this computer.
 Adding a printer needs an administrator account here, or membership in the lpadmin group.
@@ -1271,7 +1271,7 @@ guide pairing instructions
 Check for updates
 update upgrade new version release download install
 mcp model context protocol claude code codex cursor copilot gemini vs code agent automation ai assistant
-%1:%2 tried to pass the session on to %3. FluxDesk does not follow such redirections, because it cannot check that computer's certificate against the one you trusted and would send it your password. Connect to that computer directly.
+%1:%2 tried to pass the session on to %3. F01Remote does not follow such redirections, because it cannot check that computer's certificate against the one you trusted and would send it your password. Connect to that computer directly.
 another computer
 The connection thread could not start.
 FreeRDP refused the connection settings.
@@ -1284,18 +1284,18 @@ The password has expired. Change it at the computer first.
 This account may not sign in remotely. The computer's administrator can add it to Remote Desktop users.
 Cannot find %1.
 Cannot reach %1. Check that Remote Desktop is on and allowed through the firewall.
-The computer at %1 did not agree on a secure Remote Desktop connection. FluxDesk needs TLS or Network Level Authentication.
+The computer at %1 did not agree on a secure Remote Desktop connection. F01Remote needs TLS or Network Level Authentication.
 The encrypted connection to %1 failed.
 The computer ended the session. %1
 Remote Desktop failed. %1
 The computer ended the session.
-The computer offered only RDP's own encryption, which FluxDesk does not use.
+The computer offered only RDP's own encryption, which F01Remote does not use.
 Network Level Authentication
 Cannot prepare the connection.
-The computer sent a certificate that FluxDesk cannot read.
-The certificate of %1:%2 changed since you trusted it, so FluxDesk did not connect. Someone may be intercepting the connection.\n\nTrusted: %3\nOffered: %4\n\nIf the computer's administrator replaced the certificate, compare the offered fingerprint at the computer, then choose Forget certificate and connect again.
+The computer sent a certificate that F01Remote cannot read.
+The certificate of %1:%2 changed since you trusted it, so F01Remote did not connect. Someone may be intercepting the connection.\n\nTrusted: %3\nOffered: %4\n\nIf the computer's administrator replaced the certificate, compare the offered fingerprint at the computer, then choose Forget certificate and connect again.
 unreadable entry
-You did not trust the computer's certificate, so FluxDesk did not connect.
+You did not trust the computer's certificate, so F01Remote did not connect.
 Remote screen
 RDP · %1
 Share clipboard
@@ -1319,7 +1319,7 @@ Account
 Optional
 Domain
 Check the computer's certificate
-FluxDesk has not connected to %1:%2 before. Compare the fingerprint with the one the computer shows before you continue. On Windows, certlm.msc lists the thumbprint under Remote Desktop, Certificates. FluxDesk remembers this certificate and refuses a different one later.
+F01Remote has not connected to %1:%2 before. Compare the fingerprint with the one the computer shows before you continue. On Windows, certlm.msc lists the thumbprint under Remote Desktop, Certificates. F01Remote remembers this certificate and refuses a different one later.
 SHA-256 fingerprint
 Windows thumbprint (SHA-1)
 Issued to: %1\nIssued by: %2\nValid from %3 to %4%5
@@ -1342,16 +1342,16 @@ Choose Update access before sign-in under Startup and sign-in to use this at the
 Also before sign-in
 Not yet approved by Windows
 Remove access
-Could not remove access. Close FluxDesk and check your settings.
+Could not remove access. Close F01Remote and check your settings.
 Could not remove access before sign-in. Turn it off under Startup and sign-in.
 SSH for devices with keyboard and mouse
 They can reach the SSH server of this computer through %1. It still asks for an account here.
-Quit FluxDesk
+Quit F01Remote
 The connection was lost. The visit continues by itself if the host answers in time. Choose Stop trying to end it.
 The host did not answer in time. Ask for a new code.
 This visit is allowed once. Its access could not be saved. See Settings, Access.
 This computer can still connect without asking, as you chose before.
-Could not change this. Close FluxDesk to stop accepting connections.
+Could not change this. Close F01Remote to stop accepting connections.
 It has to ask again next time. This visit goes on until you stop it.
 Saved access is unavailable. Pair your computers again.
 Saved access is unavailable. %1
@@ -1361,7 +1361,7 @@ This device has saved access.
    ·   Privacy mode
 Displays changed. Show a new code for this device.
 Document
-FluxDesk session
+F01Remote session
 No local port was free for the printer.
 The folder for printed documents could not be created.
 Printed document
@@ -1395,14 +1395,14 @@ The other computer prints to “%1”. Documents print here on your default prin
 The other computer prints to “%1”. Documents open here in a print preview.
 Share your printers
 Let the other computer print on the printers of this computer?
-It adds a printer called “FluxDesk – %1” there. Each document opens here in a print preview before anything prints, unless you turn on printing without asking. You can stop at any time, and the printer goes away when the session ends.
+It adds a printer called “F01Remote – %1” there. Each document opens here in a print preview before anything prints, unless you turn on printing without asking. You can stop at any time, and the printer goes away when the session ends.
 Add a printer
-The other person offers their printers. Add a printer called “FluxDesk – %1” on this computer?
+The other person offers their printers. Add a printer called “F01Remote – %1” on this computer?
 Programs here can print to it until the session ends or either of you stops it. Each document goes to the other person as a PDF.
 The other person offers their printers. Answer in session tools.
 “%1” was skipped while other documents were waiting for the open preview.
 “%1” opens once the open preview is closed.
-Cannot show “%1”. FluxDesk prints unencrypted PDFs up to 12 pages and 20 MiB.
+Cannot show “%1”. F01Remote prints unencrypted PDFs up to 12 pages and 20 MiB.
 Printed “%1” on %2.
 “%1” is ready. Choose a printer in the preview.
 Computer
@@ -1644,13 +1644,13 @@ Enter the name or address of the computer.
 Enter a port from 1 to 65535.
 Enter the name of your account there.
 Enter each computer on the way as user@host or user@host:port.
-Your OpenSSH configuration reaches this computer with a ProxyCommand, which FluxDesk does not run. Choose Edit to save it here, and enter the computers on the way under Through.
+Your OpenSSH configuration reaches this computer with a ProxyCommand, which F01Remote does not run. Choose Edit to save it here, and enter the computers on the way under Through.
 Enter each variable as NAME=value.
 Connect to the desktop of %1 once, with keyboard and mouse. After that SSH works on its own.
 Ask for a new invitation to pair these computers again.
 %1 can only be reached on its own network. Join that network.
 This computer is no longer saved. Ask for a new invitation.
-Your OpenSSH configuration reaches %1 on the way with a ProxyCommand or in a circle, which FluxDesk cannot follow.
+Your OpenSSH configuration reaches %1 on the way with a ProxyCommand or in a circle, which F01Remote cannot follow.
 Your workspace only allows its own connections on this computer.
 Port %1
 SOCKS proxy: %1 here
@@ -1675,7 +1675,7 @@ Enter where to keep the key.
 The two passphrases differ.
 New SSH connection
 Edit SSH connection
-FluxDesk does not use these settings from your OpenSSH configuration: %1.
+F01Remote does not use these settings from your OpenSSH configuration: %1.
 Enter the computers on the way under Through instead.
 server.example.org or 192.168.1.20
 Your user name there
@@ -1754,7 +1754,7 @@ The shell ended.
 The program ended with signal %1.
 The program ended with code %1.
 The program ended.
-%1 · through FluxDesk
+%1 · through F01Remote
 Getting ready…
 This connection cannot be opened
 Check its settings.
@@ -1790,7 +1790,7 @@ Keep both
 Skip
 Do the same for the rest
 Sign in with a key
-FluxDesk adds the public half of your key to your account on %1. After that you can sign in without a password.
+F01Remote adds the public half of your key to your account on %1. After that you can sign in without a password.
 Create a new key…
 Add key
 Adding the key…
@@ -1800,7 +1800,7 @@ The key was added.
  The next sign-in uses it.
  To use it from now on, save this connection with the key file %1.
 Computer: %1
-%1, through FluxDesk
+%1, through F01Remote
 Account: %1
 Through: %1
 Key of the computer: %1
@@ -1845,15 +1845,15 @@ The port opens on the server. Connections to it arrive at the address you enter 
 Open tunnel
 Enter a name or address, without a URL.
 Turn off
-Could not set it up. Use the complete FluxDesk folder and approve the Windows prompt as an administrator.
+Could not set it up. Use the complete F01Remote folder and approve the Windows prompt as an administrator.
 Could not turn it off. Approve the Windows prompt as an administrator.
 Access before sign-in is on. %1 can reach this PC after a restart, at the sign-in screen and while it is locked. Windows still asks for a password there.
 Your allowed device
 All %1 allowed devices
-Access before sign-in uses another version of FluxDesk. Update it to match this one.
+Access before sign-in uses another version of F01Remote. Update it to match this one.
 A device you allowed is not part of access before sign-in yet. Update it to include every allowed device.
 Update access before sign-in
-Another account or edition of FluxDesk on this PC is set up for access before sign-in. Only one can be.
+Another account or edition of F01Remote on this PC is set up for access before sign-in. Only one can be.
 Use this account instead
 Privacy mode is set up. 
 To reach this PC before anyone signs in, first allow a device. Connect from it once and check Always allow.
@@ -1964,12 +1964,12 @@ Only these people
 Only these people (optional)
 Allow keyboard and mouse control
 The team policy allows viewing only.
-While FluxDesk is open and signed in here, the people you choose can connect without asking. Named people must also be in a chosen group. A notice names whoever is connected and can end the visit. Turning this off ends a visit in progress at once.
+While F01Remote is open and signed in here, the people you choose can connect without asking. Named people must also be in a chosen group. A notice names whoever is connected and can end the visit. Turning this off ends a visit in progress at once.
 Save
 Name this computer and choose up to 32 groups with valid names.
 Unattended support needs X11. The Wayland screen picker asks someone each time.
 Saving…
-On. The workspace lists this computer while FluxDesk is open and signed in.
+On. The workspace lists this computer while F01Remote is open and signed in.
 Off. A visit in progress has ended.
 Off on this computer. %1
 Computers you can support
@@ -2003,7 +2003,7 @@ Direct
 Touch moves the pointer. Switch to direct touch
 Touch acts where you touch. Switch to trackpad
 Transfer timed out.
-This file is too large for the version of FluxDesk on the other computer. Update it there to send files over 1 GiB.
+This file is too large for the version of F01Remote on the other computer. Update it there to send files over 1 GiB.
 Choose a readable regular file with a portable name.
 Cannot create a private temporary folder.
 Not enough free space for %1 (%2).
@@ -2012,7 +2012,7 @@ Cannot open destination.
 Cannot create the folder for received files.
 Choose a new destination for a resumable transfer.
 Cannot create a partial file here.
-Choose an incomplete FluxDesk partial file for this offer.
+Choose an incomplete F01Remote partial file for this offer.
 Could not prepare the partial file.
 Connection ended.
 Outside the preview size limit.
@@ -2194,13 +2194,13 @@ In use on the other computer
 Attached
 Devices that the other person lends appear here. You decide about each one. Programs here can use an attached device until you remove it or the session ends.
 Lend a device of this computer to the other one. It leaves this computer until you stop sharing it or the session ends. Keyboards, mice and hubs stay here.
-This computer has no USB/IP client that FluxDesk knows. Devices can be attached on Linux and Windows.
+This computer has no USB/IP client that F01Remote knows. Devices can be attached on Linux and Windows.
 Nothing is lent yet.
 Decide…
 Attach now
 The attach command is not available here.
 Attach command
-This copy of FluxDesk cannot lend USB devices.
+This copy of F01Remote cannot lend USB devices.
 Looking for devices…
 Stays on this computer.
 Programs here can use it until you remove it or the session ends.
@@ -2238,7 +2238,7 @@ Host limit
 Performance
 Stream statistics
 Disconnect all displays in this session
-FluxDesk  /  Session %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Session %1  /  %2  ·  %3 × %4  ·  %5
   ·  Input to %1 sessions
   ·  Mic on
 New virtual screens fit your monitor
@@ -2261,7 +2261,7 @@ Session %1  /  %2  ·  %3
 Monitor %1%2   ·   %3   ·   %4 × %5
 Open the new screen on
 A monitor with room
-The monitor with the fewest FluxDesk windows. Open windows stay where they are.
+The monitor with the fewest F01Remote windows. Open windows stay where they are.
 %1 windows
 1 window
 The host can enable File sharing in Share before connecting.
@@ -2305,7 +2305,7 @@ Open Windows security on the other computer? Screen sharing may stop until the d
 Windows security
 Some colors stay as they are. The other computer does not report a color profile for every display.
 Privacy mode is on. The displays there are dark, and the keyboard and mouse there are blocked.
-Privacy mode did not start. People there can see the screen. That Mac must allow FluxDesk under Accessibility and Screen Recording.
+Privacy mode did not start. People there can see the screen. That Mac must allow F01Remote under Accessibility and Screen Recording.
 Privacy mode did not start. People there can see the screen. Set it up again under Settings, Startup and sign-in on that computer.
 Privacy mode has ended. People there can see the screen.
 Privacy mode is off. People there can see the screen.
@@ -2317,7 +2317,7 @@ Nobody can connect until it is turned on again.
 Safe mode starts only basic drivers. The restart after it is normal again.
 A saved computer opens this session again when it is back.
 Gamepad %1 plays on the other computer.
-FluxDesk · Session %1 tools
+F01Remote · Session %1 tools
 The host allows no clipboard, files or messages in this session.
 Browse shared files
 Mark this display
@@ -2338,7 +2338,7 @@ The encrypted VNC connection failed: %1
 VNC connection failed: %1
  The update held a %1 rectangle of %2 × %3 at %4,%5 on a %6 × %7 screen.
  Presented SHA-256 %1, trusted %2.
-%1 Someone may be intercepting the connection. FluxDesk did not sign in.
+%1 Someone may be intercepting the connection. F01Remote did not sign in.
 Could not encrypt for RSA-AES.
 The VNC server sent damaged or forged encrypted data.
 The VNC server kept sending data while it should wait for your answer.
@@ -2410,12 +2410,12 @@ The VNC server sent an oversized pointer.
 The VNC server sent an update that draws its screen over many times.
 The VNC server sent invalid clipboard text.
 VNC · %1
-New copied text goes to the other clipboard while this is on. FluxDesk remembers your choice for this computer.
+New copied text goes to the other clipboard while this is on. F01Remote remembers your choice for this computer.
 Forget saved identity
 Only if the computer's certificate or key was replaced on purpose.
 Encrypted, but this computer's identity is not verified. That stops eavesdropping, not someone who can intercept the connection.
 Not encrypted. VNC sends the screen, keystrokes and clipboard as they are. Use it only inside a VPN or through an SSH tunnel to 127.0.0.1.
-Forget the certificate or key and the encryption that FluxDesk remembers for %1?\n\nDo this only if you know that the computer's certificate or key was replaced. The next connection asks you to check the new fingerprint.
+Forget the certificate or key and the encryption that F01Remote remembers for %1?\n\nDo this only if you know that the computer's certificate or key was replaced. The next connection asks you to check the new fingerprint.
 Forgotten. Open VNC again to check the computer's new identity.
  The computer's identity is not verified, so someone who intercepts the connection could receive this sign-in.
 This computer asks for an account name and password. Nothing is saved.%1
@@ -2425,7 +2425,7 @@ Unencrypted VNC connection
 %1 offers VNC only without encryption. Anyone on the network path between the two computers can watch the screen and what you type, and can try to work out a VNC password from what they capture.\n\nContinue only inside a VPN or a private network you trust. To protect the session, turn on VeNCrypt with TLS on that computer, or forward the VNC port through an SSH tunnel and connect to 127.0.0.1 instead.
 Connect inside my VPN
 Check the computer's identity
-Nothing on this computer vouches that you reached %1. Compare the fingerprint below with the one shown on that computer, and continue only if they match. FluxDesk then remembers it for %2 and refuses a different one.
+Nothing on this computer vouches that you reached %1. Compare the fingerprint below with the one shown on that computer, and continue only if they match. F01Remote then remembers it for %2 and refuses a different one.
 No matches. Try another name or clear the filter.
 When
 Expires
@@ -2443,11 +2443,11 @@ Save video, audio or snapshots
 System audio
 Microphones
 Camera assistance
-Checked out until %1. Check it in when you are done. FluxDesk does not save this secret.
+Checked out until %1. Check it in when you are done. F01Remote does not save this secret.
 Secret
-Copied. FluxDesk clears the clipboard in 30 seconds.
+Copied. F01Remote clears the clipboard in 30 seconds.
 Collaboration
-Choose what to allow for the next share. Files are saved where they are dropped, or in Downloads > FluxDesk. Images require acceptance. Copied text and images follow both ways while the clipboard is on.
+Choose what to allow for the next share. Files are saved where they are dropped, or in Downloads > F01Remote. Images require acceptance. Copied text and images follow both ways while the clipboard is on.
 Camera assistance · each person starts their own camera
  min
 No local limit
@@ -2457,7 +2457,7 @@ Session length
 Inactivity timeout
 Watermark
 Idle time counts from the last remote input or collaboration action. Viewing alone counts as idle. Team limits and required watermarks take precedence.
-FluxDesk workspaces
+F01Remote workspaces
 Use Personal
 Disconnect all sessions before switching workspaces.
  · Department: %1
@@ -2543,8 +2543,8 @@ Allow approved maintenance from this workspace
 Diagnostics only
 Maintenance
 Allow maintenance
-Allow administrators to run signed maintenance scripts, install signed software packages and run signed workflows on this device while FluxDesk runs? Diagnostics only collects information.
-Allowed. This device checks for approved jobs every minute while FluxDesk runs.
+Allow administrators to run signed maintenance scripts, install signed software packages and run signed workflows on this device while F01Remote runs? Diagnostics only collects information.
+Allowed. This device checks for approved jobs every minute while F01Remote runs.
 Stop allowing
 Background jobs are off for this device.
 Job history
@@ -2573,7 +2573,7 @@ Export appointments
 Calendar (*.ics)
 Stored in the workspace. Keep secrets out.
 Diagnostics
-FluxDesk %1 · %2 · %3 · %4 threads · %5 displays · %6 GiB free on system volume
+F01Remote %1 · %2 · %3 · %4 threads · %5 displays · %6 GiB free on system volume
 Draft system details here for review. Send with Reply.
 Reply
 Assign and clear booking
@@ -2658,7 +2658,7 @@ Run report
 No approvals during this period.
 Seconds are measured between approval and the last successful authorization check.
 Load audit log
-Through FluxDesk
+Through F01Remote
 OpenSSH configuration
 Saved here
 Protected
@@ -2716,7 +2716,7 @@ Move to trash
 Recordings changed. Review cleanup again.
 %1 moved to trash. %2 skipped.
 Could not update the index.
-Terminals, files and tunnels on any computer with an SSH server. Saved FluxDesk computers need no address.
+Terminals, files and tunnels on any computer with an SSH server. Saved F01Remote computers need no address.
 Address
 ssh me@server.example.org
 SSH address or command
@@ -2734,12 +2734,12 @@ Open files
 Edit…
 Remove…
 Create a key…
-Computers without FluxDesk
+Computers without F01Remote
 Open them with VNC or Windows Remote Desktop, or wake them up over the network.
 MAC address
 Host or IP
 Host ID
-Nothing here yet. Computers with FluxDesk do not need this list: connect to them with a code.
+Nothing here yet. Computers with F01Remote do not need this list: connect to them with a code.
 Search by name, group or address
 Edit computer
 Give it a name and its address on the network. The MAC address is only for waking it up.
@@ -2764,7 +2764,7 @@ For Macs with Screen Sharing on, and other VNC servers
 Edit the computer and save its address first.
 Opened the VNC viewer.
 Windows Remote Desktop
-Inside FluxDesk
+Inside F01Remote
 Opened the RDP client.
 Windows Remote Desktop app
 VNC in another app
@@ -2779,7 +2779,7 @@ Save the Windows computer’s name or address first.
 Windows sign-in
 Open %1 in your Windows Remote Desktop app?
 Install a compatible Remote Desktop client to sign in to Windows.
-Signed FluxDesk link…
+Signed F01Remote link…
 Checks the link against the host ID you saved
 Wake up
 To wake it up, edit the computer and save its MAC address first.

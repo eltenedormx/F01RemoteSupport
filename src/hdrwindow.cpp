@@ -97,10 +97,10 @@ struct HdrWindow::Impl {
         if (FAILED(hr=D3D11CreateDevice(owner.Get(),D3D_DRIVER_TYPE_UNKNOWN,nullptr,0,nullptr,0,D3D11_SDK_VERSION,&device,nullptr,&context)))
             return fail("D3D11CreateDevice",hr);
         static const ATOM type=[]{
-            WNDCLASSW c{};c.lpfnWndProc=&through;c.hInstance=GetModuleHandleW(nullptr);c.lpszClassName=L"FluxDeskHdr";
+            WNDCLASSW c{};c.lpfnWndProc=&through;c.hInstance=GetModuleHandleW(nullptr);c.lpszClassName=L"F01RemoteHdr";
             return RegisterClassW(&c);
         }();
-        window=type ? CreateWindowExW(WS_EX_NOPARENTNOTIFY,L"FluxDeskHdr",L"",WS_CHILD|WS_CLIPSIBLINGS,0,0,8,8,parent,nullptr,GetModuleHandleW(nullptr),nullptr) : nullptr;
+        window=type ? CreateWindowExW(WS_EX_NOPARENTNOTIFY,L"F01RemoteHdr",L"",WS_CHILD|WS_CLIPSIBLINGS,0,0,8,8,parent,nullptr,GetModuleHandleW(nullptr),nullptr) : nullptr;
         if (!window) return fail("CreateWindowEx",HRESULT_FROM_WIN32(GetLastError()));
         DXGI_SWAP_CHAIN_DESC1 desc{};
         desc.Width=desc.Height=8;desc.Format=DXGI_FORMAT_R10G10B10A2_UNORM;desc.SampleDesc.Count=1;

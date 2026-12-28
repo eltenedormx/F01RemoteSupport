@@ -144,7 +144,7 @@ impl SignIn<'_> {
                         MethodKind::Password => "a password",
                         MethodKind::KeyboardInteractive => "a code or password",
                         MethodKind::HostBased => "computers it knows",
-                        MethodKind::GssapiWithMic => "Kerberos, which FluxDesk does not support",
+                        MethodKind::GssapiWithMic => "Kerberos, which F01Remote does not support",
                         MethodKind::None => "nothing",
                     })
                     .collect();

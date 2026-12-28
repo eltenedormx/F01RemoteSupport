@@ -55,7 +55,7 @@ public:
         if (id) lease=new TeamShare(room->team,link,id,cfg,room->team);
         tools=std::make_unique<Collaboration>(link,true);
         tools->attachDropTarget(this);
-        tools->setWindowTitle("FluxDesk · "+who);
+        tools->setWindowTitle("F01Remote · "+who);
         connect(tools.get(),&Collaboration::available,showTools,&QWidget::setVisible);
         connect(showTools,&QPushButton::clicked,tools.get(),&Collaboration::present);
         connect(tools.get(),&Collaboration::notice,message,&QLabel::setText);
@@ -203,7 +203,7 @@ Participants::Participants(Team *workspace,Config base,QHostAddress ip,int prima
                            CaptureFactory captureSource,std::shared_ptr<SharedInput> controls)
     : QDialog(parent),team(workspace),config(std::move(base)),address(ip),source(captureSource),
       input(controls?std::move(controls):std::make_shared<SharedInput>()),first(primary) {
-    setWindowTitle("FluxDesk · Viewers");setMinimumWidth(530);
+    setWindowTitle("F01Remote · Viewers");setMinimumWidth(530);
     auto *col=new QVBoxLayout(this);col->setContentsMargins(24,20,24,20);col->setSpacing(12);
     auto *title=note(tr("Invite more viewers"));title->setObjectName("heading");col->addWidget(title);
     col->addWidget(note(tr("Each viewer invited here needs separate approval. Up to three more people who open your invitation link join "

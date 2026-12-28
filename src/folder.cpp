@@ -119,7 +119,7 @@ void setHidden(const QString &path,bool hidden) {
 #endif
 }
 GrowingFolder::GrowingFolder(const QString &into) {
-    const auto name=".fluxdesk-"+QString::number(QRandomGenerator::system()->generate64(),36);
+    const auto name=".f01remote-"+QString::number(QRandomGenerator::system()->generate64(),36);
     if (!QDir(into).mkdir(name)) return;
     place=QDir(into).filePath(name);
     setHidden(place,true);

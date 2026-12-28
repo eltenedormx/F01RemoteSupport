@@ -143,7 +143,7 @@ public:
         done("This build cannot restart or shut down the computer. Use the system menu there.");
 #else
         if (action==SafeMode) return done("Safe mode is only available on Windows.");
-        if (!qApp) return done("FluxDesk is not ready.");
+        if (!qApp) return done("F01Remote is not ready.");
         QMetaObject::invokeMethod(qApp,[action,done]{
             auto request=QDBusMessage::createMethodCall("org.freedesktop.login1","/org/freedesktop/login1",
                                                         "org.freedesktop.login1.Manager",action==Restart?"Reboot":"PowerOff");

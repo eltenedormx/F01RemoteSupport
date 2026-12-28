@@ -1715,9 +1715,9 @@ int main(int argc,char **argv) {
     QTemporaryDir temp;
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("VncCheck");
+    app.setOrganizationName("F01Remote");app.setApplicationName("VncCheck");
     // An authority that only this run trusts, certificates from it, and certificates from nobody.
-    const auto authority=identity("FluxDesk test authority",{},true);
+    const auto authority=identity("F01Remote test authority",{},true);
     const auto named=identity("127.0.0.1","IP:127.0.0.1,DNS:localhost",false,&authority);
     const auto elsewhere=identity("vnc.example","DNS:vnc.example",false,&authority);
     const auto self=identity("Self-signed desk","IP:127.0.0.1"),other=identity("Other desk","IP:127.0.0.1");

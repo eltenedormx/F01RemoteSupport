@@ -75,9 +75,9 @@ QByteArray realPdf() {
     buffer.open(QIODevice::WriteOnly);
     {
         QPdfWriter writer(&buffer);
-        writer.setTitle("FluxDesk printing test");
+        writer.setTitle("F01Remote printing test");
         QPainter painter(&writer);
-        painter.drawText(QPointF(200,200),"FluxDesk printing test");
+        painter.drawText(QPointF(200,200),"F01Remote printing test");
     }
     return buffer.data();
 }
@@ -252,8 +252,8 @@ QString decodedScript(const QueueCommand &c) {
 // A CUPS queue that needs no account of this system, so it works anywhere.
 QueueSpec testQueue(const QString &name) {
     QueueSpec spec;
-    spec.kind=QueueSpec::Cups;spec.tag=randomTag();spec.name="FluxDesk-"+name+"-"+spec.tag;
-    spec.description=QString::fromUtf8("FluxDesk – ")+name;spec.uri="ipp://127.0.0.1:1/ipp/print/x";spec.user="tester";
+    spec.kind=QueueSpec::Cups;spec.tag=randomTag();spec.name="F01Remote-"+name+"-"+spec.tag;
+    spec.description=QString::fromUtf8("F01Remote – ")+name;spec.uri="ipp://127.0.0.1:1/ipp/print/x";spec.user="tester";
     return spec;
 }
 QString recordKey(const QString &tag) {return "printerQueues/"+tag;}
@@ -361,7 +361,7 @@ void codec() {
 
 void server() {
     IppPrinter printer;
-    printer.describe("FluxDesk-test",QString::fromUtf8("FluxDesk – Alice <b>"),"Test");
+    printer.describe("F01Remote-test",QString::fromUtf8("F01Remote – Alice <b>"),"Test");
     check(printer.start(),"The printer did not start");
     const auto uri=printer.uri();
     const auto port=quint16(uri.port());
@@ -404,7 +404,7 @@ void server() {
         QTcpSocket socket;
         check(connectTo(socket,port),"Cannot reach the printer");
         reply=exchange(socket,post(target,encode(m)+document,chunked));
-        check(reply.status==401 && reply.headers.contains("WWW-Authenticate: Basic realm=\"FluxDesk\""),
+        check(reply.status==401 && reply.headers.contains("WWW-Authenticate: Basic realm=\"F01Remote\""),
               QString("%1 without the right credentials got %2").arg(what).arg(reply.status));
     }
     {
@@ -561,7 +561,7 @@ void server() {
         check(reply.status==status,QString("Unexpected HTTP status %1 for %2").arg(reply.status).arg(what));
     }
     reply=raw(port,"GET "+path+" HTTP/1.1\r\n"+host+"\r\n");
-    check(reply.status==200 && reply.body.contains("FluxDesk") && reply.body.contains("&lt;b&gt;") && !reply.body.contains("<b>"),
+    check(reply.status==200 && reply.body.contains("F01Remote") && reply.body.contains("&lt;b&gt;") && !reply.body.contains("<b>"),
           "The information page is missing or unescaped");
     // Two requests in one write on a connection that stays open.
     {
@@ -662,7 +662,7 @@ void relay(const std::shared_ptr<FakeSystem> &system) {
     const auto name=arguments.at(1);
     const QUrl uri(arguments.at(arguments.indexOf("-v")+1));
     check(uri.host()=="127.0.0.1" && uri.path().size()==43 && uri.password().size()==32,"The queue sends to "+uri.path());
-    check(wire.viewer.printerName()==QString::fromUtf8("FluxDesk – Alice’s Mac"),"The viewer shows "+wire.viewer.printerName());
+    check(wire.viewer.printerName()==QString::fromUtf8("F01Remote – Alice’s Mac"),"The viewer shows "+wire.viewer.printerName());
     const auto tag=name.right(8);
     check(QSettings().contains(recordKey(tag)) && QFileInfo::exists(lockPath(tag)),"The queue has no record for the cleanup");
 
@@ -766,7 +766,7 @@ void spoolRelay(const std::shared_ptr<FakeSystem> &system) {
     QObject::connect(&wire.viewer,&PrintRelay::document,&wire.context,[&](const QByteArray &pdf,const PrintOptions &o){received.push_back({pdf,o});});
     wire.viewer.offer("Windows viewer");
     check(until([&]{return wire.viewer.phase()==PrintRelay::Phase::Active;}),"The Windows printer never came");
-    check(wire.viewer.printerName()==QString::fromUtf8("FluxDesk – Windows viewer"),"The viewer shows "+wire.viewer.printerName());
+    check(wire.viewer.printerName()==QString::fromUtf8("F01Remote – Windows viewer"),"The viewer shows "+wire.viewer.printerName());
     static const QRegularExpression portLine("\\$port='([^']*)'");
     const auto port=QDir::fromNativeSeparators(portLine.match(decodedScript(system->seen().value(0))).captured(1));
     check(QFileInfo(port).absolutePath()==folder.absolutePath() && port.endsWith(".pdf"),"The port is "+port);
@@ -1001,14 +1001,14 @@ void commands() {
 #ifndef _WIN32
     const auto spec=cupsQueue(QString::fromUtf8("Alice's Mac\u202eevil"),"ipp://127.0.0.1:5000/ipp/print/abc","1a2b3c4d");
     check(!spec.user.isEmpty(),"No usable account name here");
-    check(spec.name=="FluxDesk-Alices-Macevil-1a2b3c4d","Unexpected queue name "+spec.name);
-    check(spec.description==QString::fromUtf8("FluxDesk – Alices Macevil"),"Unexpected description "+spec.description);
+    check(spec.name=="F01Remote-Alices-Macevil-1a2b3c4d","Unexpected queue name "+spec.name);
+    check(spec.description==QString::fromUtf8("F01Remote – Alices Macevil"),"Unexpected description "+spec.description);
     const auto add=addCommands(spec);
     check(add.size()==1 && add[0].program.endsWith("lpadmin") && add[0].arguments==QStringList{
-        "-p",spec.name,"-E","-v","ipp://127.0.0.1:5000/ipp/print/abc","-m","everywhere","-D",spec.description,"-L","FluxDesk session",
+        "-p",spec.name,"-E","-v","ipp://127.0.0.1:5000/ipp/print/abc","-m","everywhere","-D",spec.description,"-L","F01Remote session",
         "-o","printer-is-shared=false","-o","printer-error-policy=abort-job","-u","allow:"+spec.user},"Unexpected lpadmin arguments");
     check(removeCommands(spec).size()==1 && removeCommands(spec)[0].arguments==QStringList{"-x",spec.name},"Unexpected removal");
-    const QRegularExpression valid("^FluxDesk-[A-Za-z0-9-]{1,24}-1a2b3c4d$");
+    const QRegularExpression valid("^F01Remote-[A-Za-z0-9-]{1,24}-1a2b3c4d$");
     for (const auto &viewer:{QString(),QString("   "),QString("../../etc/passwd"),QString("a,b@c;d"),QString(300,'x'),
                              QString::fromUtf8("\xf0\x9f\x98\x80"),QString("-- -x"),QString("Printer\nName")}) {
         const auto s=cupsQueue(viewer,"ipp://127.0.0.1:1/x","1a2b3c4d");
@@ -1021,16 +1021,16 @@ void commands() {
 #endif
     check(randomTag().size()==8 && randomTag()!=randomTag(),"Tags are not random");
 
-    const auto w=windowsQueue(QString::fromUtf8("Bob’s PC"),"C:/Users/O'Brien/AppData/Local/FluxDesk/Printing","1a2b3c4d");
-    check(w.name==QString::fromUtf8("FluxDesk – Bob’s PC"),"Unexpected Windows name "+w.name);
-    check(QDir::fromNativeSeparators(w.port)=="C:/Users/O'Brien/AppData/Local/FluxDesk/Printing/fluxdesk-1a2b3c4d.pdf","Unexpected port "+w.port);
+    const auto w=windowsQueue(QString::fromUtf8("Bob’s PC"),"C:/Users/O'Brien/AppData/Local/F01Remote/Printing","1a2b3c4d");
+    check(w.name==QString::fromUtf8("F01Remote – Bob’s PC"),"Unexpected Windows name "+w.name);
+    check(QDir::fromNativeSeparators(w.port)=="C:/Users/O'Brien/AppData/Local/F01Remote/Printing/f01remote-1a2b3c4d.pdf","Unexpected port "+w.port);
     const auto adding=windowsCommands(w,true),removing=windowsCommands(w,false);
     check(adding==addCommands(w) && removing==removeCommands(w),"The Windows commands are not used");
     check(adding.size()==1 && adding[0].program.endsWith("\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",Qt::CaseInsensitive) &&
           adding[0].arguments.contains("-NonInteractive") && adding[0].arguments.contains("-NoProfile"),"PowerShell is not started safely");
     const auto script=decodedScript(adding[0]);
-    check(script.contains(QString::fromUtf8("$name='FluxDesk – Bob’s PC'")),"The printer name is not quoted: "+script);
-    check(script.contains("O''Brien") && script.contains("fluxdesk-1a2b3c4d.pdf'"),"The port is not quoted: "+script);
+    check(script.contains(QString::fromUtf8("$name='F01Remote – Bob’s PC'")),"The printer name is not quoted: "+script);
+    check(script.contains("O''Brien") && script.contains("f01remote-1a2b3c4d.pdf'"),"The port is not quoted: "+script);
     check(script.contains("Add-PrinterPort -Name $port") && script.contains("-DriverName 'Microsoft Print To PDF' -PortName $port") &&
           script.contains("exit 3") && script.contains("exit 5") && script.contains("Remove-PrinterPort"),"Unexpected script "+script);
     // Get-Printer, Get-PrinterPort and their Remove- versions take -Name as
@@ -1044,9 +1044,9 @@ void commands() {
     check(cleanup.contains("Get-PrintJob -PrinterObject $printer | Remove-PrintJob; $printer | Remove-Printer") &&
           cleanup.contains("Find-Port | Remove-PrinterPort"),"Unexpected removal "+cleanup);
     // Wildcards and quotes never reach a name.
-    const auto wild=windowsQueue(QString::fromUtf8("[a-z]*?`'\"x\u0007"),"C:/Users/Dana/AppData/Local/FluxDesk/Printing","1a2b3c4d");
-    check(wild.name==QString::fromUtf8("FluxDesk – a-zx"),"Unexpected Windows name "+wild.name);
-    check(decodedScript(windowsCommands(wild,false)[0]).contains(QString::fromUtf8("$name='FluxDesk – a-zx'")),"The name is not passed literally");
+    const auto wild=windowsQueue(QString::fromUtf8("[a-z]*?`'\"x\u0007"),"C:/Users/Dana/AppData/Local/F01Remote/Printing","1a2b3c4d");
+    check(wild.name==QString::fromUtf8("F01Remote – a-zx"),"Unexpected Windows name "+wild.name);
+    check(decodedScript(windowsCommands(wild,false)[0]).contains(QString::fromUtf8("$name='F01Remote – a-zx'")),"The name is not passed literally");
     check(windowsQueue("Bob","","1a2b3c4d").name.isEmpty(),"A printer without a folder got a name");
 
     check(queueProblem(w,QueueForbidden,{}).contains("administrator") && queueProblem(w,QueueExists,{}).contains("already exists") &&
@@ -1072,24 +1072,24 @@ void records(const std::shared_ptr<FakeSystem> &system) {
     // A crash leaves a record. The next start removes the queue and it.
     system->clear();
     const auto crashed=randomTag();
-    QSettings().setValue(recordKey(crashed),QVariantMap{{"kind",1},{"name","FluxDesk-Crash-"+crashed},{"port",""},{"attempts",0}});
+    QSettings().setValue(recordKey(crashed),QVariantMap{{"kind",1},{"name","F01Remote-Crash-"+crashed},{"port",""},{"attempts",0}});
     // Its lock names a process that no longer runs.
     QDir().mkpath(QFileInfo(lockPath(crashed)).path());
     save(lockPath(crashed),QString("999999\n%1\n%2\n").arg(QCoreApplication::applicationName(),QSysInfo::machineHostName()).toUtf8());
     check(removeStaleQueues(system->runner())==1,"A crashed queue was not removed");
-    check(system->seen().size()==1 && system->seen()[0].arguments==QStringList{"-x","FluxDesk-Crash-"+crashed},"Unexpected cleanup command");
+    check(system->seen().size()==1 && system->seen()[0].arguments==QStringList{"-x","F01Remote-Crash-"+crashed},"Unexpected cleanup command");
     check(!QSettings().contains(recordKey(crashed)) && !QFileInfo::exists(lockPath(crashed)),"The crashed queue's record stayed");
 
     // A queue that is already gone counts as removed.
     system->clear();
     const auto gone=randomTag();
-    QSettings().setValue(recordKey(gone),QVariantMap{{"kind",1},{"name","FluxDesk-Gone-"+gone},{"attempts",0}});
+    QSettings().setValue(recordKey(gone),QVariantMap{{"kind",1},{"name","F01Remote-Gone-"+gone},{"attempts",0}});
     system->behavior=[](const QueueCommand &,QByteArray *output){if (output) *output="lpadmin: The printer or class does not exist.";return 1;};
     check(removeStaleQueues(system->runner())==1 && !QSettings().contains(recordKey(gone)),"A queue that is gone kept its record");
 
     // A removal that keeps failing is tried at five starts, then forgotten.
     const auto stuck=randomTag();
-    QSettings().setValue(recordKey(stuck),QVariantMap{{"kind",1},{"name","FluxDesk-Stuck-"+stuck},{"attempts",0}});
+    QSettings().setValue(recordKey(stuck),QVariantMap{{"kind",1},{"name","F01Remote-Stuck-"+stuck},{"attempts",0}});
     system->behavior=[](const QueueCommand &,QByteArray *output){if (output) *output="lpadmin: Bad file descriptor";return 1;};
     for (int start=1;start<5;++start) {
         check(removeStaleQueues(system->runner())==0 && QSettings().value(recordKey(stuck)).toMap().value("attempts").toInt()==start,
@@ -1099,8 +1099,8 @@ void records(const std::shared_ptr<FakeSystem> &system) {
 
     // Records that this code never writes are dropped without a command.
     system->clear();system->behavior={};
-    QSettings().setValue(recordKey("ABCDEF12"),QVariantMap{{"kind",1},{"name","FluxDesk-x"}});
-    QSettings().setValue(recordKey("1234567"),QVariantMap{{"kind",1},{"name","FluxDesk-y"}});
+    QSettings().setValue(recordKey("ABCDEF12"),QVariantMap{{"kind",1},{"name","F01Remote-x"}});
+    QSettings().setValue(recordKey("1234567"),QVariantMap{{"kind",1},{"name","F01Remote-y"}});
     QSettings().setValue(recordKey("aaaaaaaa"),QVariantMap{{"kind",1},{"name",""}});
     removeStaleQueues(system->runner());
     check(system->seen().isEmpty() && QSettings().allKeys().filter("printerQueues").isEmpty(),"A strange record ran a command or stayed");
@@ -1124,20 +1124,20 @@ void records(const std::shared_ptr<FakeSystem> &system) {
     system->clear();
     QTemporaryDir outside;
     const auto tag=randomTag();
-    const auto victim=outside.filePath("fluxdesk-"+tag+".pdf");
+    const auto victim=outside.filePath("f01remote-"+tag+".pdf");
     save(victim,"keep");
     save(folder.filePath("keep.pdf"),"keep");
     const auto port=[&](const QString &t){return windowsQueue("x",spoolFolder(),t).port;};
-    const auto name=QString::fromUtf8("FluxDesk – Win");
+    const auto name=QString::fromUtf8("F01Remote – Win");
     const auto dotted=randomTag();
     const std::vector<std::pair<QString,QVariantMap>> planted{
         {tag,{{"kind",2},{"name",name},{"port",QDir::toNativeSeparators(victim)}}},
         {randomTag(),{{"kind",2},{"name","*"},{"port",port(tag)}}},
-        {randomTag(),{{"kind",2},{"name",QString::fromUtf8("FluxDesk – [a-z]*")},{"port",port(tag)}}},
+        {randomTag(),{{"kind",2},{"name",QString::fromUtf8("F01Remote – [a-z]*")},{"port",port(tag)}}},
         {randomTag(),{{"kind",2},{"name",name},{"port",folder.filePath("keep.pdf")}}},
-        {dotted,{{"kind",2},{"name",name},{"port",folder.filePath("../Elsewhere/fluxdesk-"+dotted+".pdf")}}},
+        {dotted,{{"kind",2},{"name",name},{"port",folder.filePath("../Elsewhere/f01remote-"+dotted+".pdf")}}},
         {randomTag(),{{"kind",1},{"name","Office"}}},
-        {randomTag(),{{"kind",1},{"name","FluxDesk-Office-Printer"}}},
+        {randomTag(),{{"kind",1},{"name","F01Remote-Office-Printer"}}},
     };
     for (const auto &[key,record]:planted) QSettings().setValue(recordKey(key),record);
     removeStaleQueues(system->runner());
@@ -1146,11 +1146,11 @@ void records(const std::shared_ptr<FakeSystem> &system) {
     check(QFileInfo::exists(victim) && QFileInfo::exists(folder.filePath("keep.pdf")),"A file outside the printer's own was deleted");
     folder.remove("keep.pdf");
     check(spoolPort(port(tag),tag,spoolFolder()) && !spoolPort(port(tag),randomTag(),spoolFolder()) && !spoolPort(victim,tag,spoolFolder()) &&
-          !spoolPort(folder.filePath("../Elsewhere/fluxdesk-"+tag+".pdf"),tag,spoolFolder()) &&
+          !spoolPort(folder.filePath("../Elsewhere/f01remote-"+tag+".pdf"),tag,spoolFolder()) &&
           !spoolPort(port(tag),tag,{}) && !spoolPort({},tag,spoolFolder()),"The spool port check is wrong");
     check(recordedQueue(tag,{{"kind",2},{"name",name},{"port",port(tag)}}).name==name &&
-          recordedQueue(tag,{{"kind",1},{"name","FluxDesk-Win-"+tag}}).name=="FluxDesk-Win-"+tag &&
-          recordedQueue(tag,{{"kind",1},{"name","FluxDesk-Win-"+tag},{"port",port(tag)}}).name.isEmpty(),"Good records are refused, or a bad one taken");
+          recordedQueue(tag,{{"kind",1},{"name","F01Remote-Win-"+tag}}).name=="F01Remote-Win-"+tag &&
+          recordedQueue(tag,{{"kind",1},{"name","F01Remote-Win-"+tag},{"port",port(tag)}}).name.isEmpty(),"Good records are refused, or a bad one taken");
 
     // A queue that goes while it is still being added is removed after that.
     system->clear();
@@ -1169,7 +1169,7 @@ void records(const std::shared_ptr<FakeSystem> &system) {
 void spool() {
     QDir dir(spoolFolder());
     dir.mkpath(".");
-    const auto port=dir.filePath("fluxdesk-1a2b3c4d.pdf");
+    const auto port=dir.filePath("f01remote-1a2b3c4d.pdf");
     save(port+".7.part","%PDF-1.7 from an earlier run");
     auto folder=std::make_unique<SpoolFolder>(port);
     int ready=0;
@@ -1324,7 +1324,7 @@ int ipptool(const QString &tool) {
         if (QFileInfo::exists(QString(dir)+"/print-job.test")) {folder=dir;break;}
     if (folder.isEmpty()) {std::puts("Skipped: the ipptool test files are missing.");return 77;}
     IppPrinter printer;
-    printer.describe("FluxDesk-ipptool",QString::fromUtf8("FluxDesk – ipptool"),"Test");
+    printer.describe("F01Remote-ipptool",QString::fromUtf8("F01Remote – ipptool"),"Test");
     check(printer.start(),"The printer did not start");
     QTemporaryDir dir;
     const auto document=realPdf();
@@ -1359,7 +1359,7 @@ int ipptool(const QString &tool) {
 int realQueue() {
     if (qEnvironmentVariableIntValue("FLUX_PRINT_QUEUE")!=1) {std::puts("Skipped: set FLUX_PRINT_QUEUE=1.");return 77;}
     IppPrinter printer;
-    printer.describe("FluxDesk-test",QString::fromUtf8("FluxDesk – test"),"Test");
+    printer.describe("F01Remote-test",QString::fromUtf8("F01Remote – test"),"Test");
     check(printer.start(),"The printer did not start");
     const auto spec=cupsQueue("Real queue test",printer.uri().toString(),randomTag());
     PrintQueue queue;
@@ -1388,7 +1388,7 @@ int realQueue() {
     check(save(file,realPdf()),"Cannot write the test document");
     QProcess lp;
     lp.setProcessChannelMode(QProcess::MergedChannels);
-    lp.start("lp",{"-d",spec.name,"-t","FluxDesk real queue test",file});
+    lp.start("lp",{"-d",spec.name,"-t","F01Remote real queue test",file});
     check(until([&]{return lp.state()==QProcess::NotRunning;},30000) && lp.exitCode()==0,"lp failed: "+QString::fromUtf8(lp.readAll()));
     IppPrinter::Job job;
     bool taken=false; // take() hands a document out once, and until() asks one more time.
@@ -1411,7 +1411,7 @@ int realQueue() {
 
 int main(int argc,char **argv) {
     QApplication app(argc,argv);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("PrinterTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("PrinterTest");
     QStandardPaths::setTestModeEnabled(true);
     QTemporaryDir settings;
     QSettings::setDefaultFormat(QSettings::IniFormat);

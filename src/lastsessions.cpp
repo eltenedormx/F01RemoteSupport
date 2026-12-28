@@ -107,7 +107,7 @@ void Home::reopenSessions() {
         waiting.append(std::move(next));
     }
     if (waiting.isEmpty()) return;
-    qCInfo(lcSession)<<"Opening"<<waiting.size()<<"sessions again that were open when FluxDesk ended.";
+    qCInfo(lcSession)<<"Opening"<<waiting.size()<<"sessions again that were open when F01Remote ended.";
     asked.start();
     showWaiting();
     rejoin();

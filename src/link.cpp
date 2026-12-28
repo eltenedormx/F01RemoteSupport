@@ -242,7 +242,7 @@ bool Link::identity() {
     X509_set_pubkey(x.get(),key.get());
     // A separate name: OpenSSL 4 returns the certificate's own one as const.
     std::unique_ptr<X509_NAME,decltype(&X509_NAME_free)> name(X509_NAME_new(),X509_NAME_free);
-    if (!name || !X509_NAME_add_entry_by_txt(name.get(),"CN",MBSTRING_ASC,reinterpret_cast<const unsigned char *>("FluxDesk"),-1,-1,0)
+    if (!name || !X509_NAME_add_entry_by_txt(name.get(),"CN",MBSTRING_ASC,reinterpret_cast<const unsigned char *>("F01Remote"),-1,-1,0)
         || !X509_set_subject_name(x.get(),name.get()) || !X509_set_issuer_name(x.get(),name.get())) return false;
     if (!X509_sign(x.get(),key.get(),EVP_sha256()) || !PEM_write_bio_X509(c.get(),x.get())
         || !PEM_write_bio_PrivateKey(k.get(),key.get(),nullptr,nullptr,0,nullptr,nullptr)) return false;
@@ -275,7 +275,7 @@ void Link::joinWithOptions(const QString &text,RelayAccess relays) {
     if (phase!=Phase::Idle) return;
     cfg.relays=relays;
     invite = Invite::parse(text);
-    if (!invite.valid()) return stop(tr("Paste a complete FluxDesk invitation."));
+    if (!invite.valid()) return stop(tr("Paste a complete F01Remote invitation."));
     if (!invite.internet.isEmpty()) return openInternet();
     if (!invite.address.isLoopback() && !onLocalNetwork(invite.address))
         return stop(tr("This local invitation requires the same network. Ask for an Automatic link to connect over the internet."));
@@ -315,7 +315,7 @@ Link::DoorRoute Link::doorRoute(const QByteArray &door,const QByteArray &routes,
 bool Link::directOnly() {
 #ifdef Q_OS_WIN
     static const bool required=[]{
-        QSettings policy("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\FluxDesk",QSettings::Registry64Format);
+        QSettings policy("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\F01Remote",QSettings::Registry64Format);
         if (!policy.contains("DirectOnly")) return false;
         bool valid=false;
         int value=policy.value("DirectOnly").toInt(&valid);
@@ -442,7 +442,7 @@ void Link::internetEvent(quint32 type,QByteArray data) {
         const bool unreachable=saved && !hosting && phase!=Phase::Live;
         // The person only learns that the computer can't be reached. The log keeps why.
         if (unreachable) qCWarning(lcNet).noquote()<<tag()<<"transport ended:"<<QString::fromUtf8(data);
-        return stop(unreachable ? tr("Can’t reach this computer. Make sure FluxDesk is open and you still have access.") : translated(QString::fromUtf8(data)));
+        return stop(unreachable ? tr("Can’t reach this computer. Make sure F01Remote is open and you still have access.") : translated(QString::fromUtf8(data)));
     }
     if (type==8 && data.size()==8) {
         const auto guest=qFromBigEndian<quint64>(data.constData());

@@ -263,7 +263,7 @@ void session() {
     // A file from the host lands in Downloads, and never over another one.
     QByteArray letter(300000,Qt::Uninitialized);
     for (int i=0;i<letter.size();++i) letter[i]=char(i*7+i/251);
-    QDir saved(downloads.path()+"/FluxDesk");
+    QDir saved(downloads.path()+"/F01Remote");
     for (const QString name:{"letter.txt","letter (2).txt"}) {
         check(until(5000,[&]{return !files.busy();}) && files.offerBytes("letter.txt",letter),"the host could not offer a file");
         check(until(10000,[&]{return saved.exists(name);}),"a file did not arrive");
@@ -856,7 +856,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("MobileTest"+QString::number(app.applicationPid()));
+    app.setOrganizationName("F01Remote");app.setApplicationName("MobileTest"+QString::number(app.applicationPid()));
     app.setQuitOnLastWindowClosed(false);
     int result=0;
     try {

@@ -320,6 +320,12 @@ struct Encoder::Impl : Engine {
         options = {deep ? "hevc_videotoolbox" : "h264_videotoolbox"};
     }
 #endif
+    // Quick Sync ruins small pictures that get far more bits than they need.
+    qint64 bitsPerSecond(int kbps) const {
+        const qint64 bits = kbps*1000LL;
+        if (qstrcmp(ctx->codec->name,"hevc_qsv") && qstrcmp(ctx->codec->name,"h264_qsv")) return bits;
+        return qMin(bits, qint64(ctx->width)*ctx->height*ctx->framerate.num*8);
+    }
     bool open(QByteArray name, Capture &source) {
         direct = name.startsWith('@');
         if (direct) name.remove(0,1);
@@ -340,7 +346,7 @@ struct Encoder::Impl : Engine {
         // fresh keyframe would have to mend. On a narrow connection a
         // regular one only takes bits away from the picture.
         ctx->max_b_frames = 0; ctx->gop_size = qMin(cfg.fps*600,32000);
-        ctx->bit_rate = targetKbps * 1000LL;
+        ctx->bit_rate = bitsPerSecond(targetKbps);
         ctx->rc_max_rate = ctx->bit_rate;
         // A two-frame reservoir at 120 Hz gives a full desktop keyframe
         // just 16 ms of bits. Allow at least 33 ms on new Internet sessions
@@ -398,6 +404,10 @@ struct Encoder::Impl : Engine {
         } else if (name == "h264_qsv") {
             set("async_depth","1"); set("preset","veryfast"); set("look_ahead","0");
             ctx->pix_fmt = AV_PIX_FMT_NV12;
+            // At high frame rates a whole keyframe needs at least 33 ms of bits.
+            // Above Full HD the picture stays closer without deblocking.
+            ctx->rc_buffer_size = int(ctx->bit_rate*2/qMin(cfg.fps,60));
+            if (ctx->width>1920) set("dblk_idc","1");
             label = "Quick Sync";
         } else {
             set("realtime","1"); set("allow_sw","0"); set("prio_speed","1");
@@ -414,7 +424,7 @@ struct Encoder::Impl : Engine {
             // Without full chroma input, swscale takes the color of every
             // other pixel only, even for 4:4:4.
             convert = sws_getContext(ctx->width,ctx->height,AV_PIX_FMT_BGRA,ctx->width,ctx->height,ctx->pix_fmt,
-                whole ? SWS_POINT|SWS_FULL_CHR_H_INP : SWS_FAST_BILINEAR,nullptr,nullptr,nullptr);
+                whole ? SWS_POINT|SWS_FULL_CHR_H_INP : SWS_BILINEAR,nullptr,nullptr,nullptr);
             if (!convert) return fail("swscale cannot convert the pictures for it");
             const int *coeff = sws_getCoefficients(SWS_CS_ITU709);
             sws_setColorspaceDetails(convert,coeff,1,coeff,0,0,65536,65536);
@@ -427,6 +437,10 @@ struct Encoder::Impl : Engine {
     bool compress(Capture &source, Packet &out) {
         auto f = frame();
         f->format = ctx->pix_fmt; f->width = ctx->width; f->height = ctx->height;
+        f->color_range = ctx->color_range;
+        f->colorspace = ctx->colorspace;
+        f->color_primaries = ctx->color_primaries;
+        f->color_trc = ctx->color_trc;
         f->pts = pts++;
         QImage img;
 #ifdef _WIN32
@@ -566,7 +580,7 @@ void Encoder::setTargetKbps(int kbps) {
     // NVENC supports in-place bitrate updates. Other backends retain
     // their original configuration and the sender adjusts capture pacing.
     if (p->ctx && p->label.startsWith("NVENC")) {
-        p->ctx->bit_rate=kbps*1000LL;
+        p->ctx->bit_rate=p->bitsPerSecond(kbps);
         p->ctx->rc_max_rate=p->ctx->bit_rate;
         p->ctx->rc_buffer_size=int(p->ctx->bit_rate*2/(p->cfg.compactStart?qMin(p->cfg.fps,60):p->cfg.fps));
     }
@@ -893,7 +907,8 @@ QImage Picture::image() const {
     if (codec==Codec::Deep) return fromDeep(f);
     // Without full chroma, swscale gives two neighbouring pixels one color.
     auto *s = sws_getContext(f.width,f.height,AVPixelFormat(f.format),f.width,f.height,AV_PIX_FMT_BGRA,
-                             f.format==AV_PIX_FMT_YUV444P ? SWS_POINT|SWS_FULL_CHR_H_INT : SWS_FAST_BILINEAR,nullptr,nullptr,nullptr);
+                             f.format==AV_PIX_FMT_YUV444P ? SWS_POINT|SWS_FULL_CHR_H_INT :
+                             f.format==AV_PIX_FMT_NV12 ? SWS_POINT : SWS_FAST_BILINEAR,nullptr,nullptr,nullptr);
     if (!s) return {};
     // NVENC converts the desktop by the older standard, and says so.
     auto coeff = sws_getCoefficients(f.colorspace==AVCOL_SPC_BT470BG || f.colorspace==AVCOL_SPC_SMPTE170M ? SWS_CS_ITU601 : SWS_CS_ITU709);

@@ -72,7 +72,7 @@ Outcome run(const std::wstring &word,const QByteArray &settings) {
         return Outcome::Failed;
     }
     SECURITY_ATTRIBUTES security{sizeof(security),access,FALSE};
-    auto pipe=CreateNamedPipeW((L"\\\\.\\pipe\\FluxDesk.Setup."+token).c_str(),
+    auto pipe=CreateNamedPipeW((L"\\\\.\\pipe\\F01Remote.Setup."+token).c_str(),
         PIPE_ACCESS_OUTBOUND|FILE_FLAG_FIRST_PIPE_INSTANCE|FILE_FLAG_OVERLAPPED,PIPE_TYPE_BYTE|PIPE_REJECT_REMOTE_CLIENTS,
         1,65536,0,0,&security);
     const auto pipeError=GetLastError();
@@ -91,7 +91,7 @@ Outcome run(const std::wstring &word,const QByteArray &settings) {
     }
     auto params=word;
     if (!settings.isEmpty()) params+=L" "+std::to_wstring(GetCurrentProcessId())+L" "+token;
-    if (!startElevated(L"FluxService.exe",serviceHash,params,process))
+    if (!startElevated(L"F01RemoteService.exe",serviceHash,params,process))
         return GetLastError()==ERROR_CANCELLED ? Outcome::Cancelled : Outcome::Failed;
     const auto ready=[&](BOOL done) {
         DWORD size=0;
@@ -110,22 +110,22 @@ Outcome run(const std::wstring &word,const QByteArray &settings) {
         ULONG client=0;
         if (!ready(ConnectNamedPipe(pipe,&state)) || !GetNamedPipeClientProcessId(pipe,&client) || client!=GetProcessId(process)) {
             if (client && client!=GetProcessId(process))
-                qCWarning(lcAccess).noquote()<<QString("Refused process %1 on the setup pipe of FluxService.exe (process %2).").arg(client).arg(GetProcessId(process));
-            else qCWarning(lcAccess).noquote()<<"FluxService.exe did not connect to its setup pipe:"<<stuck()+".";
+                qCWarning(lcAccess).noquote()<<QString("Refused process %1 on the setup pipe of F01RemoteService.exe (process %2).").arg(client).arg(GetProcessId(process));
+            else qCWarning(lcAccess).noquote()<<"F01RemoteService.exe did not connect to its setup pipe:"<<stuck()+".";
             return Outcome::Failed;
         }
         const DWORD size=DWORD(settings.size());
         const auto data=QByteArray(reinterpret_cast<const char *>(&size),sizeof(size))+settings;
         ResetEvent(state.hEvent);
         if (!ready(WriteFile(pipe,data.constData(),DWORD(data.size()),nullptr,&state))) {
-            qCWarning(lcAccess).noquote()<<"Could not hand the settings to FluxService.exe:"<<stuck()+".";
+            qCWarning(lcAccess).noquote()<<"Could not hand the settings to F01RemoteService.exe:"<<stuck()+".";
             return Outcome::Failed;
         }
     }
     DWORD code=1;
     const bool ended=WaitForSingleObject(process,240000)==WAIT_OBJECT_0 && GetExitCodeProcess(process,&code);
     if (ended && !code) return Outcome::Done;
-    qCWarning(lcAccess).noquote()<<"FluxService.exe"<<QString::fromStdWString(word)
+    qCWarning(lcAccess).noquote()<<"F01RemoteService.exe"<<QString::fromStdWString(word)
                                  <<(ended?QString("failed with exit code %1.").arg(code):QString("did not finish within 4 minutes."));
     return Outcome::Failed;
 }

@@ -210,7 +210,7 @@ void gate() {
     gate.begin({12},1u<<kCGMouseButtonRight,kCGEventFlagMaskShift|kCGEventFlagMaskAlphaShift,{50,60});
     check(!passes(gate,key(0,true)) && !passes(gate,key(0,false)),"a key here got through");
     check(passes(gate,key(12,false)) && !passes(gate,key(12,false)),"a key held as the cover went up stays down");
-    check(passes(gate,ours(key(0,true))) && passes(gate,ours(key(0,false))),"FluxDesk's keys were held back");
+    check(passes(gate,ours(key(0,true))) && passes(gate,ours(key(0,false))),"F01Remote's keys were held back");
     auto other=key(0,true);
     CGEventSetIntegerValueField(other,kCGEventSourceUserData,qint64(injectionTag()^2));
     check(!passes(gate,other),"another program's events passed");
@@ -228,16 +228,16 @@ void gate() {
     check(!passes(gate,modifiers(kCGEventFlagMaskShift)),"nothing changed");
     check(passes(gate,modifiers(0)) && !passes(gate,modifiers(0)),"Shift stays down");
     check(!passes(gate,modifiers(kCGEventFlagMaskShift)),"Shift pressed again got through");
-    check(passes(gate,ours(modifiers(kCGEventFlagMaskCommand))),"FluxDesk's modifiers were held back");
+    check(passes(gate,ours(modifiers(kCGEventFlagMaskCommand))),"F01Remote's modifiers were held back");
     check(!passes(gate,mouse(kCGEventMouseMoved,{3,4})) && gate.anchor.x==50 && gate.anchor.y==60,"the mouse here moved the pointer");
-    check(passes(gate,ours(mouse(kCGEventMouseMoved,{7,8}))) && gate.anchor.x==7 && gate.anchor.y==8,"FluxDesk lost the pointer");
+    check(passes(gate,ours(mouse(kCGEventMouseMoved,{7,8}))) && gate.anchor.x==7 && gate.anchor.y==8,"F01Remote lost the pointer");
     check(!passes(gate,mouse(kCGEventLeftMouseDown)) && !passes(gate,mouse(kCGEventLeftMouseUp)),"a click here got through");
     check(passes(gate,mouse(kCGEventRightMouseUp,{1,1},kCGMouseButtonRight)) &&
           !passes(gate,mouse(kCGEventRightMouseUp,{1,1},kCGMouseButtonRight)),"a button held as the cover went up stays down");
     check(!passes(gate,CGEventCreateScrollWheelEvent(nullptr,kCGScrollEventUnitPixel,1,10)) &&
           passes(gate,ours(CGEventCreateScrollWheelEvent(nullptr,kCGScrollEventUnitPixel,1,10))),"scrolling");
     TabletStep point{TabletStep::Drag};
-    check(!passes(gate,tabletEvent(point)) && passes(gate,ours(tabletEvent(point))),"a pen here, or FluxDesk's pen");
+    check(!passes(gate,tabletEvent(point)) && passes(gate,ours(tabletEvent(point))),"a pen here, or F01Remote's pen");
     qInfo()<<"Keys, Escape, modifiers, buttons, scrolling and pens at a covered Mac passed";
 }
 void hiddenWindows() {

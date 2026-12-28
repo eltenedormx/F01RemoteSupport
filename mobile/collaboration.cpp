@@ -68,7 +68,7 @@ Collaboration::Collaboration(Link *link,bool) : channel(new LinkTools(link,this)
 
     filePart=part(page,tr("Files"),v);
     group=new Group;v->addWidget(group);
-    choose=new Row(tr("Send files"),tr("Files from the other computer go to Downloads > FluxDesk"));choose->setObjectName("sendFiles");
+    choose=new Row(tr("Send files"),tr("Files from the other computer go to Downloads > F01Remote"));choose->setObjectName("sendFiles");
     choose->setSymbol(ui::Icon::ArrowUp);choose->setOpens(true);group->add(choose);
     moving=new QWidget;auto *m=new QVBoxLayout(moving);m->setContentsMargins(16,14,16,14);m->setSpacing(10);moving->hide();group->add(moving);
     fileState=phoneText("body");m->addWidget(fileState);
@@ -287,7 +287,7 @@ void Collaboration::keepReceived() {
         for (QDirIterator it(from,QDir::Files|QDir::Hidden|QDir::NoSymLinks,QDirIterator::Subdirectories);it.hasNext();) {
             const QFileInfo file(it.next());
             const auto inside=base.relativeFilePath(file.path());
-            const auto got=Phone::keep(file.filePath(),inside=="."?QString("FluxDesk"):"FluxDesk/"+inside,file.fileName());
+            const auto got=Phone::keep(file.filePath(),inside=="."?QString("F01Remote"):"F01Remote/"+inside,file.fileName());
             if (got.isEmpty()) ++lost;
             else {++kept;if (place.isEmpty() || inside==".") place=got;}
         }

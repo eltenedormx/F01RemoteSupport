@@ -50,7 +50,7 @@ QPushButton *findButton(QWidget &page,QString text) {
 }
 int main(int argc,char **argv) {
     QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("FluxSessionCheck");
+    app.setOrganizationName("F01Remote");app.setApplicationName("F01RemoteSessionCheck");
     QSslSocket::setActiveBackend("openssl");
     styleApp();
     // An earlier run may have left its choice.

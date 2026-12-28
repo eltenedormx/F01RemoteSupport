@@ -99,7 +99,7 @@ public:
     int actions() override {return Restart|ShutDown;}
     void act(PowerAction action,std::function<void(QString)> done) override {
         if (action!=Restart && action!=ShutDown) return done("Safe mode is only available on Windows.");
-        if (!qApp) return done("FluxDesk is not ready.");
+        if (!qApp) return done("F01Remote is not ready.");
         QMetaObject::invokeMethod(qApp,[action,done]{
             const auto error=tellSystem(action==Restart?AEEventID(kAERestart):AEEventID(kAEShutDown));
             // The login window asks this app to quit next, on this thread.
@@ -109,7 +109,7 @@ public:
             }
             qCWarning(lcAccess).noquote()<<"macOS did not accept the request to"<<powerName(action)<<"this Mac: AppleEvent error"<<error;
             done(error==errAEEventNotPermitted ?
-                 "macOS did not let FluxDesk "+powerName(action)+" this Mac. Allow it under Privacy & Security, Automation." :
+                 "macOS did not let F01Remote "+powerName(action)+" this Mac. Allow it under Privacy & Security, Automation." :
                  QString("macOS did not %1 this Mac (error %2).").arg(powerName(action)).arg(error));
         },Qt::QueuedConnection);
     }

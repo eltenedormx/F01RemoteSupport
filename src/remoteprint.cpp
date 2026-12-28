@@ -74,7 +74,7 @@ public:
     }
     void start(const QString &viewer) override {
         const auto tag=randomTag();
-        printer.describe("FluxDesk-"+tag,QString::fromUtf8("FluxDesk – ")+viewerLabel(viewer),tr("FluxDesk session"));
+        printer.describe("F01Remote-"+tag,QString::fromUtf8("F01Remote – ")+viewerLabel(viewer),tr("F01Remote session"));
         if (!printer.start()) {
             QTimer::singleShot(0,this,[this]{emit ready(tr("No local port was free for the printer."));});
             return;
@@ -486,7 +486,7 @@ void PrintPanel::act() {
     const auto name=localName();
     auto *box=new QMessageBox(QMessageBox::Question,tr("Share your printers"),
         tr("Let the other computer print on the printers of this computer?"),QMessageBox::Yes|QMessageBox::No,this);
-    box->setInformativeText(tr("It adds a printer called “FluxDesk – %1” there. Each document opens here in a print "
+    box->setInformativeText(tr("It adds a printer called “F01Remote – %1” there. Each document opens here in a print "
         "preview before anything prints, unless you turn on printing without asking. You can stop at any time, and the "
         "printer goes away when the session ends.").arg(name));
     box->setDefaultButton(QMessageBox::No);box->setAttribute(Qt::WA_DeleteOnClose);
@@ -500,7 +500,7 @@ void PrintPanel::ask(const QString &viewer) {
     // The person here has to answer, so the session tools come forward.
     if (auto *w=window()) {w->showNormal();w->raise();w->activateWindow();}
     auto *box=new QMessageBox(QMessageBox::Question,tr("Add a printer"),
-        tr("The other person offers their printers. Add a printer called “FluxDesk – %1” on this computer?").arg(viewer),
+        tr("The other person offers their printers. Add a printer called “F01Remote – %1” on this computer?").arg(viewer),
         QMessageBox::Yes|QMessageBox::No,this);
     box->setTextFormat(Qt::PlainText);
     box->setInformativeText(tr("Programs here can print to it until the session ends or either of you stops it. "
@@ -536,7 +536,7 @@ void PrintPanel::present(QByteArray pdf,PrintOptions options) {
         if (ended) return advance();
         auto pages=watcher->result();
         if (pages.isEmpty()) {
-            emit notice(tr("Cannot show “%1”. FluxDesk prints unencrypted PDFs up to 12 pages and 20 MiB.").arg(options.title));
+            emit notice(tr("Cannot show “%1”. F01Remote prints unencrypted PDFs up to 12 pages and 20 MiB.").arg(options.title));
             return advance();
         }
         // Without asking only up to 12 sheets, copies included. A larger

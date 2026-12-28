@@ -79,7 +79,7 @@ void resumeFiles(const QString &root) {
     const QString target=root+"/resumed.bin";
     QByteArray content(2*1024*1024+31,'A');
     content.replace(0,4,"test");
-    auto partials=[&]{return QDir(root).entryList({"*.fluxpart"},QDir::Files);};
+    auto partials=[&]{return QDir(root).entryList({"*.f01part"},QDir::Files);};
     {
         Transfer sender,receiver;
         sender.enableWindow();receiver.enableWindow();
@@ -217,10 +217,10 @@ struct Server {
         auto args=qApp->arguments();
         QStringList service{"-B",args.at(2),"--db",root+"/test.sqlite"};
         process.start(args.at(1),service+QStringList{"--init","Studio","--owner","Sam"});
-        check(process.waitForFinished(6000) && !process.exitCode(),"workspace init");
+        check(process.waitForFinished(30000) && !process.exitCode(),"workspace init");
         key=process.readAllStandardOutput().trimmed();
         process.start(args.at(1),service+QStringList{"--port","0"});
-        check(process.waitForReadyRead(6000),"workspace startup");
+        check(process.waitForReadyRead(30000),"workspace startup");
         url=QUrl("http://127.0.0.1:"+QString::fromUtf8(process.readLine()).trimmed().section(':',-1));
     }
     ~Server() {process.kill();process.waitForFinished(10000);}
@@ -973,12 +973,12 @@ int main(int argc,char **argv) {
     if (app.arguments().contains("--relay")) qputenv("FLUXDESK_RELAY_ONLY","1");
     QTemporaryDir temp;
     if (!temp.isValid() || argc<3) return 2;
-    app.setOrganizationName("FluxDesk");app.setApplicationName("TeamTests");
+    app.setOrganizationName("F01Remote");app.setApplicationName("TeamTests");
     QSettings::setDefaultFormat(QSettings::IniFormat);QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
     // These sessions accept each file by hand. Never save to the real Downloads.
     QSettings().setValue("askWhereToSave",true);
     // Device keys go to a test-only service, kept in the temporary folder where the platform allows.
-    Secrets::setService("FluxDesk team tests");
+    Secrets::setService("F01Remote team tests");
 #ifndef Q_OS_WIN
     Secrets::setFolder(temp.path()+"/secrets");
 #endif

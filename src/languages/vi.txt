@@ -7,7 +7,7 @@ Bảng nhớ tạm
 Chia sẻ bảng nhớ tạm
 Tệp
 Gửi tệp
-Tệp từ máy tính kia được lưu vào Tải xuống > FluxDesk
+Tệp từ máy tính kia được lưu vào Tải xuống > F01Remote
 Dừng
 Tin nhắn
 Đã sao chép
@@ -186,11 +186,11 @@ Phiên bản, hệ điều hành và loại bộ xử lý của bạn, vào nh�
 Giới thiệu về %1
 Giới thiệu
 Phiên bản %1
-© 2026 Các tác giả FluxDesk. Phần mềm tự do, bạn có thể chia sẻ theo AGPL 3.0, không kèm bảo hành.
+© 2026 Các tác giả F01Remote. Phần mềm tự do, bạn có thể chia sẻ theo AGPL 3.0, không kèm bảo hành.
 Dự án
 Trang web
 Mã nguồn
-Giấy phép FluxDesk
+Giấy phép F01Remote
 Thông báo
 Thành phần
 Thư viện mạng
@@ -282,7 +282,7 @@ Tệp từ khách không đến nguyên vẹn.
 Không ghi được tệp từ khách.
 Tệp từ khách không khớp mã kiểm tra.
 Không lưu được tệp từ khách.
-FluxDesk · Khách qua trình duyệt
+F01Remote · Khách qua trình duyệt
 Chia sẻ một màn hình
 Khách bên ngoài có thể xem màn hình này sau khi được phê duyệt. Không cần tài khoản. Liên kết hết hạn sau năm phút. Phiên kéo dài tối đa 30 phút.
 Sau khi được phê duyệt và chỉ khi ô còn được đánh dấu, khách cũng có thể:
@@ -372,7 +372,7 @@ Chỗ đó quá ít chi tiết để bám theo. Hãy đặt dấu lên cạnh ho
 Một dấu đã mất vật bám theo nên bị ẩn. Nó sẽ hiện lại nếu vật xuất hiện lại. Nếu không, hãy đặt lại.
 Một dấu chưa đến được camera bên kia. Hãy đặt lại.
 Mã có %1 chữ số. Mã này có %2.
-FluxDesk · Công cụ phiên
+F01Remote · Công cụ phiên
 Chỉ dùng được trong lúc kết nối này.
 Thu hồi công cụ phiên
 Lưu tệp…
@@ -421,10 +421,10 @@ Không gửi được %1. %2
 Có tệp đang chờ. Hãy đóng hộp thoại đang mở, rồi chọn Lưu tệp trong phiên này.
 Lưu tệp nhận được (%1)
 Tùy chọn khác
-Giữ lại tệp .fluxpart khi mất kết nối
+Giữ lại tệp .f01part khi mất kết nối
 Tiếp tục từ tệp dở dang…
 Chọn tệp dở dang
-Tệp dở dang FluxDesk (*.fluxpart)
+Tệp dở dang F01Remote (*.f01part)
 Tiếp tục từ %1
 Xem trước khi in
 Đã có sẵn
@@ -433,7 +433,7 @@ Thay thế
 Chọn thư mục cho %1 mục (%2)
 Thả tệp hoặc thư mục vào đây hoặc vào cửa sổ phiên. Dùng Duyệt để kéo tệp chia sẻ giữa các phiên.
 Thả tệp vào màn hình máy từ xa hoặc một thư mục đang mở để lưu vào đó. Các tệp khác được lưu vào %1.
-Tải xuống > FluxDesk
+Tải xuống > F01Remote
 Hỏi nơi lưu cho từng tệp
 Mở cửa sổ Lưu trên máy tính này cho mỗi tệp đến. Gồm cả xem trước khi in và tiếp tục tệp dở dang.
 Không có lượt truyền nào đang chạy.
@@ -464,7 +464,7 @@ Không chuẩn bị được %1 cho máy tính kia.
 Đang lưu vào %1 trên máy tính kia.
 Chuyển tiếp tệp chia sẻ
 Nhận %1 (%2) từ %3 và gửi cho %4?
-FluxDesk xác minh một bản sao tạm riêng tư trước khi đề nghị gửi cho người nhận.
+F01Remote xác minh một bản sao tạm riêng tư trước khi đề nghị gửi cho người nhận.
 Bảng trắng
 Vẽ ở đây bằng màu xanh. Người xem cũng có thể đánh dấu trên các màn hình bạn chia sẻ.
 Vẽ ở đây bằng màu xanh. Để đánh dấu trực tiếp, dùng Phiên → Đánh dấu màn hình này.
@@ -513,8 +513,8 @@ Ngừng chia sẻ
 Thu hồi quyền dùng bàn phím và chuột cho đến hết phiên này.
 Thiết bị này cần mã mới sau lượt kết nối này.
 Lần sau thiết bị này cần được phê duyệt. Ngừng chia sẻ để kết thúc lượt này.
-Không xóa được quyền truy cập đã lưu. Hãy tắt truy cập trước khi đăng nhập trong FluxDesk.
-%1 đã kết nối - FluxDesk
+Không xóa được quyền truy cập đã lưu. Hãy tắt truy cập trước khi đăng nhập trong F01Remote.
+%1 đã kết nối - F01Remote
 %1 đã kết nối
 Bàn phím và chuột
 Chỉ xem
@@ -556,7 +556,7 @@ Chấp thuận lời nhắc của Windows bằng tài khoản quản trị viên
 %1 đang có quyền quản trị viên. Kết thúc quyền này trong thông báo ở đầu màn hình.
 Quyền quản trị viên không được cho phép.
 Lời nhắc của Windows đã bị hủy. Quyền quản trị viên đang tắt.
-Không bật được quyền quản trị viên. Hãy giữ FluxScreen.exe cạnh FluxDesk.
+Không bật được quyền quản trị viên. Hãy giữ F01RemoteScreen.exe cạnh F01Remote.
 %1 đã kết thúc quyền quản trị viên.
 Quyền quản trị viên đã kết thúc vì trình trợ giúp của nó đã dừng.
 Quyền quản trị viên đã kết thúc.
@@ -566,7 +566,7 @@ Thả chuột để sao chép vào màn hình nền của máy tính này
 Sao chép vào %1
 %1 không nhận tệp
 Sao chép vào máy tính này
-FluxDesk · Duyệt tệp chia sẻ
+F01Remote · Duyệt tệp chia sẻ
 Chọn tối đa 96 tệp. Chỉ tên và kích thước được chia sẻ. Kéo một hàng vào một phiên để gửi hoặc yêu cầu tệp đó. Rút danh sách để ngừng chia sẻ.
 Bạn chia sẻ
 Bên kia chia sẻ
@@ -750,15 +750,15 @@ Trong phiên: gửi hoặc xem tệp
 Trong phiên: đến một màn hình, hoặc xếp kề tất cả
 Trong phiên: tình trạng kết nối
 Phần mềm tự do, bạn có thể chia sẻ theo AGPL 3.0, không kèm bảo hành. Xem LICENSE và NOTICE.
-%1 là phiên bản đã sửa đổi của FluxDesk.
-© 2026 Các tác giả FluxDesk. %1
+
+© 2026 Các tác giả F01Remote. %1
 Kiểm tra kết nối của tôi
 Hiện tệp nhật ký
 Chọn ít nhất một màn hình.
 Máy tính này không ở trong mạng nào. Kết nối Wi-Fi hoặc cắm cáp rồi thử lại.
 Để phê duyệt trước, hãy tắt điều khiển, âm thanh, micrô và mọi công cụ cộng tác.
 Phê duyệt trước một lượt
-Cho phép %1 xem %2 màn hình đã chọn mà không hỏi lại? Họ có %3 phút để tham gia bằng ứng dụng xác thực. Việc xem kết thúc sau tối đa 15 phút. Hãy giữ FluxDesk mở.
+Cho phép %1 xem %2 màn hình đã chọn mà không hỏi lại? Họ có %3 phút để tham gia bằng ứng dụng xác thực. Việc xem kết thúc sau tối đa 15 phút. Hãy giữ F01Remote mở.
 Đã phê duyệt xem trước
 Đã chuyển lời mời
 Đang chờ %1 kết nối qua %2.
@@ -997,7 +997,7 @@ Không mở
 Lựa chọn màn hình không được hỗ trợ. Hãy chọn ít màn hình hơn hoặc màn hình nhỏ hơn.
 Không tạo được danh tính TLS. Hãy kiểm tra hỗ trợ OpenSSL.
 Mạng này không dùng được. Làm mới danh sách hoặc chọn Tự động.
-Dán lời mời FluxDesk đầy đủ.
+Dán lời mời F01Remote đầy đủ.
 Lời mời cục bộ này yêu cầu cùng mạng. Hãy xin liên kết Tự động để kết nối qua Internet.
 Không tạo được lời mời bảo mật.
 Ghép đôi lại hai máy tính này bằng lời mời mới.
@@ -1010,7 +1010,7 @@ Kết nối Internet đang tắt. Hãy bật trong Cài đặt hoặc tham gia c
 Không bắt đầu được kết nối. Kiểm tra mạng của bạn rồi thử lại.
 Không nhận thêm được người xem.
 Người xem kia đã rời đi trước khi phiên bắt đầu.
-Không liên lạc được máy tính này. Hãy đảm bảo FluxDesk đang mở và bạn vẫn còn quyền truy cập.
+Không liên lạc được máy tính này. Hãy đảm bảo F01Remote đang mở và bạn vẫn còn quyền truy cập.
 Lời mời qua Internet không hợp lệ.
 Luồng Internet không hợp lệ.
 Kết nối thất bại.
@@ -1173,7 +1173,7 @@ Rảnh
 Đang kiểm tra…
 Đang kiểm tra xem có liên lạc được máy tính này không.
 Sẵn sàng kết nối.
-Không phản hồi. Ở đó FluxDesk đã đóng hoặc đang trong một phiên, hoặc máy tính đã tắt.
+Không phản hồi. Ở đó F01Remote đã đóng hoặc đang trong một phiên, hoặc máy tính đã tắt.
 Không có quyền truy cập
 Máy tính này không còn cho phép thiết bị này. Hãy xin mã mới.
 Đã kết nối
@@ -1192,7 +1192,7 @@ tệp không phải PDF đọc được (lỗi QPdfDocument %1)
 bắt đầu in
 bắt đầu trang %1 trên %2
 hoàn tất in
-FluxDesk · Xem trước khi in trên máy này
+F01Remote · Xem trước khi in trên máy này
 lpadmin không chạy nên không thêm được máy in.
 Thêm máy in cần quyền quản trị viên trên máy tính này.
 Thêm máy in cần tài khoản quản trị viên ở đây, hoặc là thành viên của nhóm lpadmin.
@@ -1271,7 +1271,7 @@ hướng dẫn ghép đôi chỉ dẫn
 Kiểm tra bản cập nhật
 cập nhật nâng cấp phiên bản mới bản phát hành tải xuống cài đặt
 mcp model context protocol claude code codex cursor copilot gemini vs code tác nhân tự động hóa ai trợ lý
-%1:%2 đã cố chuyển phiên tiếp đến %3. FluxDesk không làm theo kiểu chuyển hướng này, vì không kiểm tra được chứng chỉ của máy đó so với chứng chỉ bạn đã tin cậy, và sẽ gửi mật khẩu của bạn cho máy đó. Hãy kết nối trực tiếp đến máy đó.
+%1:%2 đã cố chuyển phiên tiếp đến %3. F01Remote không làm theo kiểu chuyển hướng này, vì không kiểm tra được chứng chỉ của máy đó so với chứng chỉ bạn đã tin cậy, và sẽ gửi mật khẩu của bạn cho máy đó. Hãy kết nối trực tiếp đến máy đó.
 máy tính khác
 Không khởi động được luồng kết nối.
 FreeRDP từ chối cài đặt kết nối.
@@ -1284,18 +1284,18 @@ Mật khẩu đã hết hạn. Trước hết hãy đổi mật khẩu tại má
 Tài khoản này không được phép đăng nhập từ xa. Quản trị viên của máy có thể thêm tài khoản vào nhóm người dùng Remote Desktop.
 Không tìm thấy %1.
 Không liên lạc được %1. Kiểm tra xem Remote Desktop đã bật và được tường lửa cho phép chưa.
-Máy tính tại %1 không đồng ý dùng kết nối Remote Desktop bảo mật. FluxDesk cần TLS hoặc Xác thực cấp mạng.
+Máy tính tại %1 không đồng ý dùng kết nối Remote Desktop bảo mật. F01Remote cần TLS hoặc Xác thực cấp mạng.
 Kết nối mã hóa đến %1 thất bại.
 Máy tính đã kết thúc phiên. %1
 Remote Desktop thất bại. %1
 Máy tính đã kết thúc phiên.
-Máy tính chỉ hỗ trợ kiểu mã hóa riêng của RDP, mà FluxDesk không dùng.
+Máy tính chỉ hỗ trợ kiểu mã hóa riêng của RDP, mà F01Remote không dùng.
 Xác thực cấp mạng
 Không chuẩn bị được kết nối.
-Máy tính đã gửi một chứng chỉ mà FluxDesk không đọc được.
-Chứng chỉ của %1:%2 đã thay đổi kể từ khi bạn tin cậy, nên FluxDesk không kết nối. Có thể có người đang chặn kết nối.\n\nĐã tin cậy: %3\nĐược đưa ra: %4\n\nNếu quản trị viên của máy đó đã thay chứng chỉ, hãy so vân tay được đưa ra tại máy đó, rồi chọn Quên chứng chỉ và kết nối lại.
+Máy tính đã gửi một chứng chỉ mà F01Remote không đọc được.
+Chứng chỉ của %1:%2 đã thay đổi kể từ khi bạn tin cậy, nên F01Remote không kết nối. Có thể có người đang chặn kết nối.\n\nĐã tin cậy: %3\nĐược đưa ra: %4\n\nNếu quản trị viên của máy đó đã thay chứng chỉ, hãy so vân tay được đưa ra tại máy đó, rồi chọn Quên chứng chỉ và kết nối lại.
 mục không đọc được
-Bạn không tin cậy chứng chỉ của máy tính, nên FluxDesk không kết nối.
+Bạn không tin cậy chứng chỉ của máy tính, nên F01Remote không kết nối.
 Màn hình từ xa
 RDP · %1
 Chia sẻ bảng nhớ tạm
@@ -1319,7 +1319,7 @@ Tài khoản
 Không bắt buộc
 Miền
 Kiểm tra chứng chỉ của máy tính
-FluxDesk chưa từng kết nối với %1:%2. Hãy so vân tay với vân tay mà máy đó hiển thị trước khi tiếp tục. Trên Windows, certlm.msc liệt kê dấu vân tay trong Remote Desktop, Certificates. FluxDesk ghi nhớ chứng chỉ này và sau này sẽ từ chối chứng chỉ khác.
+F01Remote chưa từng kết nối với %1:%2. Hãy so vân tay với vân tay mà máy đó hiển thị trước khi tiếp tục. Trên Windows, certlm.msc liệt kê dấu vân tay trong Remote Desktop, Certificates. F01Remote ghi nhớ chứng chỉ này và sau này sẽ từ chối chứng chỉ khác.
 Vân tay SHA-256
 Dấu vân tay Windows (SHA-1)
 Cấp cho: %1\nCấp bởi: %2\nHiệu lực từ %3 đến %4%5
@@ -1342,16 +1342,16 @@ Chọn Cập nhật truy cập trước khi đăng nhập trong Khởi động v
 Cả trước khi đăng nhập
 Windows chưa phê duyệt
 Xóa quyền truy cập
-Không xóa được quyền truy cập. Đóng FluxDesk và kiểm tra cài đặt của bạn.
+Không xóa được quyền truy cập. Đóng F01Remote và kiểm tra cài đặt của bạn.
 Không xóa được quyền truy cập trước khi đăng nhập. Hãy tắt trong Khởi động và đăng nhập.
 SSH cho thiết bị có quyền dùng bàn phím và chuột
 Họ có thể kết nối đến máy chủ SSH của máy tính này qua %1. Máy chủ vẫn yêu cầu tài khoản tại đây.
-Thoát FluxDesk
+Thoát F01Remote
 Đã mất kết nối. Lượt kết nối sẽ tự tiếp tục nếu máy chia sẻ phản hồi kịp. Chọn Ngừng thử để kết thúc.
 Máy chia sẻ không phản hồi kịp. Hãy xin mã mới.
 Lượt này chỉ được cho phép một lần. Không lưu được quyền truy cập. Xem Cài đặt, Truy cập.
 Máy tính này vẫn có thể kết nối mà không cần hỏi, như bạn đã chọn trước đó.
-Không thay đổi được. Đóng FluxDesk để ngừng nhận kết nối.
+Không thay đổi được. Đóng F01Remote để ngừng nhận kết nối.
 Lần sau máy đó phải hỏi lại. Lượt này tiếp tục cho đến khi bạn dừng.
 Quyền truy cập đã lưu không dùng được. Hãy ghép đôi lại các máy tính.
 Quyền truy cập đã lưu không dùng được. %1
@@ -1361,7 +1361,7 @@ Thiết bị này có quyền truy cập đã lưu.
    ·   Chế độ riêng tư
 Màn hình đã thay đổi. Hãy hiện mã mới cho thiết bị này.
 Tài liệu
-Phiên FluxDesk
+Phiên F01Remote
 Không còn cổng cục bộ trống cho máy in.
 Không tạo được thư mục cho tài liệu in.
 Tài liệu đã in
@@ -1395,14 +1395,14 @@ Máy tính kia in vào “%1”. Tài liệu được in ở đây bằng máy i
 Máy tính kia in vào “%1”. Tài liệu mở ở đây trong bản xem trước khi in.
 Chia sẻ máy in của bạn
 Cho phép máy tính kia in bằng máy in của máy tính này?
-Thao tác này thêm ở bên đó một máy in tên “FluxDesk – %1”. Mỗi tài liệu sẽ mở bản xem trước ở đây trước khi in, trừ khi bạn bật in không cần hỏi. Bạn có thể dừng bất cứ lúc nào, và máy in sẽ biến mất khi phiên kết thúc.
+Thao tác này thêm ở bên đó một máy in tên “F01Remote – %1”. Mỗi tài liệu sẽ mở bản xem trước ở đây trước khi in, trừ khi bạn bật in không cần hỏi. Bạn có thể dừng bất cứ lúc nào, và máy in sẽ biến mất khi phiên kết thúc.
 Thêm máy in
-Người kia đề nghị chia sẻ máy in của họ. Thêm máy in tên “FluxDesk – %1” trên máy tính này?
+Người kia đề nghị chia sẻ máy in của họ. Thêm máy in tên “F01Remote – %1” trên máy tính này?
 Chương trình ở đây có thể in vào máy này cho đến khi phiên kết thúc hoặc một trong hai người dừng. Mỗi tài liệu được gửi cho người kia dưới dạng PDF.
 Người kia đề nghị chia sẻ máy in của họ. Trả lời trong công cụ phiên.
 “%1” đã bị bỏ qua vì các tài liệu khác đang chờ bản xem trước đang mở.
 “%1” sẽ mở khi bản xem trước đang mở được đóng.
-Không hiển thị được “%1”. FluxDesk in PDF không mã hóa, tối đa 12 trang và 20 MiB.
+Không hiển thị được “%1”. F01Remote in PDF không mã hóa, tối đa 12 trang và 20 MiB.
 Đã in “%1” trên %2.
 “%1” đã sẵn sàng. Chọn máy in trong cửa sổ xem trước.
 Máy tính
@@ -1644,13 +1644,13 @@ Nhập tên hoặc địa chỉ của máy tính.
 Nhập cổng từ 1 đến 65535.
 Nhập tên tài khoản của bạn ở đó.
 Nhập từng máy tính trên đường đi theo dạng user@host hoặc user@host:port.
-Cấu hình OpenSSH của bạn đi đến máy này bằng ProxyCommand, mà FluxDesk không chạy. Chọn Sửa để lưu máy ở đây, rồi nhập các máy trên đường đi vào mục Đi qua.
+Cấu hình OpenSSH của bạn đi đến máy này bằng ProxyCommand, mà F01Remote không chạy. Chọn Sửa để lưu máy ở đây, rồi nhập các máy trên đường đi vào mục Đi qua.
 Nhập mỗi biến theo dạng NAME=value.
 Hãy kết nối một lần đến màn hình nền của %1, có quyền bàn phím và chuột. Sau đó SSH sẽ tự hoạt động.
 Hãy xin lời mời mới để ghép đôi lại các máy tính này.
 Chỉ liên lạc được %1 trên mạng riêng của máy đó. Hãy tham gia mạng đó.
 Máy tính này không còn được lưu. Hãy xin lời mời mới.
-Cấu hình OpenSSH của bạn đi đến %1 bằng ProxyCommand hoặc theo vòng lặp, mà FluxDesk không làm theo được.
+Cấu hình OpenSSH của bạn đi đến %1 bằng ProxyCommand hoặc theo vòng lặp, mà F01Remote không làm theo được.
 Không gian làm việc của bạn chỉ cho phép các kết nối của nó trên máy tính này.
 Cổng %1
 Proxy SOCKS: %1 ở đây
@@ -1675,7 +1675,7 @@ Nhập nơi lưu khóa.
 Hai cụm mật khẩu không giống nhau.
 Kết nối SSH mới
 Sửa kết nối SSH
-FluxDesk không dùng các cài đặt sau từ cấu hình OpenSSH của bạn: %1.
+F01Remote không dùng các cài đặt sau từ cấu hình OpenSSH của bạn: %1.
 Thay vào đó, hãy nhập các máy trên đường đi vào mục Đi qua.
 server.example.org hoặc 192.168.1.20
 Tên người dùng của bạn ở đó
@@ -1754,7 +1754,7 @@ Shell đã kết thúc.
 Chương trình kết thúc với tín hiệu %1.
 Chương trình kết thúc với mã %1.
 Chương trình đã kết thúc.
-%1 · qua FluxDesk
+%1 · qua F01Remote
 Đang chuẩn bị…
 Không mở được kết nối này
 Kiểm tra cài đặt của kết nối.
@@ -1790,7 +1790,7 @@ Giữ cả hai
 Bỏ qua
 Làm tương tự cho phần còn lại
 Đăng nhập bằng khóa
-FluxDesk thêm nửa công khai của khóa vào tài khoản của bạn trên %1. Sau đó bạn có thể đăng nhập mà không cần mật khẩu.
+F01Remote thêm nửa công khai của khóa vào tài khoản của bạn trên %1. Sau đó bạn có thể đăng nhập mà không cần mật khẩu.
 Tạo khóa mới…
 Thêm khóa
 Đang thêm khóa…
@@ -1800,7 +1800,7 @@ Khóa này đã được cho phép ở đó rồi.
  Lần đăng nhập sau sẽ dùng khóa này.
  Để dùng từ nay, hãy lưu kết nối này với tệp khóa %1.
 Máy tính: %1
-%1, qua FluxDesk
+%1, qua F01Remote
 Tài khoản: %1
 Đi qua: %1
 Khóa của máy tính: %1
@@ -1845,15 +1845,15 @@ Cổng được mở trên máy chủ. Kết nối đến cổng đó sẽ tới
 Mở đường hầm
 Nhập tên hoặc địa chỉ, không phải URL.
 Tắt
-Không thiết lập được. Hãy dùng thư mục FluxDesk đầy đủ và chấp thuận lời nhắc của Windows bằng tài khoản quản trị viên.
+Không thiết lập được. Hãy dùng thư mục F01Remote đầy đủ và chấp thuận lời nhắc của Windows bằng tài khoản quản trị viên.
 Không tắt được. Hãy chấp thuận lời nhắc của Windows bằng tài khoản quản trị viên.
 Truy cập trước khi đăng nhập đang bật. %1 có thể truy cập PC này sau khi khởi động lại, ở màn hình đăng nhập và khi máy đang khóa. Windows vẫn yêu cầu mật khẩu ở đó.
 Thiết bị được phép của bạn
 Tất cả %1 thiết bị được phép
-Truy cập trước khi đăng nhập đang dùng phiên bản FluxDesk khác. Hãy cập nhật cho khớp với bản này.
+Truy cập trước khi đăng nhập đang dùng phiên bản F01Remote khác. Hãy cập nhật cho khớp với bản này.
 Một thiết bị bạn đã cho phép chưa có trong truy cập trước khi đăng nhập. Hãy cập nhật để gồm mọi thiết bị được phép.
 Cập nhật truy cập trước khi đăng nhập
-Một tài khoản hoặc ấn bản FluxDesk khác trên PC này đã được thiết lập cho truy cập trước khi đăng nhập. Chỉ một được phép.
+Một tài khoản hoặc ấn bản F01Remote khác trên PC này đã được thiết lập cho truy cập trước khi đăng nhập. Chỉ một được phép.
 Dùng tài khoản này
 Đã thiết lập chế độ riêng tư. 
 Để truy cập PC này trước khi có người đăng nhập, trước hết hãy cho phép một thiết bị. Kết nối từ thiết bị đó một lần và đánh dấu Luôn cho phép.
@@ -1964,12 +1964,12 @@ Chỉ những người này
 Chỉ những người này (không bắt buộc)
 Cho phép điều khiển bàn phím và chuột
 Chính sách của nhóm chỉ cho phép xem.
-Khi FluxDesk đang mở và đã đăng nhập ở đây, những người bạn chọn có thể kết nối mà không cần hỏi. Người được nêu tên cũng phải thuộc một nhóm đã chọn. Một thông báo nêu tên người đang kết nối và cho phép kết thúc lượt đó. Tắt tính năng này sẽ kết thúc ngay lượt đang diễn ra.
+Khi F01Remote đang mở và đã đăng nhập ở đây, những người bạn chọn có thể kết nối mà không cần hỏi. Người được nêu tên cũng phải thuộc một nhóm đã chọn. Một thông báo nêu tên người đang kết nối và cho phép kết thúc lượt đó. Tắt tính năng này sẽ kết thúc ngay lượt đang diễn ra.
 Lưu
 Đặt tên cho máy tính này và chọn tối đa 32 nhóm có tên hợp lệ.
 Hỗ trợ khi không có người trực cần X11. Trình chọn màn hình của Wayland lần nào cũng hỏi người dùng.
 Đang lưu…
-Đang bật. Không gian làm việc liệt kê máy tính này khi FluxDesk đang mở và đã đăng nhập.
+Đang bật. Không gian làm việc liệt kê máy tính này khi F01Remote đang mở và đã đăng nhập.
 Đang tắt. Lượt đang diễn ra đã kết thúc.
 Đang tắt trên máy tính này. %1
 Máy tính bạn có thể hỗ trợ
@@ -2003,7 +2003,7 @@ Trực tiếp
 Chạm để di chuyển con trỏ. Chuyển sang chạm trực tiếp
 Chạm tác động ngay tại chỗ chạm. Chuyển sang bàn di chuột
 Truyền quá thời gian chờ.
-Tệp này quá lớn đối với phiên bản FluxDesk trên máy tính kia. Hãy cập nhật FluxDesk ở đó để gửi tệp lớn hơn 1 GiB.
+Tệp này quá lớn đối với phiên bản F01Remote trên máy tính kia. Hãy cập nhật F01Remote ở đó để gửi tệp lớn hơn 1 GiB.
 Chọn một tệp thường đọc được, có tên dùng được trên mọi hệ thống.
 Không tạo được thư mục tạm riêng tư.
 Không đủ dung lượng trống cho %1 (%2).
@@ -2012,7 +2012,7 @@ Không mở được đích lưu.
 Không tạo được thư mục cho tệp nhận được.
 Chọn đích mới cho lượt truyền có thể tiếp tục.
 Không tạo được tệp dở dang ở đây.
-Chọn một tệp dở dang FluxDesk chưa hoàn tất khớp với tệp đang được gửi.
+Chọn một tệp dở dang F01Remote chưa hoàn tất khớp với tệp đang được gửi.
 Không chuẩn bị được tệp dở dang.
 Kết nối đã kết thúc.
 Vượt giới hạn kích thước xem trước.
@@ -2194,13 +2194,13 @@ Sẵn sàng để gắn
 Đã gắn
 Thiết bị người kia cho mượn sẽ hiện ở đây. Bạn quyết định từng thiết bị. Chương trình ở đây dùng được thiết bị đã gắn cho đến khi bạn gỡ hoặc phiên kết thúc.
 Cho máy kia mượn một thiết bị của máy tính này. Thiết bị rời khỏi máy này cho đến khi bạn ngừng chia sẻ hoặc phiên kết thúc. Bàn phím, chuột và bộ chia cổng vẫn ở đây.
-Máy tính này không có trình khách USB/IP nào mà FluxDesk biết. Gắn được thiết bị trên Linux và Windows.
+Máy tính này không có trình khách USB/IP nào mà F01Remote biết. Gắn được thiết bị trên Linux và Windows.
 Chưa cho mượn gì.
 Quyết định…
 Gắn ngay
 Không có lệnh gắn thiết bị ở đây.
 Lệnh gắn
-Bản FluxDesk này không cho mượn được thiết bị USB.
+Bản F01Remote này không cho mượn được thiết bị USB.
 Đang tìm thiết bị…
 Ở lại máy tính này.
 Chương trình ở đây dùng được thiết bị cho đến khi bạn gỡ hoặc phiên kết thúc.
@@ -2238,7 +2238,7 @@ Giới hạn của máy chia sẻ
 Hiệu năng
 Thống kê luồng
 Ngắt mọi màn hình trong phiên này
-FluxDesk  /  Phiên %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Phiên %1  /  %2  ·  %3 × %4  ·  %5
   ·  Nhập đến %1 phiên
   ·  Mic đang bật
 Màn hình ảo mới vừa với màn hình của bạn
@@ -2261,7 +2261,7 @@ Phiên %1  /  %2  ·  %3
 Màn hình %1%2   ·   %3   ·   %4 × %5
 Mở màn hình mới trên
 Một màn hình còn chỗ
-Màn hình có ít cửa sổ FluxDesk nhất. Các cửa sổ đang mở giữ nguyên chỗ.
+Màn hình có ít cửa sổ F01Remote nhất. Các cửa sổ đang mở giữ nguyên chỗ.
 %1 cửa sổ
 1 cửa sổ
 Máy chia sẻ có thể bật Chia sẻ tệp trong phần Chia sẻ trước khi kết nối.
@@ -2305,7 +2305,7 @@ Mở Windows security trên máy tính kia? Chia sẻ màn hình có thể dừn
 Windows security
 Một số màu giữ nguyên. Máy tính kia không báo hồ sơ màu cho mọi màn hình.
 Chế độ riêng tư đang bật. Màn hình ở đó bị tối, bàn phím và chuột ở đó bị chặn.
-Chế độ riêng tư không bật được. Người ở đó có thể thấy màn hình. Máy Mac đó phải cho phép FluxDesk trong Trợ năng và Ghi màn hình.
+Chế độ riêng tư không bật được. Người ở đó có thể thấy màn hình. Máy Mac đó phải cho phép F01Remote trong Trợ năng và Ghi màn hình.
 Chế độ riêng tư không bật được. Người ở đó có thể thấy màn hình. Hãy thiết lập lại trong Cài đặt, Khởi động và đăng nhập trên máy đó.
 Chế độ riêng tư đã kết thúc. Người ở đó có thể thấy màn hình.
 Chế độ riêng tư đang tắt. Người ở đó có thể thấy màn hình.
@@ -2317,7 +2317,7 @@ Không ai kết nối được cho đến khi máy được bật lại.
 Chế độ an toàn chỉ khởi động trình điều khiển cơ bản. Lần khởi động lại sau đó sẽ trở lại bình thường.
 Máy tính đã lưu sẽ mở lại phiên này khi máy đó hoạt động trở lại.
 Tay cầm %1 đang chơi trên máy tính kia.
-FluxDesk · Công cụ phiên %1
+F01Remote · Công cụ phiên %1
 Máy chia sẻ không cho phép bảng nhớ tạm, tệp hay tin nhắn trong phiên này.
 Duyệt tệp chia sẻ
 Đánh dấu màn hình này
@@ -2338,7 +2338,7 @@ Kết nối VNC mã hóa thất bại: %1
 Kết nối VNC thất bại: %1
  Bản cập nhật chứa một hình chữ nhật %1 cỡ %2 × %3 tại %4,%5 trên màn hình %6 × %7.
  SHA-256 được đưa ra %1, đã tin cậy %2.
-%1 Có thể có người đang chặn kết nối. FluxDesk đã không đăng nhập.
+%1 Có thể có người đang chặn kết nối. F01Remote đã không đăng nhập.
 Không mã hóa được cho RSA-AES.
 Máy chủ VNC đã gửi dữ liệu mã hóa bị hỏng hoặc giả mạo.
 Máy chủ VNC vẫn gửi dữ liệu trong khi lẽ ra phải chờ câu trả lời của bạn.
@@ -2410,12 +2410,12 @@ Máy chủ VNC đã gửi con trỏ quá lớn.
 Máy chủ VNC đã gửi một bản cập nhật vẽ lại màn hình của nó quá nhiều lần.
 Máy chủ VNC đã gửi văn bản bảng nhớ tạm không hợp lệ.
 VNC · %1
-Khi bật, văn bản mới sao chép sẽ chuyển sang bảng nhớ tạm bên kia. FluxDesk ghi nhớ lựa chọn của bạn cho máy tính này.
+Khi bật, văn bản mới sao chép sẽ chuyển sang bảng nhớ tạm bên kia. F01Remote ghi nhớ lựa chọn của bạn cho máy tính này.
 Quên danh tính đã lưu
 Chỉ khi chứng chỉ hoặc khóa của máy tính được thay có chủ ý.
 Có mã hóa, nhưng danh tính máy tính này chưa được xác minh. Cách này ngăn được nghe lén, nhưng không ngăn được người có khả năng chặn kết nối.
 Không mã hóa. VNC gửi màn hình, phím bấm và bảng nhớ tạm ở dạng nguyên. Chỉ dùng bên trong VPN hoặc qua đường hầm SSH đến 127.0.0.1.
-Quên chứng chỉ hoặc khóa cùng kiểu mã hóa mà FluxDesk ghi nhớ cho %1?\n\nChỉ làm việc này nếu bạn biết chứng chỉ hoặc khóa của máy tính đã được thay. Lần kết nối sau sẽ yêu cầu bạn kiểm tra vân tay mới.
+Quên chứng chỉ hoặc khóa cùng kiểu mã hóa mà F01Remote ghi nhớ cho %1?\n\nChỉ làm việc này nếu bạn biết chứng chỉ hoặc khóa của máy tính đã được thay. Lần kết nối sau sẽ yêu cầu bạn kiểm tra vân tay mới.
 Đã quên. Mở lại VNC để kiểm tra danh tính mới của máy tính.
  Danh tính máy tính chưa được xác minh, nên người chặn kết nối có thể nhận được thông tin đăng nhập này.
 Máy tính này yêu cầu tên tài khoản và mật khẩu. Không lưu gì cả.%1
@@ -2425,7 +2425,7 @@ Kết nối VNC không mã hóa
 %1 chỉ cung cấp VNC không mã hóa. Bất kỳ ai trên đường mạng giữa hai máy tính đều có thể xem màn hình và những gì bạn gõ, và có thể thử dò ra mật khẩu VNC từ dữ liệu bắt được.\n\nChỉ tiếp tục bên trong VPN hoặc mạng riêng mà bạn tin cậy. Để bảo vệ phiên, hãy bật VeNCrypt có TLS trên máy đó, hoặc chuyển tiếp cổng VNC qua đường hầm SSH và kết nối đến 127.0.0.1.
 Kết nối trong VPN của tôi
 Kiểm tra danh tính của máy tính
-Không có gì trên máy này bảo đảm rằng bạn đã đến đúng %1. Hãy so vân tay bên dưới với vân tay hiển thị trên máy đó, và chỉ tiếp tục nếu khớp. Sau đó FluxDesk ghi nhớ cho %2 và từ chối vân tay khác.
+Không có gì trên máy này bảo đảm rằng bạn đã đến đúng %1. Hãy so vân tay bên dưới với vân tay hiển thị trên máy đó, và chỉ tiếp tục nếu khớp. Sau đó F01Remote ghi nhớ cho %2 và từ chối vân tay khác.
 Không có kết quả. Thử tên khác hoặc xóa bộ lọc.
 Thời điểm
 Hết hạn
@@ -2443,11 +2443,11 @@ Lưu video, âm thanh hoặc ảnh chụp
 Âm thanh hệ thống
 Micrô
 Hỗ trợ bằng camera
-Đã lấy ra đến %1. Hãy trả lại khi dùng xong. FluxDesk không lưu bí mật này.
+Đã lấy ra đến %1. Hãy trả lại khi dùng xong. F01Remote không lưu bí mật này.
 Bí mật
-Đã sao chép. FluxDesk sẽ xóa bảng nhớ tạm sau 30 giây.
+Đã sao chép. F01Remote sẽ xóa bảng nhớ tạm sau 30 giây.
 Cộng tác
-Chọn những gì được phép cho lần chia sẻ sau. Tệp được lưu vào nơi được thả, hoặc Tải xuống > FluxDesk. Hình ảnh cần được chấp nhận. Văn bản và hình ảnh đã sao chép được chuyển theo cả hai chiều khi bảng nhớ tạm đang bật.
+Chọn những gì được phép cho lần chia sẻ sau. Tệp được lưu vào nơi được thả, hoặc Tải xuống > F01Remote. Hình ảnh cần được chấp nhận. Văn bản và hình ảnh đã sao chép được chuyển theo cả hai chiều khi bảng nhớ tạm đang bật.
 Hỗ trợ bằng camera · mỗi người tự bật camera của mình
  phút
 Không giới hạn cục bộ
@@ -2457,7 +2457,7 @@ Thời lượng phiên
 Thời gian chờ khi không hoạt động
 Hình mờ
 Thời gian rảnh tính từ lần nhập từ xa hoặc thao tác cộng tác cuối. Chỉ xem cũng tính là rảnh. Giới hạn và hình mờ bắt buộc của nhóm được ưu tiên.
-Không gian làm việc FluxDesk
+Không gian làm việc F01Remote
 Dùng Cá nhân
 Ngắt mọi phiên trước khi chuyển không gian làm việc.
  · Phòng ban: %1
@@ -2543,8 +2543,8 @@ Cho phép bảo trì đã được duyệt từ không gian làm việc này
 Chỉ chẩn đoán
 Bảo trì
 Cho phép bảo trì
-Cho phép quản trị viên chạy tập lệnh bảo trì đã ký, cài gói phần mềm đã ký và chạy quy trình đã ký trên thiết bị này khi FluxDesk đang chạy? Chẩn đoán chỉ thu thập thông tin.
-Đã cho phép. Thiết bị này kiểm tra công việc đã duyệt mỗi phút khi FluxDesk đang chạy.
+Cho phép quản trị viên chạy tập lệnh bảo trì đã ký, cài gói phần mềm đã ký và chạy quy trình đã ký trên thiết bị này khi F01Remote đang chạy? Chẩn đoán chỉ thu thập thông tin.
+Đã cho phép. Thiết bị này kiểm tra công việc đã duyệt mỗi phút khi F01Remote đang chạy.
 Ngừng cho phép
 Công việc nền đang tắt trên thiết bị này.
 Lịch sử công việc
@@ -2573,7 +2573,7 @@ Xuất lịch hẹn
 Lịch (*.ics)
 Được lưu trong không gian làm việc. Đừng ghi bí mật vào đây.
 Chẩn đoán
-FluxDesk %1 · %2 · %3 · %4 luồng · %5 màn hình · %6 GiB trống trên ổ hệ thống
+F01Remote %1 · %2 · %3 · %4 luồng · %5 màn hình · %6 GiB trống trên ổ hệ thống
 Soạn chi tiết hệ thống ở đây để xem lại. Gửi bằng Trả lời.
 Trả lời
 Giao việc và xóa lịch đã đặt
@@ -2658,7 +2658,7 @@ Chạy báo cáo
 Không có lượt phê duyệt nào trong khoảng này.
 Số giây được tính từ lúc phê duyệt đến lần kiểm tra quyền thành công cuối cùng.
 Tải nhật ký kiểm tra
-Qua FluxDesk
+Qua F01Remote
 Cấu hình OpenSSH
 Đã lưu ở đây
 Được bảo vệ
@@ -2716,7 +2716,7 @@ Chuyển vào thùng rác
 Các bản ghi đã thay đổi. Hãy xem lại việc dọn dẹp.
 Đã chuyển %1 vào thùng rác. Bỏ qua %2.
 Không cập nhật được chỉ mục.
-Terminal, tệp và đường hầm trên mọi máy tính có máy chủ SSH. Máy tính FluxDesk đã lưu không cần địa chỉ.
+Terminal, tệp và đường hầm trên mọi máy tính có máy chủ SSH. Máy tính F01Remote đã lưu không cần địa chỉ.
 Địa chỉ
 ssh me@server.example.org
 Địa chỉ hoặc lệnh SSH
@@ -2734,12 +2734,12 @@ Mở tệp
 Sửa…
 Xóa…
 Tạo khóa…
-Máy tính không có FluxDesk
+Máy tính không có F01Remote
 Mở chúng bằng VNC hoặc Windows Remote Desktop, hoặc đánh thức chúng qua mạng.
 Địa chỉ MAC
 Tên máy chủ hoặc IP
 ID máy chia sẻ
-Chưa có gì ở đây. Máy tính có FluxDesk không cần danh sách này: hãy kết nối bằng mã.
+Chưa có gì ở đây. Máy tính có F01Remote không cần danh sách này: hãy kết nối bằng mã.
 Tìm theo tên, nhóm hoặc địa chỉ
 Sửa máy tính
 Đặt tên cho máy và địa chỉ của nó trên mạng. Địa chỉ MAC chỉ dùng để đánh thức máy.
@@ -2764,7 +2764,7 @@ Dành cho máy Mac đã bật Chia sẻ màn hình, và các máy chủ VNC khá
 Trước hết hãy sửa máy tính và lưu địa chỉ của nó.
 Đã mở trình xem VNC.
 Windows Remote Desktop
-Trong FluxDesk
+Trong F01Remote
 Đã mở trình khách RDP.
 Ứng dụng Windows Remote Desktop
 VNC trong ứng dụng khác
@@ -2779,7 +2779,7 @@ Trước hết hãy lưu tên hoặc địa chỉ của máy Windows.
 Đăng nhập Windows
 Mở %1 trong ứng dụng Windows Remote Desktop của bạn?
 Hãy cài trình khách Remote Desktop tương thích để đăng nhập vào Windows.
-Liên kết FluxDesk đã ký…
+Liên kết F01Remote đã ký…
 Đối chiếu liên kết với ID máy chia sẻ bạn đã lưu
 Đánh thức
 Để đánh thức, trước hết hãy sửa máy tính và lưu địa chỉ MAC của nó.

@@ -15,7 +15,7 @@ class WindowsCover final : public Cover {
 public:
     WindowsCover(const QString &who,std::function<void(Event)> tell) {
         token=QUuid::createUuid().toString(QUuid::Id128).toStdWString();
-        const auto base=L"Local\\FluxDesk.Curtain."+token;
+        const auto base=L"Local\\F01Remote.Curtain."+token;
         const wchar_t *names[]{L".lift",L".lock",L".up",L".ended",L".pen",L".signin"};
         for (int i=0;i<count;++i) events[i]=CreateEventW(nullptr,TRUE,FALSE,(base+names[i]).c_str());
         quit=CreateEventW(nullptr,TRUE,FALSE,nullptr);
@@ -43,8 +43,8 @@ private:
         HANDLE waits[4]{quit,events[Ended]};
         int total=2;
         const auto words=answer.split(' ');
-        if (reply.empty()) qCWarning(lcInput).noquote()<<"Privacy mode could not reach the FluxDesk service:"<<Log::systemError(asked);
-        else if (words.value(0)!="ok") qCWarning(lcInput).noquote()<<"The FluxDesk service could not start the privacy cover. It answered:"<<answer.left(40);
+        if (reply.empty()) qCWarning(lcInput).noquote()<<"Privacy mode could not reach the F01Remote service:"<<Log::systemError(asked);
+        else if (words.value(0)!="ok") qCWarning(lcInput).noquote()<<"The F01Remote service could not start the privacy cover. It answered:"<<answer.left(40);
         if (words.value(0)=="ok") for (const auto &id:words.mid(1,2)) {
             if (auto process=OpenProcess(SYNCHRONIZE,FALSE,id.toULong())) waits[total++]=process;
             else {

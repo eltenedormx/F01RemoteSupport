@@ -20,13 +20,13 @@
 #include <string.h>
 
 #ifndef FLUX_MIC_NAME
-#define FLUX_MIC_NAME "FluxDesk"
+#define FLUX_MIC_NAME "F01Remote"
 #endif
 #ifndef FLUX_MIC_MANUFACTURER
-#define FLUX_MIC_MANUFACTURER "FluxDesk"
+#define FLUX_MIC_MANUFACTURER "F01Remote"
 #endif
 #ifndef FLUX_MIC_UID
-#define FLUX_MIC_UID "io.github.fluxdeskk.FluxDesk.microphone"
+#define FLUX_MIC_UID "io.github.fluxdeskk.F01Remote.microphone"
 #endif
 
 #define EXPORT __attribute__((visibility("default")))

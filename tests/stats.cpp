@@ -93,7 +93,7 @@ int main(int argc,char **argv) {
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,root.path());
     QApplication app(argc,argv);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("StatsCheck");
+    app.setOrganizationName("F01Remote");app.setApplicationName("StatsCheck");
     if (argc==3 && !qstrcmp(argv[1],"--live")) return live(QString::fromLatin1(argv[2]));
     try {
         check(QSettings().fileName().startsWith(root.path()),"not isolated");
@@ -148,7 +148,7 @@ int main(int argc,char **argv) {
         // Exactly this and nothing else.
         const auto first=server.requests.at(0);
         check(names(first)==QStringList{"first_run","active_month","active_day"},"unexpected first events");
-        check(first.head.startsWith("POST /report ") && header(first,"Content-Type")=="application/json" && header(first,"User-Agent")=="FluxDesk" &&
+        check(first.head.startsWith("POST /report ") && header(first,"Content-Type")=="application/json" && header(first,"User-Agent")=="F01Remote" &&
               header(first,"Cookie").isEmpty() && header(first,"App-Key").isEmpty(),"unexpected request");
         check(first.body.keys()==QStringList{"edition","events","processor","system","systemVersion","version"},"unexpected fields");
         // The forms packaging/stats-relay/worker.mjs takes. It refuses the whole report otherwise.

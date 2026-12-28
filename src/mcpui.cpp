@@ -397,7 +397,7 @@ QString McpTools::prompts() {
 QJsonObject McpTools::uiSnapshot(const QJsonObject &args) {
     const auto filter=args.value("window").toString().trimmed();
     const auto list=windows(filter);
-    if (list.isEmpty()) return text(filter.isEmpty()?QString("No FluxDesk window is open."):"No window matches "+filter+".",true);
+    if (list.isEmpty()) return text(filter.isEmpty()?QString("No F01Remote window is open."):"No window matches "+filter+".",true);
     auto result=snapshot(list);
     if (filter.isEmpty() && !home->isVisible())
         result+="\n\nThe main window ["+ref(home)+"] is hidden while remote sessions are open. ui_act focus on it shows it.";
@@ -412,7 +412,7 @@ QJsonObject McpTools::uiScreenshot(const QJsonObject &args) {
         window=QApplication::activeWindow();
         if (!window || !list.contains(window)) window=list.contains(home)?home:list.value(0);
     } else window=list.value(0);
-    if (!window) return text(filter.isEmpty()?QString("No FluxDesk window is open."):"No window matches "+filter+".",true);
+    if (!window) return text(filter.isEmpty()?QString("No F01Remote window is open."):"No window matches "+filter+".",true);
     auto picture=window->grab().toImage();
     if (picture.isNull()) return text("Could not draw that window.",true);
     if (picture.width()>1600 || picture.height()>1000) picture=picture.scaled(1600,1000,Qt::KeepAspectRatio,Qt::SmoothTransformation);

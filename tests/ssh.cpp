@@ -175,7 +175,7 @@ void doors() {
 }
 
 struct Server {
-    QTemporaryDir folder{QDir::tempPath()+"/fluxdesk-sshd-XXXXXX"};
+    QTemporaryDir folder{QDir::tempPath()+"/f01remote-sshd-XXXXXX"};
     QProcess process;
     int port=0;
     QString at(const QString &name) const {return folder.filePath(name);}
@@ -506,7 +506,7 @@ void windows(Server &server,const QString &pictures) {
 void through(Server &server,const QString &home,const QString &pictures) {
     QHostAddress here;
     for (const auto &a:QNetworkInterface::allAddresses()) if (a.protocol()==QAbstractSocket::IPv4Protocol && a.isPrivateUse()) here=a;
-    if (here.isNull()) {qInfo("SKIPPED the way through FluxDesk: no private network here.");return;}
+    if (here.isNull()) {qInfo("SKIPPED the way through F01Remote: no private network here.");return;}
     QSettings().setValue("sshServerPort",server.port);QSettings().setValue("publicRelays",false);
     const auto desk=Saved::publicKey(Saved::seed(Saved::Identity::LocalHost,true));
     const auto viewer=Saved::publicKey(Saved::viewerSecret(Saved::seed(Saved::Identity::Viewer,true),desk));
@@ -531,10 +531,10 @@ void through(Server &server,const QString &home,const QString &pictures) {
     check(host.device==desk,"it is listed");
     host.keys={server.at("user")};host.onlyKeys=true;host.agent=false;
     auto *w=SshWindow::open(host);
-    check(w && wait([&]{return w->ready() && w->terminal() && w->terminal()->running();},30000),"through FluxDesk: "+(w?words(w):QString()));
+    check(w && wait([&]{return w->ready() && w->terminal() && w->terminal()->running();},30000),"through F01Remote: "+(w?words(w):QString()));
     // Nobody was asked about the key. FluxDesk already proved which computer it is.
     QTest::keyClicks(w->terminal(),"echo $((6*7))y");QTest::keyClick(w->terminal(),Qt::Key_Return);
-    check(wait([&]{return w->terminal()->everything().contains("42y");}),"a terminal through FluxDesk");
+    check(wait([&]{return w->terminal()->everything().contains("42y");}),"a terminal through F01Remote");
     if (!pictures.isEmpty()) w->grab().save(pictures+"/ssh-through.png");
     // Other programs on this computer: ssh and scp with FluxDesk as their way.
     const auto id=Launch::savedId(desk);
@@ -548,12 +548,12 @@ void through(Server &server,const QString &home,const QString &pictures) {
         check(!p.exitCode(),program+" succeeds: "+QString::fromUtf8(text));
         return text;
     };
-    check(run("ssh",{SshHosts::userName()+"@studio","echo from ssh"}).contains("from ssh"),"ssh through FluxDesk");
+    check(run("ssh",{SshHosts::userName()+"@studio","echo from ssh"}).contains("from ssh"),"ssh through F01Remote");
     QByteArray big(5*1024*1024+3,'\0');
     for (int i=0;i<big.size();++i) big[i]=char((i*2654435761u)>>11);
     write(server.at("sent.bin"),big);
     run("scp",{server.at("sent.bin"),SshHosts::userName()+"@studio:"+server.at("arrived.bin")});
-    check(read(server.at("arrived.bin"))==big,"scp through FluxDesk");
+    check(read(server.at("arrived.bin"))==big,"scp through F01Remote");
     // Access that ends takes the open connection along.
     check(w->ready(),"still open");
     check(Saved::remove(guest,true),"taking access away");
@@ -567,7 +567,7 @@ int main(int argc,char **argv) {
     if (argc==4 && !qstrcmp(argv[1],"--proxy")) {
         const auto home=QString::fromLocal8Bit(argv[2]);
         qputenv("XDG_CONFIG_HOME",(home+"/config").toUtf8());qputenv("XDG_DATA_HOME",(home+"/data").toUtf8());
-        QCoreApplication::setOrganizationName("FluxDeskCheck");QCoreApplication::setApplicationName(QString::fromUtf8(read(home+"/name")));
+        QCoreApplication::setOrganizationName("F01RemoteCheck");QCoreApplication::setApplicationName(QString::fromUtf8(read(home+"/name")));
         QStandardPaths::setTestModeEnabled(true);
         QSettings::setDefaultFormat(QSettings::IniFormat);QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,home);
         char *rest[]{argv[0],argv[1],argv[3],nullptr};
@@ -576,7 +576,7 @@ int main(int argc,char **argv) {
     // Everything in a folder of its own, not in this account's settings.
     QTemporaryDir home;
     qputenv("XDG_CONFIG_HOME",(home.path()+"/config").toUtf8());qputenv("XDG_DATA_HOME",(home.path()+"/data").toUtf8());
-    QCoreApplication::setOrganizationName("FluxDeskCheck");QCoreApplication::setApplicationName("SSH check "+QString::number(QCoreApplication::applicationPid()));
+    QCoreApplication::setOrganizationName("F01RemoteCheck");QCoreApplication::setApplicationName("SSH check "+QString::number(QCoreApplication::applicationPid()));
     write(home.path()+"/name",QCoreApplication::applicationName().toUtf8());
     QApplication app(argc,argv);
     QSslSocket::setActiveBackend("openssl");
@@ -596,7 +596,7 @@ int main(int argc,char **argv) {
     Server server;
     if (!server.start()) {qInfo("SKIPPED the windows: no OpenSSH server could be started here.");return app.arguments().contains("--server")?77:0;}
     QTimer::singleShot(100000,&app,[]{check(false,"done in time");});
-    through(server,home.path(),pictures);qInfo("SSH through FluxDesk passed");
+    through(server,home.path(),pictures);qInfo("SSH through F01Remote passed");
     windows(server,pictures);
     qInfo("Windows against OpenSSH passed");
     QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).removeRecursively();

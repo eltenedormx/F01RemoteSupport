@@ -31,7 +31,7 @@ use tokio::{
     time::timeout,
 };
 
-pub const DOOR: &[u8] = b"fluxdesk/ssh/1";
+pub const DOOR: &[u8] = b"f01remote/ssh/1";
 const LABEL: &[u8] = b"EXPORTER-FluxDesk-SSH-Door-v1";
 const STATEMENT: &[u8] = b"FluxDesk SSH visitor v1\n";
 const OPEN: u8 = 1;
@@ -160,7 +160,7 @@ impl Visit {
     }
     pub fn title(&self) -> String {
         let key: String = self.peer[..8].iter().map(|b| format!("{b:02x}")).collect();
-        format!("fluxdesk-{key}")
+        format!("f01remote-{key}")
     }
     /// Or why not, and whether trying again could help.
     pub async fn enter(&self) -> Result<(Stream, Passage), (String, bool)> {
@@ -170,7 +170,7 @@ impl Visit {
         let endpoint = bind(&dir, relay_only, SecretKey::generate(), None).await.map_err(|e| (e, true))?;
         let enter = async {
             let conn = reach_saved(&endpoint, &dir, &ticket, DOOR).await.map_err(|_| {
-                (format!("{name} did not answer. It has to be on with FluxDesk open there, and SSH access must be allowed."), true)
+                (format!("{name} did not answer. It has to be on with F01Remote open there, and SSH access must be allowed."), true)
             })?;
             let door = conn.remote_id();
             let me = self.secret.public();
@@ -185,7 +185,7 @@ impl Visit {
                 OPEN => Ok((conn, send, recv)),
                 STRANGER => Err((format!("{name} does not allow SSH from this computer. Connect to its desktop once with keyboard and mouse, and check its allowed devices."), false)),
                 NO_SERVER => Err((format!("The SSH server of {name} is off. Turn it on there: on a Mac in System Settings → General → Sharing → Remote Login, on Windows under Optional features → OpenSSH Server."), true)),
-                _ => Err((format!("{name} uses another version of FluxDesk. Update both."), false)),
+                _ => Err((format!("{name} uses another version of F01Remote. Update both."), false)),
             }
         };
         let entered = timeout(SAVED_LIMIT + Duration::from_secs(15), enter).await;
@@ -366,7 +366,7 @@ pub unsafe extern "C" fn fx_door_open(
     };
     let (stop, stopped) = oneshot::channel();
     let ours = guests.clone();
-    let worker = thread::Builder::new().name("FluxDesk SSH door".into()).spawn(move || {
+    let worker = thread::Builder::new().name("F01Remote SSH door".into()).spawn(move || {
         let Ok(runtime) = tokio::runtime::Builder::new_current_thread().enable_all().build() else {
             return;
         };

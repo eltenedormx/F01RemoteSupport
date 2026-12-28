@@ -92,7 +92,7 @@ void Home::refreshDevices() {
         if (served) entry->addAction(service.devices.contains(device.key)?tr("Also before sign-in"):
                                      tr("Not yet approved by Windows"))->setEnabled(false);
         entry->addAction(tr("Remove access"),this,[this,device]{
-            if (!Saved::remove(device,true)) return showNotice(tr("Could not remove access. Close FluxDesk and check your settings."));
+            if (!Saved::remove(device,true)) return showNotice(tr("Could not remove access. Close F01Remote and check your settings."));
             if (served && !Unattended::revoke(device.key))
                 showNotice(tr("Could not remove access before sign-in. Turn it off under Startup and sign-in."));
             stopListeners();listenForSaved();
@@ -110,7 +110,7 @@ void Home::refreshDevices() {
             ShellDoor::setWanted(on);
             QTimer::singleShot(0,this,&Home::refreshDevices);
         });
-        permissions->addAction(tr("Quit FluxDesk"),qApp,&QCoreApplication::quit);
+        permissions->addAction(tr("Quit F01Remote"),qApp,&QCoreApplication::quit);
     }
     fillAccess();updateHome();
     showPresence();checkPresence();
@@ -323,7 +323,7 @@ void Home::rememberViewer(const Config &cfg) {
 
 void Home::forgetViewer() {
     if (!Saved::remove(pendingDevice,true)) {
-        alert->setText(tr("Could not change this. Close FluxDesk to stop accepting connections."));
+        alert->setText(tr("Could not change this. Close F01Remote to stop accepting connections."));
         return;
     }
     if (served) Unattended::revoke(pendingDevice.key);

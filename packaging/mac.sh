@@ -55,12 +55,16 @@ for file in "$app/Contents/Frameworks/libssl.3.dylib" "$app/Contents/MacOS/$prog
 done
 mkdir -p "$app/Contents/Resources" # A renamed client without an icon has none yet.
 cp -R packaging/licenses "$app/Contents/Resources/"
-cp README.md LICENSE NOTICE TRADEMARKS.md "$app/Contents/Resources/"
-mkdir -p "$app/Contents/Resources/guides" "$app/Contents/Resources/docs"
-cp guides/desktop.md guides/teams.md guides/distribution.md "$app/Contents/Resources/guides/"
-cp docs/mark.svg "$app/Contents/Resources/docs/"
-mkdir -p "$app/Contents/Resources/team"
-cp team/*.py team/*.{html,css,js,woff2} "$app/Contents/Resources/team/"
+cp LICENSE NOTICE TRADEMARKS.md "$app/Contents/Resources/"
+# A renamed client ships no FluxDesk readme, guides, logo or team server.
+if [[ "$program" == FluxDesk ]]; then
+    cp README.md "$app/Contents/Resources/"
+    mkdir -p "$app/Contents/Resources/guides" "$app/Contents/Resources/docs"
+    cp guides/desktop.md guides/teams.md guides/distribution.md "$app/Contents/Resources/guides/"
+    cp docs/mark.svg "$app/Contents/Resources/docs/"
+    mkdir -p "$app/Contents/Resources/team"
+    cp team/*.py team/*.{html,css,js,woff2} "$app/Contents/Resources/team/"
+fi
 # Newer macdeployqt signs ad hoc unless told not to. Qt 6.8 signs only when asked
 # and rejects the option. The app is signed below either way.
 deploy=(-always-overwrite -no-strip)

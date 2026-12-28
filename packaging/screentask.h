@@ -26,14 +26,14 @@ inline bool administrator(HANDLE impersonation=nullptr) {
     return CreateWellKnownSid(WinBuiltinAdministratorsSid,nullptr,sid,&size) &&
            CheckTokenMembership(impersonation,sid,&member) && member;
 }
-inline constexpr wchar_t name[]=L"FluxDesk virtual screen";
+inline constexpr wchar_t name[]=L"F01Remote virtual screen";
 
 // Only administrators can write here, so a task may safely run it elevated.
 inline std::wstring helper() {
     PWSTR base=nullptr;
     std::wstring path;
     if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_ProgramFiles,0,nullptr,&base)))
-        path=std::wstring(base)+L"\\FluxDesk Virtual Screen\\FluxScreen.exe";
+        path=std::wstring(base)+L"\\F01Remote Virtual Screen\\F01RemoteScreen.exe";
     CoTaskMemFree(base);
     return path;
 }
@@ -55,8 +55,8 @@ inline bool install(const std::wstring &sid,const std::wstring &exe) {
     auto root=folder();
     if (!root) return false;
     const auto xml=L"<?xml version=\"1.0\"?><Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">"
-        L"<RegistrationInfo><Description>Adds a temporary FluxDesk virtual screen without asking for an administrator each time. "
-        L"Remove it in FluxDesk under Settings, Startup and sign-in.</Description></RegistrationInfo>"
+        L"<RegistrationInfo><Description>Adds a temporary F01Remote virtual screen without asking for an administrator each time. "
+        L"Remove it in F01Remote under Settings, Startup and sign-in.</Description></RegistrationInfo>"
         L"<Principals><Principal id=\"User\"><UserId>"+sid+L"</UserId><LogonType>InteractiveToken</LogonType>"
         L"<RunLevel>HighestAvailable</RunLevel></Principal></Principals>"
         L"<Settings><MultipleInstancesPolicy>Parallel</MultipleInstancesPolicy>"

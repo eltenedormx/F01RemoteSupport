@@ -6,6 +6,7 @@ license = "AGPL-3.0-only"
 publish = false
 
 [lib]
+name = "F01RemoteNet"
 crate-type = ["cdylib"]
 
 # "emulate" is for tests only. It puts an artificial slow link between two endpoints.

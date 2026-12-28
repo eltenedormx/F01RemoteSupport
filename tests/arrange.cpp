@@ -722,7 +722,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("ArrangeTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("ArrangeTest");
     app.setQuitOnLastWindowClosed(false);
     QSslSocket::setActiveBackend("openssl");
     const bool quic=app.arguments().contains("--quic");

@@ -7,7 +7,7 @@ Papan klip
 Bagikan papan klip
 File
 Kirim file
-File dari komputer lain masuk ke Downloads > FluxDesk
+File dari komputer lain masuk ke Downloads > F01Remote
 Hentikan
 Pesan
 Disalin
@@ -186,11 +186,11 @@ Versi, sistem Anda, dan jenis prosesor, pada hari Anda memakainya. Tidak pernah 
 Tentang %1
 Tentang
 Versi %1
-© 2026 Para pembuat FluxDesk. Perangkat lunak bebas yang boleh Anda bagikan berdasarkan AGPL 3.0, tanpa garansi.
+© 2026 Para pembuat F01Remote. Perangkat lunak bebas yang boleh Anda bagikan berdasarkan AGPL 3.0, tanpa garansi.
 Proyek
 Situs web
 Kode sumber
-Lisensi FluxDesk
+Lisensi F01Remote
 Pemberitahuan
 Komponen
 Pustaka jaringan
@@ -282,7 +282,7 @@ File dari tamu tidak sampai secara utuh.
 Tidak dapat menulis file dari tamu.
 File dari tamu tidak cocok dengan checksum-nya.
 Tidak dapat menyimpan file dari tamu.
-FluxDesk · Tamu browser
+F01Remote · Tamu browser
 Bagikan satu layar
 Tamu eksternal dapat melihat layar ini setelah disetujui. Tidak perlu akun. Tautan kedaluwarsa dalam lima menit. Sesi berlangsung hingga 30 menit.
 Setelah disetujui dan hanya selama dicentang, tamu juga dapat:
@@ -372,7 +372,7 @@ Terlalu sedikit detail di situ untuk diikuti. Letakkan tanda di tepi atau sudut 
 Sebuah tanda kehilangan objeknya dan disembunyikan. Tanda muncul kembali jika objeknya muncul. Jika tidak, letakkan lagi.
 Sebuah tanda tidak sampai ke kamera lain. Letakkan lagi.
 Kode berisi %1 digit. Yang ini %2 digit.
-FluxDesk · Alat sesi
+F01Remote · Alat sesi
 Hanya tersedia selama koneksi ini.
 Cabut alat sesi
 Simpan file…
@@ -421,10 +421,10 @@ Tidak dapat mengirim %1. %2
 File menunggu. Selesaikan dialog yang terbuka, lalu pilih Simpan file di sesi ini.
 Simpan file masuk (%1)
 Opsi lainnya
-Simpan file .fluxpart saat koneksi terputus
+Simpan file .f01part saat koneksi terputus
 Lanjutkan dari parsial…
 Pilih file parsial
-FluxDesk parsial (*.fluxpart)
+F01Remote parsial (*.f01part)
 Lanjutkan dari %1
 Pratinjau cetak
 Sudah ada di sana
@@ -433,7 +433,7 @@ Ganti
 Pilih folder untuk %1 item (%2)
 Letakkan file atau folder di sini atau di jendela sesi. Gunakan Telusuri untuk menyeret file bersama antarsesi.
 Letakkan file di desktop jarak jauh atau folder yang terbuka untuk menyimpannya di sana. File lain disimpan di %1.
-Downloads > FluxDesk
+Downloads > F01Remote
 Tanyakan lokasi penyimpanan tiap file
 Membuka jendela Simpan di komputer ini untuk setiap file yang masuk. Termasuk pratinjau cetak dan melanjutkan file parsial.
 Tidak ada transfer yang berjalan.
@@ -464,7 +464,7 @@ Tidak dapat menyiapkan %1 untuk komputer lain.
 Menyimpan ke %1 di komputer lain.
 Teruskan file bersama
 Terima %1 (%2) dari %3 dan kirim ke %4?
-FluxDesk memverifikasi salinan sementara pribadi sebelum menawarkannya kepada penerima.
+F01Remote memverifikasi salinan sementara pribadi sebelum menawarkannya kepada penerima.
 Papan tulis
 Gambar di sini dengan warna biru. Penampil juga dapat menandai layar yang Anda bagikan.
 Gambar di sini dengan warna biru. Untuk tanda langsung, gunakan Sesi → Tandai layar ini.
@@ -513,8 +513,8 @@ Berhenti berbagi
 Cabut akses keyboard dan mouse selama sisa sesi ini.
 Perangkat ini perlu kode baru setelah kunjungan ini.
 Perangkat ini perlu persetujuan lain kali. Berhenti berbagi untuk mengakhiri kunjungan ini.
-Tidak dapat menghapus akses tersimpan. Nonaktifkan akses sebelum masuk di FluxDesk.
-%1 tersambung - FluxDesk
+Tidak dapat menghapus akses tersimpan. Nonaktifkan akses sebelum masuk di F01Remote.
+%1 tersambung - F01Remote
 %1 tersambung
 Keyboard dan mouse
 Hanya lihat
@@ -556,7 +556,7 @@ Setujui perintah Windows sebagai administrator untuk memberi %1 akses administra
 %1 memiliki akses administrator. Akhiri lewat pemberitahuan di bagian atas layar.
 Akses administrator tidak diizinkan.
 Perintah Windows dibatalkan. Akses administrator nonaktif.
-Akses administrator tidak dapat dimulai. Biarkan FluxScreen.exe berada di samping FluxDesk.
+Akses administrator tidak dapat dimulai. Biarkan F01RemoteScreen.exe berada di samping F01Remote.
 %1 mengakhiri akses administrator.
 Akses administrator berakhir karena pembantunya berhenti.
 Akses administrator telah berakhir.
@@ -566,7 +566,7 @@ Lepaskan untuk menyalin ke desktop komputer ini
 Salin ke %1
 %1 tidak menerima file
 Salin ke komputer ini
-FluxDesk · Telusuri file bersama
+F01Remote · Telusuri file bersama
 Pilih hingga 96 file. Hanya nama dan ukurannya yang dibagikan. Seret baris ke sesi untuk mengirim atau meminta file itu. Tarik daftar untuk berhenti membagikannya.
 Dibagikan oleh Anda
 Dibagikan oleh pihak lain
@@ -750,15 +750,15 @@ Dalam sesi: kirim atau lihat file
 Dalam sesi: buka satu layar, atau susun semua
 Dalam sesi: bagaimana kondisi koneksi
 Perangkat lunak bebas yang boleh Anda bagikan berdasarkan AGPL 3.0, tanpa garansi. Lihat LICENSE dan NOTICE.
-%1 adalah versi modifikasi dari FluxDesk.
-© 2026 Para pembuat FluxDesk. %1
+
+© 2026 Para pembuat F01Remote. %1
 Periksa koneksi saya
 Tampilkan file log
 Pilih setidaknya satu layar.
 Komputer ini tidak berada di jaringan. Sambungkan ke Wi-Fi atau colokkan kabel, lalu coba lagi.
 Nonaktifkan kontrol, audio, mikrofon, dan semua alat kolaborasi untuk persetujuan di muka.
 Setujui satu kunjungan di muka
-Izinkan %1 melihat %2 layar yang dipilih tanpa bertanya lagi? Mereka punya %3 menit untuk bergabung dengan autentikator. Melihat berakhir setelah paling lama 15 menit. Biarkan FluxDesk tetap terbuka.
+Izinkan %1 melihat %2 layar yang dipilih tanpa bertanya lagi? Mereka punya %3 menit untuk bergabung dengan autentikator. Melihat berakhir setelah paling lama 15 menit. Biarkan F01Remote tetap terbuka.
 Melihat disetujui di muka
 Undangan terkirim
 Menunggu %1 tersambung melalui %2.
@@ -997,7 +997,7 @@ Koneksi pulih.
 Pilihan layar tidak didukung. Pilih layar yang lebih sedikit atau lebih kecil.
 Tidak dapat membuat identitas TLS. Periksa dukungan OpenSSL.
 Jaringan ini tidak tersedia. Segarkan daftar atau pilih Otomatis.
-Tempel undangan FluxDesk yang lengkap.
+Tempel undangan F01Remote yang lengkap.
 Undangan lokal ini memerlukan jaringan yang sama. Minta tautan Otomatis untuk tersambung lewat internet.
 Tidak dapat membuat undangan yang aman.
 Pasangkan kedua komputer ini lagi dengan undangan baru.
@@ -1010,7 +1010,7 @@ Koneksi internet nonaktif. Aktifkan di Pengaturan atau gabung ke jaringan yang s
 Tidak dapat memulai koneksi. Periksa jaringan Anda dan coba lagi.
 Tidak dapat menerima penampil lain.
 Penampil lainnya pergi sebelum sesi dimulai.
-Tidak dapat menjangkau komputer ini. Pastikan FluxDesk terbuka dan Anda masih memiliki akses.
+Tidak dapat menjangkau komputer ini. Pastikan F01Remote terbuka dan Anda masih memiliki akses.
 Undangan internet tidak valid.
 Aliran internet tidak valid.
 Koneksi gagal.
@@ -1173,7 +1173,7 @@ Diam
 Memeriksa…
 Memeriksa apakah komputer ini dapat dijangkau.
 Siap disambungkan.
-Tidak menjawab. FluxDesk ditutup atau sedang dalam sesi di sana, atau komputernya mati.
+Tidak menjawab. F01Remote ditutup atau sedang dalam sesi di sana, atau komputernya mati.
 Tidak ada akses
 Komputer ini tidak lagi mengizinkan perangkat ini. Minta kode baru.
 Tersambung
@@ -1192,7 +1192,7 @@ bukan PDF yang dapat dibaca (galat QPdfDocument %1)
 memulai pencetakan
 memulai halaman %1 dari %2
 menyelesaikan pencetakan
-FluxDesk · Pratinjau cetak lokal
+F01Remote · Pratinjau cetak lokal
 lpadmin tidak berjalan, jadi printer tidak dapat ditambahkan.
 Menambahkan printer memerlukan hak administrator di komputer ini.
 Menambahkan printer memerlukan akun administrator di sini, atau keanggotaan di grup lpadmin.
@@ -1271,7 +1271,7 @@ panduan pemasangan petunjuk
 Periksa pembaruan
 perbarui upgrade versi baru rilis unduh instal
 mcp model context protocol claude code codex cursor copilot gemini vs code agen otomatisasi ai asisten
-%1:%2 mencoba meneruskan sesi ke %3. FluxDesk tidak mengikuti pengalihan seperti itu, karena tidak dapat memeriksa sertifikat komputer tersebut terhadap yang Anda percayai dan akan mengirim kata sandi Anda kepadanya. Sambungkan langsung ke komputer itu.
+%1:%2 mencoba meneruskan sesi ke %3. F01Remote tidak mengikuti pengalihan seperti itu, karena tidak dapat memeriksa sertifikat komputer tersebut terhadap yang Anda percayai dan akan mengirim kata sandi Anda kepadanya. Sambungkan langsung ke komputer itu.
 komputer lain
 Thread koneksi tidak dapat dimulai.
 FreeRDP menolak pengaturan koneksi.
@@ -1284,18 +1284,18 @@ Kata sandi sudah kedaluwarsa. Ubah dulu di komputer tersebut.
 Akun ini tidak boleh masuk dari jarak jauh. Administrator komputer dapat menambahkannya ke pengguna Desktop Jarak Jauh.
 Tidak dapat menemukan %1.
 Tidak dapat menjangkau %1. Pastikan Desktop Jarak Jauh aktif dan diizinkan melewati firewall.
-Komputer di %1 tidak menyepakati koneksi Desktop Jarak Jauh yang aman. FluxDesk memerlukan TLS atau Network Level Authentication.
+Komputer di %1 tidak menyepakati koneksi Desktop Jarak Jauh yang aman. F01Remote memerlukan TLS atau Network Level Authentication.
 Koneksi terenkripsi ke %1 gagal.
 Komputer mengakhiri sesi. %1
 Desktop Jarak Jauh gagal. %1
 Komputer mengakhiri sesi.
-Komputer hanya menawarkan enkripsi bawaan RDP, yang tidak digunakan FluxDesk.
+Komputer hanya menawarkan enkripsi bawaan RDP, yang tidak digunakan F01Remote.
 Network Level Authentication
 Tidak dapat menyiapkan koneksi.
-Komputer mengirim sertifikat yang tidak dapat dibaca FluxDesk.
-Sertifikat %1:%2 berubah sejak Anda mempercayainya, jadi FluxDesk tidak tersambung. Mungkin ada yang menyadap koneksi.\n\nTepercaya: %3\nDitawarkan: %4\n\nJika administrator komputer mengganti sertifikatnya, cocokkan sidik jari yang ditawarkan di komputer tersebut, lalu pilih Lupakan sertifikat dan sambungkan lagi.
+Komputer mengirim sertifikat yang tidak dapat dibaca F01Remote.
+Sertifikat %1:%2 berubah sejak Anda mempercayainya, jadi F01Remote tidak tersambung. Mungkin ada yang menyadap koneksi.\n\nTepercaya: %3\nDitawarkan: %4\n\nJika administrator komputer mengganti sertifikatnya, cocokkan sidik jari yang ditawarkan di komputer tersebut, lalu pilih Lupakan sertifikat dan sambungkan lagi.
 entri tidak terbaca
-Anda tidak mempercayai sertifikat komputer tersebut, jadi FluxDesk tidak tersambung.
+Anda tidak mempercayai sertifikat komputer tersebut, jadi F01Remote tidak tersambung.
 Layar jarak jauh
 RDP · %1
 Bagikan papan klip
@@ -1319,7 +1319,7 @@ Akun
 Opsional
 Domain
 Periksa sertifikat komputer
-FluxDesk belum pernah tersambung ke %1:%2. Cocokkan sidik jari dengan yang ditampilkan komputer sebelum melanjutkan. Di Windows, certlm.msc menampilkan thumbprint di bawah Remote Desktop, Certificates. FluxDesk mengingat sertifikat ini dan akan menolak sertifikat lain nanti.
+F01Remote belum pernah tersambung ke %1:%2. Cocokkan sidik jari dengan yang ditampilkan komputer sebelum melanjutkan. Di Windows, certlm.msc menampilkan thumbprint di bawah Remote Desktop, Certificates. F01Remote mengingat sertifikat ini dan akan menolak sertifikat lain nanti.
 Sidik jari SHA-256
 Thumbprint Windows (SHA-1)
 Diterbitkan untuk: %1\nDiterbitkan oleh: %2\nBerlaku dari %3 sampai %4%5
@@ -1342,16 +1342,16 @@ Pilih Perbarui akses sebelum masuk di Mulai dan masuk untuk memakai ini di layar
 Juga sebelum masuk
 Belum disetujui oleh Windows
 Hapus akses
-Tidak dapat menghapus akses. Tutup FluxDesk dan periksa pengaturan Anda.
+Tidak dapat menghapus akses. Tutup F01Remote dan periksa pengaturan Anda.
 Tidak dapat menghapus akses sebelum masuk. Nonaktifkan di Mulai dan masuk.
 SSH untuk perangkat dengan keyboard dan mouse
 Mereka dapat menjangkau server SSH komputer ini lewat %1. Server itu tetap meminta akun di sini.
-Keluar dari FluxDesk
+Keluar dari F01Remote
 Koneksi terputus. Kunjungan berlanjut otomatis jika host merespons tepat waktu. Pilih Berhenti mencoba untuk mengakhirinya.
 Host tidak merespons tepat waktu. Minta kode baru.
 Kunjungan ini diizinkan sekali. Aksesnya tidak dapat disimpan. Lihat Pengaturan, Akses.
 Komputer ini masih dapat tersambung tanpa bertanya, sesuai pilihan Anda sebelumnya.
-Tidak dapat mengubah ini. Tutup FluxDesk untuk berhenti menerima koneksi.
+Tidak dapat mengubah ini. Tutup F01Remote untuk berhenti menerima koneksi.
 Lain kali ia harus bertanya lagi. Kunjungan ini berlanjut sampai Anda menghentikannya.
 Akses tersimpan tidak tersedia. Pasangkan kedua komputer Anda lagi.
 Akses tersimpan tidak tersedia. %1
@@ -1361,7 +1361,7 @@ Perangkat ini memiliki akses tersimpan.
    ·   Mode privasi
 Layar berubah. Tampilkan kode baru untuk perangkat ini.
 Dokumen
-Sesi FluxDesk
+Sesi F01Remote
 Tidak ada port lokal yang bebas untuk printer.
 Folder untuk dokumen cetak tidak dapat dibuat.
 Dokumen cetak
@@ -1395,14 +1395,14 @@ Komputer lain mencetak ke “%1”. Dokumen dicetak di sini pada printer default
 Komputer lain mencetak ke “%1”. Dokumen dibuka di sini dalam pratinjau cetak.
 Bagikan printer Anda
 Izinkan komputer lain mencetak di printer komputer ini?
-Ini menambahkan printer bernama “FluxDesk – %1” di sana. Setiap dokumen dibuka di sini dalam pratinjau cetak sebelum dicetak, kecuali Anda mengaktifkan cetak tanpa bertanya. Anda dapat menghentikannya kapan saja, dan printer itu hilang saat sesi berakhir.
+Ini menambahkan printer bernama “F01Remote – %1” di sana. Setiap dokumen dibuka di sini dalam pratinjau cetak sebelum dicetak, kecuali Anda mengaktifkan cetak tanpa bertanya. Anda dapat menghentikannya kapan saja, dan printer itu hilang saat sesi berakhir.
 Tambah printer
-Orang di sana menawarkan printernya. Tambahkan printer bernama “FluxDesk – %1” di komputer ini?
+Orang di sana menawarkan printernya. Tambahkan printer bernama “F01Remote – %1” di komputer ini?
 Program di sini dapat mencetak ke printer itu sampai sesi berakhir atau salah satu dari Anda menghentikannya. Setiap dokumen dikirim ke orang di sana sebagai PDF.
 Orang di sana menawarkan printernya. Jawab di alat sesi.
 “%1” dilewati selagi dokumen lain menunggu pratinjau yang terbuka.
 “%1” akan dibuka setelah pratinjau yang terbuka ditutup.
-Tidak dapat menampilkan “%1”. FluxDesk mencetak PDF tanpa enkripsi hingga 12 halaman dan 20 MiB.
+Tidak dapat menampilkan “%1”. F01Remote mencetak PDF tanpa enkripsi hingga 12 halaman dan 20 MiB.
 “%1” dicetak di %2.
 “%1” siap. Pilih printer di pratinjau.
 Komputer
@@ -1644,13 +1644,13 @@ Masukkan nama atau alamat komputer.
 Masukkan port dari 1 sampai 65535.
 Masukkan nama akun Anda di sana.
 Masukkan setiap komputer di sepanjang jalur sebagai user@host atau user@host:port.
-Konfigurasi OpenSSH Anda menjangkau komputer ini dengan ProxyCommand, yang tidak dijalankan FluxDesk. Pilih Edit untuk menyimpannya di sini, dan masukkan komputer di sepanjang jalur di bawah Melalui.
+Konfigurasi OpenSSH Anda menjangkau komputer ini dengan ProxyCommand, yang tidak dijalankan F01Remote. Pilih Edit untuk menyimpannya di sini, dan masukkan komputer di sepanjang jalur di bawah Melalui.
 Masukkan setiap variabel sebagai NAME=value.
 Sambungkan ke desktop %1 sekali, dengan keyboard dan mouse. Setelah itu SSH berfungsi sendiri.
 Minta undangan baru untuk memasangkan komputer ini lagi.
 %1 hanya dapat dijangkau di jaringannya sendiri. Gabung ke jaringan itu.
 Komputer ini tidak lagi tersimpan. Minta undangan baru.
-Konfigurasi OpenSSH Anda menjangkau %1 di sepanjang jalur dengan ProxyCommand atau secara melingkar, yang tidak dapat diikuti FluxDesk.
+Konfigurasi OpenSSH Anda menjangkau %1 di sepanjang jalur dengan ProxyCommand atau secara melingkar, yang tidak dapat diikuti F01Remote.
 Ruang kerja Anda hanya mengizinkan koneksinya sendiri di komputer ini.
 Port %1
 Proksi SOCKS: %1 di sini
@@ -1675,7 +1675,7 @@ Masukkan tempat menyimpan kunci.
 Kedua frasa sandi berbeda.
 Koneksi SSH baru
 Edit koneksi SSH
-FluxDesk tidak memakai pengaturan ini dari konfigurasi OpenSSH Anda: %1.
+F01Remote tidak memakai pengaturan ini dari konfigurasi OpenSSH Anda: %1.
 Masukkan komputer di sepanjang jalur di bawah Melalui.
 server.example.org atau 192.168.1.20
 Nama pengguna Anda di sana
@@ -1754,7 +1754,7 @@ Shell berakhir.
 Program berakhir dengan sinyal %1.
 Program berakhir dengan kode %1.
 Program berakhir.
-%1 · melalui FluxDesk
+%1 · melalui F01Remote
 Bersiap…
 Koneksi ini tidak dapat dibuka
 Periksa pengaturannya.
@@ -1790,7 +1790,7 @@ Simpan keduanya
 Lewati
 Lakukan yang sama untuk sisanya
 Masuk dengan kunci
-FluxDesk menambahkan bagian publik kunci Anda ke akun Anda di %1. Setelah itu Anda dapat masuk tanpa kata sandi.
+F01Remote menambahkan bagian publik kunci Anda ke akun Anda di %1. Setelah itu Anda dapat masuk tanpa kata sandi.
 Buat kunci baru…
 Tambah kunci
 Menambahkan kunci…
@@ -1800,7 +1800,7 @@ Kunci ditambahkan.
  Dipakai saat masuk berikutnya.
  Untuk memakainya mulai sekarang, simpan koneksi ini dengan file kunci %1.
 Komputer: %1
-%1, melalui FluxDesk
+%1, melalui F01Remote
 Akun: %1
 Melalui: %1
 Kunci komputer: %1
@@ -1845,15 +1845,15 @@ Port terbuka di server. Koneksi ke port itu tiba di alamat yang Anda masukkan di
 Buka tunnel
 Masukkan nama atau alamat, tanpa URL.
 Nonaktifkan
-Tidak dapat menyiapkannya. Gunakan folder FluxDesk yang lengkap dan setujui perintah Windows sebagai administrator.
+Tidak dapat menyiapkannya. Gunakan folder F01Remote yang lengkap dan setujui perintah Windows sebagai administrator.
 Tidak dapat menonaktifkannya. Setujui perintah Windows sebagai administrator.
 Akses sebelum masuk aktif. %1 dapat menjangkau PC ini setelah mulai ulang, di layar masuk, dan saat terkunci. Windows tetap meminta kata sandi di sana.
 Perangkat yang Anda izinkan
 Semua %1 perangkat yang diizinkan
-Akses sebelum masuk memakai versi FluxDesk yang lain. Perbarui agar sama dengan yang ini.
+Akses sebelum masuk memakai versi F01Remote yang lain. Perbarui agar sama dengan yang ini.
 Perangkat yang Anda izinkan belum termasuk dalam akses sebelum masuk. Perbarui agar mencakup semua perangkat yang diizinkan.
 Perbarui akses sebelum masuk
-Akun atau edisi FluxDesk lain di PC ini sudah disiapkan untuk akses sebelum masuk. Hanya bisa satu.
+Akun atau edisi F01Remote lain di PC ini sudah disiapkan untuk akses sebelum masuk. Hanya bisa satu.
 Gunakan akun ini saja
 Mode privasi sudah disiapkan. 
 Untuk menjangkau PC ini sebelum ada yang masuk, izinkan dulu sebuah perangkat. Sambungkan darinya sekali dan centang Selalu izinkan.
@@ -1964,12 +1964,12 @@ Hanya orang-orang ini
 Hanya orang-orang ini (opsional)
 Izinkan kontrol keyboard dan mouse
 Kebijakan tim hanya mengizinkan melihat.
-Selama FluxDesk terbuka dan sudah masuk di sini, orang yang Anda pilih dapat tersambung tanpa bertanya. Orang yang disebut juga harus berada dalam grup yang dipilih. Pemberitahuan menyebut siapa yang tersambung dan dapat mengakhiri kunjungan. Menonaktifkan ini langsung mengakhiri kunjungan yang sedang berlangsung.
+Selama F01Remote terbuka dan sudah masuk di sini, orang yang Anda pilih dapat tersambung tanpa bertanya. Orang yang disebut juga harus berada dalam grup yang dipilih. Pemberitahuan menyebut siapa yang tersambung dan dapat mengakhiri kunjungan. Menonaktifkan ini langsung mengakhiri kunjungan yang sedang berlangsung.
 Simpan
 Beri nama komputer ini dan pilih hingga 32 grup dengan nama yang valid.
 Bantuan tanpa pengawasan memerlukan X11. Pemilih layar Wayland meminta seseorang setiap kali.
 Menyimpan…
-Aktif. Ruang kerja mencantumkan komputer ini selama FluxDesk terbuka dan sudah masuk.
+Aktif. Ruang kerja mencantumkan komputer ini selama F01Remote terbuka dan sudah masuk.
 Nonaktif. Kunjungan yang sedang berlangsung telah berakhir.
 Nonaktif di komputer ini. %1
 Komputer yang dapat Anda bantu
@@ -2003,7 +2003,7 @@ Langsung
 Sentuhan menggerakkan penunjuk. Beralih ke sentuhan langsung
 Sentuhan bekerja di tempat yang Anda sentuh. Beralih ke trackpad
 Waktu transfer habis.
-File ini terlalu besar untuk versi FluxDesk di komputer lain. Perbarui di sana untuk mengirim file lebih dari 1 GiB.
+File ini terlalu besar untuk versi F01Remote di komputer lain. Perbarui di sana untuk mengirim file lebih dari 1 GiB.
 Pilih file biasa yang dapat dibaca, dengan nama yang portabel.
 Tidak dapat membuat folder sementara pribadi.
 Ruang kosong tidak cukup untuk %1 (%2).
@@ -2012,7 +2012,7 @@ Tidak dapat membuka tujuan.
 Tidak dapat membuat folder untuk file yang diterima.
 Pilih tujuan baru untuk transfer yang dapat dilanjutkan.
 Tidak dapat membuat file parsial di sini.
-Pilih file parsial FluxDesk yang belum lengkap untuk tawaran ini.
+Pilih file parsial F01Remote yang belum lengkap untuk tawaran ini.
 Tidak dapat menyiapkan file parsial.
 Koneksi berakhir.
 Di luar batas ukuran pratinjau.
@@ -2194,13 +2194,13 @@ Dipakai di komputer lain
 Terpasang
 Perangkat yang dipinjamkan orang di sana muncul di sini. Anda memutuskan satu per satu. Program di sini dapat memakai perangkat yang terpasang sampai Anda menghapusnya atau sesi berakhir.
 Pinjamkan perangkat di komputer ini ke komputer lain. Perangkat meninggalkan komputer ini sampai Anda berhenti membagikannya atau sesi berakhir. Keyboard, mouse, dan hub tetap di sini.
-Komputer ini tidak memiliki klien USB/IP yang dikenal FluxDesk. Perangkat dapat dipasang di Linux dan Windows.
+Komputer ini tidak memiliki klien USB/IP yang dikenal F01Remote. Perangkat dapat dipasang di Linux dan Windows.
 Belum ada yang dipinjamkan.
 Putuskan…
 Pasang sekarang
 Perintah attach tidak tersedia di sini.
 Perintah attach
-Salinan FluxDesk ini tidak dapat meminjamkan perangkat USB.
+Salinan F01Remote ini tidak dapat meminjamkan perangkat USB.
 Mencari perangkat…
 Tetap di komputer ini.
 Program di sini dapat memakainya sampai Anda menghapusnya atau sesi berakhir.
@@ -2238,7 +2238,7 @@ Batas host
 Performa
 Statistik aliran
 Putuskan semua layar dalam sesi ini
-FluxDesk  /  Sesi %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Sesi %1  /  %2  ·  %3 × %4  ·  %5
   ·  Input ke %1 sesi
   ·  Mik aktif
 Layar virtual baru sesuai dengan monitor Anda
@@ -2261,7 +2261,7 @@ Sesi %1  /  %2  ·  %3
 Monitor %1%2   ·   %3   ·   %4 × %5
 Buka layar baru di
 Monitor yang masih lapang
-Monitor dengan jendela FluxDesk paling sedikit. Jendela yang terbuka tetap di tempatnya.
+Monitor dengan jendela F01Remote paling sedikit. Jendela yang terbuka tetap di tempatnya.
 %1 jendela
 1 jendela
 Host dapat mengaktifkan Berbagi file di Bagikan sebelum tersambung.
@@ -2305,7 +2305,7 @@ Buka keamanan Windows di komputer lain? Berbagi layar mungkin berhenti sampai de
 Keamanan Windows
 Sebagian warna tetap apa adanya. Komputer lain tidak melaporkan profil warna untuk setiap layar.
 Mode privasi aktif. Layar di sana gelap, serta keyboard dan mouse di sana diblokir.
-Mode privasi tidak berjalan. Orang di sana dapat melihat layar. Mac tersebut harus mengizinkan FluxDesk di Aksesibilitas dan Perekaman Layar.
+Mode privasi tidak berjalan. Orang di sana dapat melihat layar. Mac tersebut harus mengizinkan F01Remote di Aksesibilitas dan Perekaman Layar.
 Mode privasi tidak berjalan. Orang di sana dapat melihat layar. Siapkan lagi di Pengaturan, Mulai dan masuk di komputer itu.
 Mode privasi telah berakhir. Orang di sana dapat melihat layar.
 Mode privasi nonaktif. Orang di sana dapat melihat layar.
@@ -2317,7 +2317,7 @@ Tidak ada yang bisa tersambung sampai komputer itu dinyalakan lagi.
 Mode aman hanya memuat driver dasar. Mulai ulang setelahnya kembali normal.
 Komputer tersimpan membuka sesi ini lagi saat sudah kembali.
 Gamepad %1 dipakai di komputer lain.
-FluxDesk · Alat sesi %1
+F01Remote · Alat sesi %1
 Host tidak mengizinkan papan klip, file, atau pesan dalam sesi ini.
 Telusuri file bersama
 Tandai layar ini
@@ -2338,7 +2338,7 @@ Koneksi VNC terenkripsi gagal: %1
 Koneksi VNC gagal: %1
  Pembaruan berisi persegi %1 berukuran %2 × %3 di %4,%5 pada layar %6 × %7.
  SHA-256 yang disodorkan %1, yang dipercaya %2.
-%1 Mungkin ada yang menyadap koneksi. FluxDesk tidak masuk.
+%1 Mungkin ada yang menyadap koneksi. F01Remote tidak masuk.
 Tidak dapat mengenkripsi untuk RSA-AES.
 Server VNC mengirim data terenkripsi yang rusak atau palsu.
 Server VNC terus mengirim data padahal seharusnya menunggu jawaban Anda.
@@ -2410,12 +2410,12 @@ Server VNC mengirim penunjuk yang terlalu besar.
 Server VNC mengirim pembaruan yang menggambar layarnya berkali-kali.
 Server VNC mengirim teks papan klip yang tidak valid.
 VNC · %1
-Selama ini aktif, teks yang baru disalin masuk ke papan klip satunya. FluxDesk mengingat pilihan Anda untuk komputer ini.
+Selama ini aktif, teks yang baru disalin masuk ke papan klip satunya. F01Remote mengingat pilihan Anda untuk komputer ini.
 Lupakan identitas tersimpan
 Hanya jika sertifikat atau kunci komputer memang sengaja diganti.
 Terenkripsi, tetapi identitas komputer ini tidak diverifikasi. Ini mencegah penguping, bukan orang yang dapat mencegat koneksi.
 Tidak terenkripsi. VNC mengirim layar, ketukan tombol, dan papan klip apa adanya. Gunakan hanya di dalam VPN atau lewat tunnel SSH ke 127.0.0.1.
-Lupakan sertifikat atau kunci serta enkripsi yang diingat FluxDesk untuk %1?\n\nLakukan hanya jika Anda tahu bahwa sertifikat atau kunci komputer telah diganti. Koneksi berikutnya meminta Anda memeriksa sidik jari baru.
+Lupakan sertifikat atau kunci serta enkripsi yang diingat F01Remote untuk %1?\n\nLakukan hanya jika Anda tahu bahwa sertifikat atau kunci komputer telah diganti. Koneksi berikutnya meminta Anda memeriksa sidik jari baru.
 Sudah dilupakan. Buka VNC lagi untuk memeriksa identitas baru komputer.
  Identitas komputer tidak diverifikasi, jadi orang yang mencegat koneksi dapat menerima data masuk ini.
 Komputer ini meminta nama akun dan kata sandi. Tidak ada yang disimpan.%1
@@ -2425,7 +2425,7 @@ Koneksi VNC tanpa enkripsi
 %1 menawarkan VNC hanya tanpa enkripsi. Siapa pun di jalur jaringan antara kedua komputer dapat melihat layar dan apa yang Anda ketik, serta dapat mencoba menebak kata sandi VNC dari yang mereka tangkap.\n\nLanjutkan hanya di dalam VPN atau jaringan pribadi yang Anda percaya. Untuk melindungi sesi, aktifkan VeNCrypt dengan TLS di komputer itu, atau teruskan port VNC lewat tunnel SSH lalu sambungkan ke 127.0.0.1.
 Sambungkan di dalam VPN saya
 Periksa identitas komputer
-Tidak ada apa pun di komputer ini yang menjamin bahwa Anda menjangkau %1. Cocokkan sidik jari di bawah dengan yang ditampilkan di komputer itu, dan lanjutkan hanya jika sama. FluxDesk lalu mengingatnya untuk %2 dan menolak yang berbeda.
+Tidak ada apa pun di komputer ini yang menjamin bahwa Anda menjangkau %1. Cocokkan sidik jari di bawah dengan yang ditampilkan di komputer itu, dan lanjutkan hanya jika sama. F01Remote lalu mengingatnya untuk %2 dan menolak yang berbeda.
 Tidak ada yang cocok. Coba nama lain atau bersihkan filter.
 Waktu
 Kedaluwarsa
@@ -2443,11 +2443,11 @@ Simpan video, audio, atau tangkapan layar
 Audio sistem
 Mikrofon
 Bantuan kamera
-Dipinjam sampai %1. Kembalikan setelah selesai. FluxDesk tidak menyimpan rahasia ini.
+Dipinjam sampai %1. Kembalikan setelah selesai. F01Remote tidak menyimpan rahasia ini.
 Rahasia
-Disalin. FluxDesk mengosongkan papan klip dalam 30 detik.
+Disalin. F01Remote mengosongkan papan klip dalam 30 detik.
 Kolaborasi
-Pilih yang diizinkan untuk berbagi berikutnya. File disimpan di tempat diletakkan, atau di Downloads > FluxDesk. Gambar harus diterima dulu. Teks dan gambar yang disalin diteruskan ke dua arah selama papan klip aktif.
+Pilih yang diizinkan untuk berbagi berikutnya. File disimpan di tempat diletakkan, atau di Downloads > F01Remote. Gambar harus diterima dulu. Teks dan gambar yang disalin diteruskan ke dua arah selama papan klip aktif.
 Bantuan kamera · tiap orang menyalakan kameranya sendiri
  mnt
 Tanpa batas lokal
@@ -2457,7 +2457,7 @@ Durasi sesi
 Batas waktu tidak aktif
 Tanda air
 Waktu diam dihitung sejak input jarak jauh atau tindakan kolaborasi terakhir. Hanya melihat dianggap diam. Batas tim dan tanda air wajib lebih diutamakan.
-Ruang kerja FluxDesk
+Ruang kerja F01Remote
 Gunakan Pribadi
 Putuskan semua sesi sebelum beralih ruang kerja.
  · Departemen: %1
@@ -2543,8 +2543,8 @@ Izinkan pemeliharaan yang disetujui dari ruang kerja ini
 Hanya diagnostik
 Pemeliharaan
 Izinkan pemeliharaan
-Izinkan administrator menjalankan skrip pemeliharaan bertanda tangan, menginstal paket perangkat lunak bertanda tangan, dan menjalankan alur kerja bertanda tangan di perangkat ini selama FluxDesk berjalan? Diagnostik hanya mengumpulkan informasi.
-Diizinkan. Perangkat ini memeriksa tugas yang disetujui setiap menit selama FluxDesk berjalan.
+Izinkan administrator menjalankan skrip pemeliharaan bertanda tangan, menginstal paket perangkat lunak bertanda tangan, dan menjalankan alur kerja bertanda tangan di perangkat ini selama F01Remote berjalan? Diagnostik hanya mengumpulkan informasi.
+Diizinkan. Perangkat ini memeriksa tugas yang disetujui setiap menit selama F01Remote berjalan.
 Berhenti mengizinkan
 Tugas latar belakang nonaktif untuk perangkat ini.
 Riwayat tugas
@@ -2573,7 +2573,7 @@ Ekspor janji temu
 Kalender (*.ics)
 Disimpan di ruang kerja. Jangan masukkan rahasia.
 Diagnostik
-FluxDesk %1 · %2 · %3 · %4 thread · %5 layar · %6 GiB bebas di volume sistem
+F01Remote %1 · %2 · %3 · %4 thread · %5 layar · %6 GiB bebas di volume sistem
 Tulis draf detail sistem di sini untuk ditinjau. Kirim dengan Balas.
 Balas
 Tugaskan dan hapus pemesanan
@@ -2658,7 +2658,7 @@ Jalankan laporan
 Tidak ada persetujuan selama periode ini.
 Detik diukur antara persetujuan dan pemeriksaan otorisasi terakhir yang berhasil.
 Muat log audit
-Melalui FluxDesk
+Melalui F01Remote
 Konfigurasi OpenSSH
 Disimpan di sini
 Dilindungi
@@ -2716,7 +2716,7 @@ Pindahkan ke tempat sampah
 Rekaman berubah. Tinjau pembersihan lagi.
 %1 dipindahkan ke tempat sampah. %2 dilewati.
 Tidak dapat memperbarui indeks.
-Terminal, file, dan tunnel di komputer apa pun yang memiliki server SSH. Komputer FluxDesk tersimpan tidak memerlukan alamat.
+Terminal, file, dan tunnel di komputer apa pun yang memiliki server SSH. Komputer F01Remote tersimpan tidak memerlukan alamat.
 Alamat
 ssh me@server.example.org
 Alamat atau perintah SSH
@@ -2734,12 +2734,12 @@ Buka file
 Edit…
 Hapus…
 Buat kunci…
-Komputer tanpa FluxDesk
+Komputer tanpa F01Remote
 Buka dengan VNC atau Desktop Jarak Jauh Windows, atau bangunkan lewat jaringan.
 Alamat MAC
 Host atau IP
 ID Host
-Belum ada apa pun di sini. Komputer dengan FluxDesk tidak memerlukan daftar ini: sambungkan dengan kode.
+Belum ada apa pun di sini. Komputer dengan F01Remote tidak memerlukan daftar ini: sambungkan dengan kode.
 Cari menurut nama, grup, atau alamat
 Edit komputer
 Beri nama dan alamatnya di jaringan. Alamat MAC hanya untuk membangunkannya.
@@ -2764,7 +2764,7 @@ Untuk Mac dengan Berbagi Layar aktif, dan server VNC lainnya
 Edit komputer dan simpan alamatnya terlebih dahulu.
 Penampil VNC dibuka.
 Desktop Jarak Jauh Windows
-Di dalam FluxDesk
+Di dalam F01Remote
 Klien RDP dibuka.
 Aplikasi Desktop Jarak Jauh Windows
 VNC di aplikasi lain
@@ -2779,7 +2779,7 @@ Simpan dulu nama atau alamat komputer Windows.
 Proses masuk Windows
 Buka %1 di aplikasi Desktop Jarak Jauh Windows Anda?
 Instal klien Desktop Jarak Jauh yang kompatibel untuk masuk ke Windows.
-Tautan FluxDesk bertanda tangan…
+Tautan F01Remote bertanda tangan…
 Memeriksa tautan terhadap ID host yang Anda simpan
 Bangunkan
 Untuk membangunkannya, edit komputer dan simpan alamat MAC-nya terlebih dahulu.

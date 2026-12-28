@@ -528,7 +528,7 @@ fn explain(error: &russh::Error) -> String {
         KeepaliveTimeout => "The other computer stopped answering.".into(),
         HUP | Disconnect | SendError => "The connection was closed.".into(),
         NoCommonAlgo { ours, theirs, .. } => format!(
-            "This server only offers methods that are no longer considered safe ({}). FluxDesk supports: {}.",
+            "This server only offers methods that are no longer considered safe ({}). F01Remote supports: {}.",
             theirs.join(", "),
             ours.join(", ")
         ),
@@ -964,7 +964,7 @@ async fn attend(shared: Arc<Shared>, server: Arc<Handle<Client>>) {
 fn drop_commands(shared: &Shared, wanted: &mut Wanted) {
     wanted.shells.retain(|id, what| {
         if !what.command.is_empty() && let Some(slot) = lock(&shared.slots).get(id) {
-            slot.news("shell", json!({"state":"failed","text":"The connection was lost while the command ran. FluxDesk does not run it again by itself."}));
+            slot.news("shell", json!({"state":"failed","text":"The connection was lost while the command ran. F01Remote does not run it again by itself."}));
         }
         what.command.is_empty()
     });
@@ -1230,7 +1230,7 @@ pub unsafe extern "C" fn fx_ssh_open(
     });
     let (orders, mut inbox) = mpsc::unbounded_channel();
     let (stop, stopped) = watch::channel(false);
-    let (ours, name) = (shared.clone(), "FluxDesk SSH".to_owned());
+    let (ours, name) = (shared.clone(), "F01Remote SSH".to_owned());
     let worker = thread::Builder::new().name(name).spawn(move || {
         let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build();
         match runtime {

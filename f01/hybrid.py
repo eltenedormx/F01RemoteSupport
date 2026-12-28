@@ -11,7 +11,7 @@ def build(compiler, archive, output):
         root = Path(tmp)
         with zipfile.ZipFile(archive) as payload:
             payload.extractall(root)
-        exe, = root.rglob("F01RemoteSupport.exe")
+        exe, = root.rglob("F01Remote.exe")
         base = exe.parent
         for name in ("NOTICE", "LICENSE", "platforms/qwindows.dll"):
             if not (base / name).is_file():

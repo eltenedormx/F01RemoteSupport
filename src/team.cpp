@@ -20,7 +20,7 @@ namespace flux {
 namespace {
 QString workspacePolicy() {
 #ifdef Q_OS_WIN
-    QSettings settings("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\FluxDesk",QSettings::Registry64Format);
+    QSettings settings("HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\F01Remote",QSettings::Registry64Format);
     if (settings.contains("WorkspaceOrigin")) {
         const auto url=settings.value("WorkspaceOrigin").toString().trimmed();
         return url.isEmpty()?QStringLiteral(""):url;

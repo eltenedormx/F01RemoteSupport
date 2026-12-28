@@ -90,7 +90,7 @@ pub async fn stay_near(
         pause = OFFLINE[0];
         if ep.addr().relay_urls().all(|home| home != url) {
             let addr = EndpointAddr::new(nobody).with_relay_url(url.clone());
-            let knock = ep.connect(addr, b"fluxdesk/nobody");
+            let knock = ep.connect(addr, b"f01remote/nobody");
             let _ = timeout(Duration::from_secs(2), knock).await;
         }
         sleep(KEEP_OPEN).await;

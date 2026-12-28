@@ -25,7 +25,7 @@ struct Change {
 std::mutex desk;
 std::atomic<quint32> opened{0},closing{0};
 constexpr quint32 bit(int slot) {return 1u<<slot;}
-constexpr wchar_t instance[]=L"SWD\\FluxDesk\\Screen";
+constexpr wchar_t instance[]=L"SWD\\F01Remote\\Screen";
 // Screens as "1, 3", for the log.
 QString slotList(quint32 bits) {
     QStringList list;
@@ -330,7 +330,7 @@ VirtualScreen createVirtualScreen(const CancelScreen &cancelled) {
         if (cancelled->load()) return {};
         if (micros()-begun>=10000000) {
             qCWarning(lcCapture).noquote()<<QString("The displays kept changing for 10 s before a virtual screen could be added: %1 displays, "
-                "FluxDesk screens connected: %2, open here: %3, closing: %4.").arg(before.size()).arg(slotList(taken),slotList(opened),slotList(closing));
+                "F01Remote screens connected: %2, open here: %3, closing: %4.").arg(before.size()).arg(slotList(taken),slotList(opened),slotList(closing));
             return VirtualScreen::failed("The displays on this computer are changing. Try again in a moment.");
         }
         auto now=displays();
@@ -370,10 +370,10 @@ VirtualScreen createVirtualScreen(const CancelScreen &cancelled) {
     if (!helper.start(lease->helper,std::to_wstring(slot))) {
         const auto error=GetLastError();
         if (error==ERROR_CANCELLED) qCInfo(lcCapture)<<"The administrator prompt for the display helper was declined.";
-        else qCWarning(lcCapture).noquote()<<"Could not start the display helper FluxScreen.exe:"<<(error==ERROR_INVALID_DATA ?
+        else qCWarning(lcCapture).noquote()<<"Could not start the display helper F01RemoteScreen.exe:"<<(error==ERROR_INVALID_DATA ?
             QString("it is not the one this build came with") : Log::systemError(error));
         return VirtualScreen::failed(error==ERROR_CANCELLED ? "Administrator approval was cancelled." :
-            "Cannot start the display helper. Extract the complete FluxDesk package and try again.",error==ERROR_CANCELLED);
+            "Cannot start the display helper. Extract the complete F01Remote package and try again.",error==ERROR_CANCELLED);
     }
     bool identified=false;
     qint64 seen=0; // When Windows showed the monitor, for the log.
@@ -454,10 +454,10 @@ VirtualScreen createVirtualScreen(const CancelScreen &cancelled) {
     if (cancelled->load()) qCInfo(lcCapture).noquote()<<QString("Adding virtual screen slot %1 was cancelled after %2.").arg(slot)
         .arg(Log::duration((micros()-begun)/1000));
     else if (!identified) qCWarning(lcCapture).noquote()<<QString("Windows showed no monitor for virtual screen slot %1 within 60 s. "
-        "FluxDesk screens connected: %2.").arg(slot).arg(slotList(connected()));
+        "F01Remote screens connected: %2.").arg(slot).arg(slotList(connected()));
     else qCWarning(lcCapture).noquote()<<QString("Virtual screen slot %1 did not settle beside the other displays within 60 s: %2.")
         .arg(slot).arg(unsettled(slot,before,applied));
-    if (!identified) return VirtualScreen::failed("Windows did not expose the FluxDesk adapter. Check Display adapters in Device Manager.");
+    if (!identified) return VirtualScreen::failed("Windows did not expose the F01Remote adapter. Check Display adapters in Device Manager.");
     return VirtualScreen::failed("Windows could not extend your desktop without changing the existing displays.");
 }
 

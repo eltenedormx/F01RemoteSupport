@@ -104,7 +104,7 @@ static void nobody() {
 }
 int main(int argc,char **argv) {
     QCoreApplication app(argc,argv);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("FluxCodeCheck");
+    app.setOrganizationName("F01Remote");app.setApplicationName("F01RemoteCodeCheck");
     try {
         const bool internet=app.arguments().contains("--internet");
         if (internet) {

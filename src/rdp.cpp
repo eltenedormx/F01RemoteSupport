@@ -316,7 +316,7 @@ Certificate certificate(const QByteArray &pem) {
 QString pretty(const QByteArray &digest) {return QString::fromLatin1(digest.toHex(':').toUpper());}
 QString redirectRefused(const QString &host,quint16 port,const QString &target) {
     const auto other=target.simplified().left(100);
-    return tr("%1:%2 tried to pass the session on to %3. FluxDesk does not follow such redirections, because it "
+    return tr("%1:%2 tried to pass the session on to %3. F01Remote does not follow such redirections, because it "
                    "cannot check that computer's certificate against the one you trusted and would send it your password. "
                    "Connect to that computer directly.").arg(host).arg(port).arg(other.isEmpty()?tr("another computer"):other);
 }
@@ -705,7 +705,7 @@ QString RdpShared::describe(rdpContext *context) {
     case FREERDP_ERROR_CONNECT_FAILED: case FREERDP_ERROR_CONNECT_TRANSPORT_FAILED:
         return tr("Cannot reach %1. Check that Remote Desktop is on and allowed through the firewall.").arg(where);
     case FREERDP_ERROR_SECURITY_NEGO_CONNECT_FAILED:
-        return tr("The computer at %1 did not agree on a secure Remote Desktop connection. FluxDesk needs TLS or Network Level Authentication.").arg(where);
+        return tr("The computer at %1 did not agree on a secure Remote Desktop connection. F01Remote needs TLS or Network Level Authentication.").arg(where);
     case FREERDP_ERROR_TLS_CONNECT_FAILED: return tr("The encrypted connection to %1 failed.").arg(where);
     default: break;
     }
@@ -743,7 +743,7 @@ BOOL RdpShared::postConnect(freerdp *instance) {
     const UINT32 protocol=freerdp_settings_get_uint32(context->settings,FreeRDP_SelectedProtocol);
     if (!(protocol&(protocolTls|protocolNla|protocolNlaEx))) {
         std::lock_guard hold(s->lock);
-        s->refusal=tr("The computer offered only RDP's own encryption, which FluxDesk does not use.");
+        s->refusal=tr("The computer offered only RDP's own encryption, which F01Remote does not use.");
         return FALSE;
     }
     if (!gdi_init(instance,PIXEL_FORMAT_BGRA32)) return FALSE;
@@ -862,7 +862,7 @@ BOOL RdpShared::desktopResize(rdpContext *context) {
     const UINT32 w=freerdp_settings_get_uint32(context->settings,FreeRDP_DesktopWidth);
     const UINT32 h=freerdp_settings_get_uint32(context->settings,FreeRDP_DesktopHeight);
     if (!w || !h || w>UINT32(RdpSession::maxSide) || h>UINT32(RdpSession::maxSide) || !gdi_resize(context->gdi,w,h)) {
-        qCWarning(lcRemote).noquote()<<QString("RDP server %1:%2 resized its desktop to %3 × %4, which FluxDesk cannot show.")
+        qCWarning(lcRemote).noquote()<<QString("RDP server %1:%2 resized its desktop to %3 × %4, which F01Remote cannot show.")
             .arg(s->host).arg(s->port).arg(w).arg(h);
         return FALSE;
     }
@@ -1116,14 +1116,14 @@ void RdpSession::certificateOffered(const QString &host,quint16 port,const Rdp::
     case Rdp::Trust::Unreadable:
         {
             std::lock_guard hold(shared->lock);
-            shared->refusal=tr("The computer sent a certificate that FluxDesk cannot read.");
+            shared->refusal=tr("The computer sent a certificate that F01Remote cannot read.");
         }
         return shared->answer(RdpShared::Ask::Trust,false);
     case Rdp::Trust::Changed:
         {
             std::lock_guard hold(shared->lock);
             shared->changed=true;
-            shared->refusal=tr("The certificate of %1:%2 changed since you trusted it, so FluxDesk did not connect. "
+            shared->refusal=tr("The certificate of %1:%2 changed since you trusted it, so F01Remote did not connect. "
                 "Someone may be intercepting the connection.\n\nTrusted: %3\nOffered: %4\n\n"
                 "If the computer's administrator replaced the certificate, compare the offered fingerprint at the computer, "
                 "then choose Forget certificate and connect again.").arg(host).arg(port)
@@ -1145,7 +1145,7 @@ void RdpSession::trust(bool accept) {
             .arg(pendingHost).arg(pendingPort).arg(Rdp::pretty(pendingPin));
     } else {
         std::lock_guard hold(shared->lock);
-        shared->refusal=tr("You did not trust the computer's certificate, so FluxDesk did not connect.");
+        shared->refusal=tr("You did not trust the computer's certificate, so F01Remote did not connect.");
     }
     pendingPin.clear();
     shared->answer(RdpShared::Ask::Trust,accept);
@@ -1597,9 +1597,9 @@ void RdpWindow::certificate(const QString &where,quint16 at,const QString &sha25
         v->addWidget(label);
         return label;
     };
-    text(tr("FluxDesk has not connected to %1:%2 before. Compare the fingerprint with the one the computer shows "
+    text(tr("F01Remote has not connected to %1:%2 before. Compare the fingerprint with the one the computer shows "
                  "before you continue. On Windows, certlm.msc lists the thumbprint under Remote Desktop, Certificates. "
-                 "FluxDesk remembers this certificate and refuses a different one later.").arg(where).arg(at));
+                 "F01Remote remembers this certificate and refuses a different one later.").arg(where).arg(at));
     text(tr("SHA-256 fingerprint"));
     text(sha256,true);
     text(tr("Windows thumbprint (SHA-1)"));

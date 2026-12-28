@@ -7,7 +7,7 @@ Pano
 Panoyu paylaş
 Dosyalar
 Dosya gönder
-Diğer bilgisayardan gelen dosyalar İndirilenler > FluxDesk klasörüne kaydedilir
+Diğer bilgisayardan gelen dosyalar İndirilenler > F01Remote klasörüne kaydedilir
 Durdur
 Mesajlar
 Kopyalandı
@@ -186,11 +186,11 @@ Kullandığınız günlerde sürüm, sisteminiz ve işlemci türü gönderilir. 
 %1 hakkında
 Hakkında
 Sürüm %1
-© 2026 FluxDesk yazarları. AGPL 3.0 kapsamında paylaşabileceğiniz, garantisiz özgür yazılım.
+© 2026 F01Remote yazarları. AGPL 3.0 kapsamında paylaşabileceğiniz, garantisiz özgür yazılım.
 Proje
 Web sitesi
 Kaynak kodu
-FluxDesk lisansı
+F01Remote lisansı
 Bildirim
 Bileşenler
 Ağ kitaplıkları
@@ -282,7 +282,7 @@ Konuktan gelen dosya eksiksiz ulaşmadı.
 Konuktan gelen dosya yazılamıyor.
 Konuktan gelen dosya sağlama toplamıyla eşleşmiyor.
 Konuktan gelen dosya kaydedilemiyor.
-FluxDesk · Tarayıcı konuğu
+F01Remote · Tarayıcı konuğu
 Tek bir ekran paylaş
 Dışarıdan bir konuk, onaydan sonra bu ekranı görüntüleyebilir. Hesap gerekmez. Bağlantının süresi beş dakikada dolar. Oturum en fazla 30 dakika sürer.
 Konuk, onaylandıktan sonra ve yalnızca işaretli olduğu sürece şunları da yapabilir:
@@ -372,7 +372,7 @@ Orada takip edilecek kadar ayrıntı yok. İşareti nesnenin bir kenarına veya 
 Bir işaret nesnesini yitirdi ve gizlendi. Nesne geri gelirse o da gelir. Gelmezse yeniden yerleştirin.
 Bir işaret diğer kameraya ulaşmadı. Yeniden yerleştirin.
 Kod %1 rakamdan oluşur. Girilen rakam sayısı: %2.
-FluxDesk · Oturum araçları
+F01Remote · Oturum araçları
 Yalnızca bu bağlantı sırasında kullanılabilir.
 Oturum araçlarını geri al
 Dosyayı kaydet…
@@ -421,10 +421,10 @@ Seçim hazırlanıyor...
 Dosya bekliyor. Açık iletişim kutusunu kapatıp bu oturumda Dosyayı kaydet'i seçin.
 Gelen dosyayı kaydet (%1)
 Diğer seçenekler
-Bağlantı kesilirse .fluxpart dosyasını sakla
+Bağlantı kesilirse .f01part dosyasını sakla
 Kısmi dosyadan sürdür…
 Kısmi bir dosya seçin
-FluxDesk kısmi dosyası (*.fluxpart)
+F01Remote kısmi dosyası (*.f01part)
 Sürdürme noktası: %1
 Baskı önizleme
 Zaten orada
@@ -433,7 +433,7 @@ Değiştir
 %1 öğe için bir klasör seçin (%2)
 Dosya veya klasörleri buraya ya da bir oturum penceresine bırakın. Paylaşılan dosyaları oturumlar arasında sürüklemek için Gözat'ı kullanın.
 Dosyaları oraya kaydetmek için uzak masaüstüne veya açık bir klasöre bırakın. Diğer dosyalar %1 içine kaydedilir.
-İndirilenler > FluxDesk
+İndirilenler > F01Remote
 Her dosyanın nereye kaydedileceğini sor
 Gelen her dosya için bu bilgisayarda bir Kaydet penceresi açar. Baskı önizlemeyi ve kısmi dosyaları sürdürmeyi içerir.
 Süren bir aktarım yok.
@@ -464,7 +464,7 @@ Dosya değişti. Listeyi yeniden paylaşın.
 Diğer bilgisayarda %1 konumuna kaydediliyor.
 Paylaşılan dosyayı ilet
 %1 (%2) %3 kaynağından alınıp %4 hedefine gönderilsin mi?
-FluxDesk, dosyayı alıcıya sunmadan önce özel bir geçici kopyayı doğrular.
+F01Remote, dosyayı alıcıya sunmadan önce özel bir geçici kopyayı doğrular.
 Beyaz tahta
 Buraya mavi renkle çizin. Görüntüleyen de paylaştığınız ekranları işaretleyebilir.
 Buraya mavi renkle çizin. Canlı işaretler için Oturumlar → Bu ekranı işaretle yolunu kullanın.
@@ -513,8 +513,8 @@ Paylaşımı durdur
 Bu oturumun geri kalanı için klavye ve fare erişimini geri al.
 Bu ziyaretten sonra bu aygıtın yeni bir koda ihtiyacı olacak.
 Bu aygıt bir dahaki sefere onay gerektirecek. Bu ziyareti bitirmek için paylaşımı durdurun.
-Kayıtlı erişim kaldırılamadı. FluxDesk'te oturum açma öncesi erişimi kapatın.
-%1 bağlandı - FluxDesk
+Kayıtlı erişim kaldırılamadı. F01Remote'te oturum açma öncesi erişimi kapatın.
+%1 bağlandı - F01Remote
 %1 bağlandı
 Klavye ve fare
 Yalnızca görüntüleme
@@ -556,7 +556,7 @@ Ardından Windows bir yönetici isteyecek. Siz sonlandırana kadar %1 buradaki y
 %1 yönetici erişimine sahip. Ekranın üst kısmındaki bildirimden sonlandırın.
 Yönetici erişimine izin verilmedi.
 Windows istemi iptal edildi. Yönetici erişimi kapalı.
-Yönetici erişimi başlatılamadı. FluxScreen.exe dosyasını FluxDesk ile aynı yerde tutun.
+Yönetici erişimi başlatılamadı. F01RemoteScreen.exe dosyasını F01Remote ile aynı yerde tutun.
 %1 yönetici erişimini sonlandırdı.
 Yardımcısı durduğu için yönetici erişimi sona erdi.
 Yönetici erişimi sona erdi.
@@ -566,7 +566,7 @@ Bu bilgisayarın masaüstüne kopyalamak için bırakın
 %1 bilgisayarına kopyala
 %1 dosya kabul etmiyor
 Bu bilgisayara kopyala
-FluxDesk · Paylaşılan dosyalara göz at
+F01Remote · Paylaşılan dosyalara göz at
 En fazla 96 dosya seçin. Yalnızca adları ve boyutları paylaşılır. Bir dosyayı göndermek veya istemek için satırını bir oturumun üzerine sürükleyin. Paylaşımı durdurmak için listeyi geri çekin.
 Sizin paylaştıklarınız
 Karşı tarafın paylaştıkları
@@ -750,15 +750,15 @@ Oturumda: dosya gönderme veya inceleme
 Oturumda: bir ekrana gitme veya tümünü döşeme
 Oturumda: bağlantının durumu
 AGPL 3.0 kapsamında paylaşabileceğiniz, garantisiz özgür yazılım. LICENSE ve NOTICE dosyalarına bakın.
-%1, FluxDesk'in değiştirilmiş bir sürümüdür.
-© 2026 FluxDesk yazarları. %1
+
+© 2026 F01Remote yazarları. %1
 Bağlantımı denetle
 Günlük dosyalarını göster
 En az bir ekran seçin.
 Bu bilgisayar bir ağa bağlı değil. Wi-Fi'ye bağlanın veya bir kablo takın, ardından yeniden deneyin.
 Önceden onay için denetimi, sesi, mikrofonları ve tüm ortak çalışma araçlarını kapatın.
 Bir ziyareti önceden onayla
-%1 başka bir istem olmadan seçilen %2 ekranı görüntüleyebilsin mi? Kimlik doğrulayıcıyla katılmak için %3 dakikası var. Görüntüleme en geç 15 dakika sonra sona erer. FluxDesk'i açık tutun.
+%1 başka bir istem olmadan seçilen %2 ekranı görüntüleyebilsin mi? Kimlik doğrulayıcıyla katılmak için %3 dakikası var. Görüntüleme en geç 15 dakika sonra sona erer. F01Remote'i açık tutun.
 Görüntüleme önceden onaylandı
 Davet teslim edildi
 %1 kullanıcısının %2 üzerinden bağlanması bekleniyor.
@@ -997,7 +997,7 @@ Bağlantı yeniden kuruldu.
 Desteklenmeyen ekran seçimi. Daha az veya daha küçük ekran seçin.
 TLS kimliği oluşturulamadı. OpenSSL desteğini denetleyin.
 Bu ağ kullanılamıyor. Listeyi yenileyin veya Otomatik'i seçin.
-FluxDesk davetinin tamamını yapıştırın.
+F01Remote davetinin tamamını yapıştırın.
 Bu yerel davet aynı ağı gerektirir. İnternet üzerinden bağlanmak için Otomatik bir bağlantı isteyin.
 Güvenli davet oluşturulamıyor.
 Bu bilgisayarları yeni bir davetle tekrar eşleştirin.
@@ -1010,7 +1010,7 @@ Yöneticiniz yalnızca aynı ağdaki bağlantılara izin veriyor.
 Bağlantı başlatılamadı. Ağınızı denetleyip yeniden deneyin.
 Başka bir görüntüleyen kabul edilemedi.
 Diğer görüntüleyen, oturum başlamadan ayrıldı.
-Bu bilgisayara ulaşılamıyor. FluxDesk'in açık olduğundan ve hâlâ erişiminiz bulunduğundan emin olun.
+Bu bilgisayara ulaşılamıyor. F01Remote'in açık olduğundan ve hâlâ erişiminiz bulunduğundan emin olun.
 Geçersiz internet daveti.
 Geçersiz internet akışı.
 Bağlantı başarısız oldu.
@@ -1173,7 +1173,7 @@ Boşta
 Denetleniyor…
 Bu bilgisayara ulaşılıp ulaşılamadığı denetleniyor.
 Bağlanmaya hazır.
-Yanıt vermiyor. Orada FluxDesk kapalı veya zaten bir oturumda ya da bilgisayar kapalı.
+Yanıt vermiyor. Orada F01Remote kapalı veya zaten bir oturumda ya da bilgisayar kapalı.
 Erişim yok
 Bu bilgisayar artık bu aygıta izin vermiyor. Yeni bir kod isteyin.
 Bağlandı
@@ -1192,7 +1192,7 @@ okunabilir bir PDF değil (QPdfDocument hatası %1)
 yazdırmayı başlatma
 %2 sayfadan %1. sayfayı başlatma
 yazdırmayı bitirme
-FluxDesk · Yerel baskı önizleme
+F01Remote · Yerel baskı önizleme
 lpadmin çalışmadığı için yazıcı eklenemedi.
 Yazıcı eklemek için bu bilgisayarda yönetici hakları gerekir.
 Yazıcı eklemek için burada bir yönetici hesabı veya lpadmin grubu üyeliği gerekir.
@@ -1271,7 +1271,7 @@ kılavuz eşleştirme yönergeler
 Güncellemeleri denetle
 güncelleme yükseltme yeni sürüm yayın indir kur
 mcp model context protocol claude code codex cursor copilot gemini vs code aracı otomasyon yapay zeka asistan
-%1:%2 oturumu %3 adresine devretmeye çalıştı. FluxDesk bu tür yönlendirmeleri izlemez, çünkü o bilgisayarın sertifikasını güvendiğiniz sertifikayla karşılaştıramaz ve parolanızı ona gönderirdi. O bilgisayara doğrudan bağlanın.
+%1:%2 oturumu %3 adresine devretmeye çalıştı. F01Remote bu tür yönlendirmeleri izlemez, çünkü o bilgisayarın sertifikasını güvendiğiniz sertifikayla karşılaştıramaz ve parolanızı ona gönderirdi. O bilgisayara doğrudan bağlanın.
 başka bir bilgisayar
 Bağlantı iş parçacığı başlatılamadı.
 FreeRDP bağlantı ayarlarını reddetti.
@@ -1284,18 +1284,18 @@ Parolanın süresi dolmuş. Önce bilgisayarın başında parolayı değiştirin
 Bu hesap uzaktan oturum açamaz. Bilgisayarın yöneticisi hesabı Uzak Masaüstü kullanıcılarına ekleyebilir.
 %1 bulunamıyor.
 %1 adresine ulaşılamıyor. Uzak Masaüstü'nün açık olduğunu ve güvenlik duvarında izin verildiğini denetleyin.
-%1 adresindeki bilgisayar güvenli bir Uzak Masaüstü bağlantısı üzerinde anlaşmadı. FluxDesk için TLS veya Ağ Düzeyinde Kimlik Doğrulaması gerekir.
+%1 adresindeki bilgisayar güvenli bir Uzak Masaüstü bağlantısı üzerinde anlaşmadı. F01Remote için TLS veya Ağ Düzeyinde Kimlik Doğrulaması gerekir.
 %1 ile şifreli bağlantı kurulamadı.
 Bilgisayar oturumu sonlandırdı. %1
 Uzak Masaüstü başarısız oldu. %1
 Bilgisayar oturumu sonlandırdı.
-Bilgisayar yalnızca FluxDesk'in kullanmadığı RDP'ye özgü şifrelemeyi sundu.
+Bilgisayar yalnızca F01Remote'in kullanmadığı RDP'ye özgü şifrelemeyi sundu.
 Ağ Düzeyinde Kimlik Doğrulaması
 Bağlantı hazırlanamıyor.
-Bilgisayar, FluxDesk'in okuyamadığı bir sertifika gönderdi.
-%1:%2 sertifikası siz güvendikten sonra değiştiği için FluxDesk bağlanmadı. Birisi bağlantıyı araya girerek dinliyor olabilir.\n\nGüvenilen: %3\nSunulan: %4\n\nBilgisayarın yöneticisi sertifikayı değiştirdiyse, sunulan parmak izini bilgisayarda karşılaştırın, ardından Sertifikayı unut'u seçip yeniden bağlanın.
+Bilgisayar, F01Remote'in okuyamadığı bir sertifika gönderdi.
+%1:%2 sertifikası siz güvendikten sonra değiştiği için F01Remote bağlanmadı. Birisi bağlantıyı araya girerek dinliyor olabilir.\n\nGüvenilen: %3\nSunulan: %4\n\nBilgisayarın yöneticisi sertifikayı değiştirdiyse, sunulan parmak izini bilgisayarda karşılaştırın, ardından Sertifikayı unut'u seçip yeniden bağlanın.
 okunamayan girdi
-Bilgisayarın sertifikasına güvenmediğiniz için FluxDesk bağlanmadı.
+Bilgisayarın sertifikasına güvenmediğiniz için F01Remote bağlanmadı.
 Uzak ekran
 RDP · %1
 Panoyu paylaş
@@ -1319,7 +1319,7 @@ Hesap
 İsteğe bağlı
 Etki alanı
 Bilgisayarın sertifikasını denetleyin
-FluxDesk daha önce %1:%2 adresine bağlanmadı. Devam etmeden önce parmak izini bilgisayarın gösterdiğiyle karşılaştırın. Windows'ta certlm.msc, parmak izini Remote Desktop, Certificates altında listeler. FluxDesk bu sertifikayı hatırlar ve sonradan farklı bir sertifikayı reddeder.
+F01Remote daha önce %1:%2 adresine bağlanmadı. Devam etmeden önce parmak izini bilgisayarın gösterdiğiyle karşılaştırın. Windows'ta certlm.msc, parmak izini Remote Desktop, Certificates altında listeler. F01Remote bu sertifikayı hatırlar ve sonradan farklı bir sertifikayı reddeder.
 SHA-256 parmak izi
 Windows parmak izi (SHA-1)
 Verilen: %1\nVeren: %2\nGeçerlilik: %3 - %4%5
@@ -1342,16 +1342,16 @@ Bunu oturum açma ekranında kullanmak için Başlangıç ve oturum açma bölü
 Oturum açmadan önce de
 Henüz Windows tarafından onaylanmadı
 Erişimi kaldır
-Erişim kaldırılamadı. FluxDesk'i kapatıp ayarlarınızı denetleyin.
+Erişim kaldırılamadı. F01Remote'i kapatıp ayarlarınızı denetleyin.
 Oturum açma öncesi erişim kaldırılamadı. Başlangıç ve oturum açma bölümünden kapatın.
 Klavye ve fare izni olan aygıtlar için SSH
 Bu bilgisayarın SSH sunucusuna %1 üzerinden ulaşabilirler. Sunucu yine de buradaki bir hesabı ister.
-FluxDesk'ten çık
+F01Remote'ten çık
 Bağlantı koptu. Ana bilgisayar zamanında yanıt verirse ziyaret kendiliğinden sürer. Bitirmek için Denemeyi durdur'u seçin.
 Ana bilgisayar zamanında yanıt vermedi. Yeni bir kod isteyin.
 Bu ziyarete bir kereliğine izin verildi. Erişimi kaydedilemedi. Ayarlar, Erişim bölümüne bakın.
 Daha önce seçtiğiniz gibi, bu bilgisayar hâlâ sormadan bağlanabilir.
-Bu değiştirilemedi. Bağlantı kabul etmeyi durdurmak için FluxDesk'i kapatın.
+Bu değiştirilemedi. Bağlantı kabul etmeyi durdurmak için F01Remote'i kapatın.
 Bir dahaki sefere yeniden sorması gerekir. Bu ziyaret siz durdurana kadar sürer.
 Kayıtlı erişim kullanılamıyor. Bilgisayarlarınızı yeniden eşleştirin.
 Kayıtlı erişim kullanılamıyor. %1
@@ -1361,7 +1361,7 @@ Bu aygıtın kayıtlı erişimi var.
    ·   Gizlilik modu
 Ekranlar değişti. Bu aygıt için yeni bir kod gösterin.
 Belge
-FluxDesk oturumu
+F01Remote oturumu
 Yazıcı için boş yerel bağlantı noktası yoktu.
 Yazdırılan belgeler için klasör oluşturulamadı.
 Yazdırılan belge
@@ -1395,14 +1395,14 @@ Diğer bilgisayar “%1” yazıcısına yazdırıyor. Belgeler burada varsayıl
 Diğer bilgisayar “%1” yazıcısına yazdırıyor. Belgeler burada baskı önizlemede açılır.
 Yazıcılarınızı paylaşın
 Diğer bilgisayar bu bilgisayarın yazıcılarına yazdırabilsin mi?
-Orada “FluxDesk – %1” adlı bir yazıcı ekler. Sormadan yazdırmayı açmadığınız sürece her belge yazdırılmadan önce burada baskı önizlemede açılır. İstediğiniz zaman durdurabilirsiniz; oturum bitince yazıcı da kaldırılır.
+Orada “F01Remote – %1” adlı bir yazıcı ekler. Sormadan yazdırmayı açmadığınız sürece her belge yazdırılmadan önce burada baskı önizlemede açılır. İstediğiniz zaman durdurabilirsiniz; oturum bitince yazıcı da kaldırılır.
 Yazıcı ekle
-Karşıdaki kişi yazıcılarını sunuyor. Bu bilgisayara “FluxDesk – %1” adlı bir yazıcı eklensin mi?
+Karşıdaki kişi yazıcılarını sunuyor. Bu bilgisayara “F01Remote – %1” adlı bir yazıcı eklensin mi?
 Oturum bitene veya biriniz durdurana kadar buradaki programlar ona yazdırabilir. Her belge karşıdaki kişiye PDF olarak gider.
 Karşıdaki kişi yazıcılarını sunuyor. Oturum araçlarında yanıtlayın.
 Açık önizlemeyi başka belgeler beklerken “%1” atlandı.
 Açık önizleme kapatılınca “%1” açılır.
-“%1” gösterilemiyor. FluxDesk en fazla 12 sayfalık ve 20 MiB boyutunda, şifrelenmemiş PDF dosyalarını yazdırır.
+“%1” gösterilemiyor. F01Remote en fazla 12 sayfalık ve 20 MiB boyutunda, şifrelenmemiş PDF dosyalarını yazdırır.
 “%1” şu yazıcıda yazdırıldı: %2.
 “%1” hazır. Önizlemede bir yazıcı seçin.
 Bilgisayar
@@ -1644,13 +1644,13 @@ Bilgisayarın adını veya adresini girin.
 1 ile 65535 arasında bir bağlantı noktası girin.
 Oradaki hesabınızın adını girin.
 Yol üzerindeki her bilgisayarı kullanıcı@ana-bilgisayar veya kullanıcı@ana-bilgisayar:bağlantı-noktası biçiminde girin.
-OpenSSH yapılandırmanız bu bilgisayara bir ProxyCommand ile ulaşıyor ve FluxDesk bunu çalıştırmaz. Buraya kaydetmek için Düzenle'yi seçin ve yol üzerindeki bilgisayarları Üzerinden alanına girin.
+OpenSSH yapılandırmanız bu bilgisayara bir ProxyCommand ile ulaşıyor ve F01Remote bunu çalıştırmaz. Buraya kaydetmek için Düzenle'yi seçin ve yol üzerindeki bilgisayarları Üzerinden alanına girin.
 Her değişkeni NAME=value biçiminde girin.
 %1 bilgisayarının masaüstüne klavye ve fare izniyle bir kez bağlanın. Ardından SSH kendiliğinden çalışır.
 Bu bilgisayarları yeniden eşleştirmek için yeni bir davet isteyin.
 %1 yalnızca kendi ağında erişilebilir. O ağa katılın.
 Bu bilgisayar artık kayıtlı değil. Yeni bir davet isteyin.
-OpenSSH yapılandırmanız yol üzerinde %1 adresine bir ProxyCommand ile veya döngü halinde ulaşıyor ve FluxDesk bunu izleyemez.
+OpenSSH yapılandırmanız yol üzerinde %1 adresine bir ProxyCommand ile veya döngü halinde ulaşıyor ve F01Remote bunu izleyemez.
 Çalışma alanınız bu bilgisayarda yalnızca kendi bağlantılarına izin veriyor.
 Bağlantı noktası %1
 SOCKS proxy: burada %1
@@ -1675,7 +1675,7 @@ Anahtarın saklanacağı yeri girin.
 İki parola ifadesi farklı.
 Yeni SSH bağlantısı
 SSH bağlantısını düzenle
-FluxDesk, OpenSSH yapılandırmanızdaki şu ayarları kullanmaz: %1.
+F01Remote, OpenSSH yapılandırmanızdaki şu ayarları kullanmaz: %1.
 Bunun yerine yol üzerindeki bilgisayarları Üzerinden alanına girin.
 server.example.org veya 192.168.1.20
 Oradaki kullanıcı adınız
@@ -1754,7 +1754,7 @@ Kabuk sona erdi.
 Program %1 sinyaliyle sona erdi.
 Program %1 koduyla sona erdi.
 Program sona erdi.
-%1 · FluxDesk üzerinden
+%1 · F01Remote üzerinden
 Hazırlanıyor…
 Bu bağlantı açılamıyor
 Ayarlarını denetleyin.
@@ -1790,7 +1790,7 @@ Değiştirilsin mi, yoksa ikisi de saklansın mı?
 Atla
 Kalanlar için de aynısını yap
 Anahtarla oturum aç
-FluxDesk, anahtarınızın ortak yarısını %1 üzerindeki hesabınıza ekler. Ardından parolasız oturum açabilirsiniz.
+F01Remote, anahtarınızın ortak yarısını %1 üzerindeki hesabınıza ekler. Ardından parolasız oturum açabilirsiniz.
 Yeni anahtar oluştur…
 Anahtar ekle
 Anahtar ekleniyor…
@@ -1800,7 +1800,7 @@ Anahtar eklendi.
  Sonraki oturum açışta kullanılır.
  Bundan sonra kullanmak için bu bağlantıyı %1 anahtar dosyasıyla kaydedin.
 Bilgisayar: %1
-%1, FluxDesk üzerinden
+%1, F01Remote üzerinden
 Hesap: %1
 Üzerinden: %1
 Bilgisayarın anahtarı: %1
@@ -1845,15 +1845,15 @@ Bağlantı noktası sunucuda açılır. Ona gelen bağlantılar buraya girdiğin
 Tüneli aç
 URL olmadan bir ad veya adres girin.
 Kapat
-Kurulamadı. FluxDesk klasörünün tamamını kullanın ve Windows istemini yönetici olarak onaylayın.
+Kurulamadı. F01Remote klasörünün tamamını kullanın ve Windows istemini yönetici olarak onaylayın.
 Kapatılamadı. Windows istemini yönetici olarak onaylayın.
 Oturum açma öncesi erişim açık. %1 yeniden başlatmadan sonra, oturum açma ekranında ve kilitliyken bu bilgisayara ulaşabilir. Windows orada yine de parola ister.
 İzin verdiğiniz aygıt
 İzin verilen %1 aygıtın tümü
-Oturum açma öncesi erişim FluxDesk'in başka bir sürümünü kullanıyor. Bununla eşleşmesi için güncelleyin.
+Oturum açma öncesi erişim F01Remote'in başka bir sürümünü kullanıyor. Bununla eşleşmesi için güncelleyin.
 İzin verdiğiniz bir aygıt henüz oturum açma öncesi erişime dahil değil. İzin verilen tüm aygıtları kapsaması için güncelleyin.
 Oturum açma öncesi erişimi güncelle
-Bu bilgisayarda FluxDesk'in başka bir hesabı veya sürümü oturum açma öncesi erişim için kurulu. Yalnızca biri olabilir.
+Bu bilgisayarda F01Remote'in başka bir hesabı veya sürümü oturum açma öncesi erişim için kurulu. Yalnızca biri olabilir.
 Bunun yerine bu hesabı kullan
 Gizlilik modu kuruldu. 
 Kimse oturum açmadan önce bu bilgisayara ulaşmak için önce bir aygıta izin verin. Ondan bir kez bağlanıp Her zaman izin ver'i işaretleyin.
@@ -1964,12 +1964,12 @@ Yalnızca bu kişiler
 Yalnızca bu kişiler (isteğe bağlı)
 Klavye ve fare denetimine izin ver
 Ekip ilkesi yalnızca görüntülemeye izin veriyor.
-FluxDesk burada açık ve oturum açılmışken seçtiğiniz kişiler sormadan bağlanabilir. Adı verilen kişiler ayrıca seçili bir grupta olmalıdır. Bir bildirim bağlanan kişinin adını gösterir ve ziyareti bitirebilir. Bunu kapatmak süren ziyareti hemen bitirir.
+F01Remote burada açık ve oturum açılmışken seçtiğiniz kişiler sormadan bağlanabilir. Adı verilen kişiler ayrıca seçili bir grupta olmalıdır. Bir bildirim bağlanan kişinin adını gösterir ve ziyareti bitirebilir. Bunu kapatmak süren ziyareti hemen bitirir.
 Kaydet
 Bu bilgisayara ad verin ve geçerli adlara sahip en fazla 32 grup seçin.
 Gözetimsiz destek X11 gerektirir. Wayland ekran seçicisi her seferinde birine sorar.
 Kaydediliyor…
-Açık. FluxDesk açık ve oturum açılmışken çalışma alanı bu bilgisayarı listeler.
+Açık. F01Remote açık ve oturum açılmışken çalışma alanı bu bilgisayarı listeler.
 Kapalı. Süren ziyaret sona erdi.
 Bu bilgisayarda kapalı. %1
 Destek verebileceğiniz bilgisayarlar
@@ -2003,7 +2003,7 @@ Doğrudan
 Dokunuş işaretçiyi hareket ettirir. Doğrudan dokunmaya geç
 Dokunuş dokunduğunuz yerde etki eder. Dokunmatik yüzeye geç
 Aktarım zaman aşımına uğradı.
-Bu dosya, diğer bilgisayardaki FluxDesk sürümü için fazla büyük. 1 GiB'den büyük dosyalar göndermek için FluxDesk'i orada güncelleyin.
+Bu dosya, diğer bilgisayardaki F01Remote sürümü için fazla büyük. 1 GiB'den büyük dosyalar göndermek için F01Remote'i orada güncelleyin.
 Adı taşınabilir, okunabilir ve normal bir dosya seçin.
 Özel geçici klasör oluşturulamıyor.
 %1 için yeterli boş alan yok (%2).
@@ -2012,7 +2012,7 @@ Hedef açılamıyor.
 Alınan dosyalar için klasör oluşturulamıyor.
 Sürdürülebilir bir aktarım için yeni bir hedef seçin.
 Burada kısmi dosya oluşturulamıyor.
-Bu teklif için tamamlanmamış bir FluxDesk kısmi dosyası seçin.
+Bu teklif için tamamlanmamış bir F01Remote kısmi dosyası seçin.
 Kısmi dosya hazırlanamadı.
 Bağlantı sona erdi.
 Önizleme boyut sınırının dışında.
@@ -2194,13 +2194,13 @@ Diğer bilgisayarda kullanımda
 Bağlandı
 Karşıdaki kişinin paylaştığı aygıtlar burada görünür. Her biri için siz karar verirsiniz. Buradaki programlar, siz kaldırana veya oturum bitene kadar bağlı aygıtı kullanabilir.
 Bu bilgisayardaki bir aygıtı diğeriyle paylaşın. Siz paylaşmayı durdurana veya oturum bitene kadar aygıt bu bilgisayardan ayrılır. Klavyeler, fareler ve USB hub'ları burada kalır.
-Bu bilgisayarda FluxDesk'in tanıdığı bir USB/IP istemcisi yok. Aygıtlar Linux ve Windows'ta bağlanabilir.
+Bu bilgisayarda F01Remote'in tanıdığı bir USB/IP istemcisi yok. Aygıtlar Linux ve Windows'ta bağlanabilir.
 Henüz bir şey paylaşılmadı.
 Karar ver…
 Şimdi bağla
 Bağlama komutu burada kullanılamıyor.
 Bağlama komutu
-FluxDesk'in bu kopyası USB aygıtı paylaşamaz.
+F01Remote'in bu kopyası USB aygıtı paylaşamaz.
 Aygıtlar aranıyor…
 Bu bilgisayarda kalır.
 Siz kaldırana veya oturum bitene kadar buradaki programlar onu kullanabilir.
@@ -2238,7 +2238,7 @@ Ana bilgisayar sınırı
 Performans
 Akış istatistikleri
 Bu oturumdaki tüm ekranların bağlantısını kes
-FluxDesk  /  Oturum %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Oturum %1  /  %2  ·  %3 × %4  ·  %5
   ·  %1 oturuma giriş
   ·  Mikrofon açık
 Yeni sanal ekranlar monitörünüze uyar
@@ -2261,7 +2261,7 @@ Oturum %1  /  %2  ·  %3
 Monitör %1%2   ·   %3   ·   %4 × %5
 Yeni ekranın açılacağı yer
 Yeri olan bir monitör
-En az FluxDesk penceresi olan monitör. Açık pencereler yerinde kalır.
+En az F01Remote penceresi olan monitör. Açık pencereler yerinde kalır.
 %1 pencere
 1 pencere
 Ana bilgisayar, bağlanmadan önce Paylaş bölümünde Dosya paylaşımını açabilir.
@@ -2305,7 +2305,7 @@ Diğer bilgisayarda Windows güvenliği açılsın mı? Masaüstünün kilidi a�
 Windows güvenliği
 Bazı renkler olduğu gibi kalır. Diğer bilgisayar her ekran için renk profili bildirmiyor.
 Gizlilik modu açık. Oradaki ekranlar karanlık, klavye ve fare engellenmiş durumda.
-Gizlilik modu başlamadı. Oradaki kişiler ekranı görebilir. O Mac'in Erişilebilirlik ve Ekran Kaydı bölümlerinde FluxDesk'e izin vermesi gerekir.
+Gizlilik modu başlamadı. Oradaki kişiler ekranı görebilir. O Mac'in Erişilebilirlik ve Ekran Kaydı bölümlerinde F01Remote'e izin vermesi gerekir.
 Gizlilik modu başlamadı. Oradaki kişiler ekranı görebilir. O bilgisayarda Ayarlar, Başlangıç ve oturum açma bölümünden yeniden kurun.
 Gizlilik modu sona erdi. Oradaki kişiler ekranı görebilir.
 Gizlilik modu kapalı. Oradaki kişiler ekranı görebilir.
@@ -2317,7 +2317,7 @@ Yeniden açılana kadar kimse bağlanamaz.
 Güvenli mod yalnızca temel sürücüleri başlatır. Sonraki yeniden başlatma yine normaldir.
 Kayıtlı bir bilgisayar, geri geldiğinde bu oturumu yeniden açar.
 %1 numaralı oyun kumandası diğer bilgisayarda oynuyor.
-FluxDesk · Oturum %1 araçları
+F01Remote · Oturum %1 araçları
 Ana bilgisayar bu oturumda pano, dosya veya mesaja izin vermiyor.
 Paylaşılan dosyalara göz at
 Bu ekranı işaretle
@@ -2338,7 +2338,7 @@ Bilgisayar VNC bağlantısını kapattı.
 VNC bağlantısı başarısız oldu: %1
  Güncelleme, %6 × %7 boyutundaki bir ekranda %4,%5 konumunda %2 × %3 boyutunda bir %1 dikdörtgeni içeriyordu.
  Sunulan SHA-256 %1, güvenilen %2.
-%1 Birisi bağlantıyı araya girerek dinliyor olabilir. FluxDesk oturum açmadı.
+%1 Birisi bağlantıyı araya girerek dinliyor olabilir. F01Remote oturum açmadı.
 RSA-AES için şifreleme yapılamadı.
 VNC sunucusu bozuk veya sahte şifreli veri gönderdi.
 VNC sunucusu yanıtınızı beklemesi gerekirken veri göndermeyi sürdürdü.
@@ -2410,12 +2410,12 @@ VNC sunucusu aşırı büyük bir işaretçi gönderdi.
 VNC sunucusu, ekranının üzerine defalarca çizen bir güncelleme gönderdi.
 VNC sunucusu geçersiz pano metni gönderdi.
 VNC · %1
-Bu açıkken yeni kopyalanan metin diğer panoya gider. FluxDesk bu bilgisayar için seçiminizi hatırlar.
+Bu açıkken yeni kopyalanan metin diğer panoya gider. F01Remote bu bilgisayar için seçiminizi hatırlar.
 Kayıtlı kimliği unut
 Yalnızca bilgisayarın sertifikası veya anahtarı bilerek değiştirildiyse.
 Şifreli, ancak bu bilgisayarın kimliği doğrulanmadı. Bu, gizlice dinlemeyi önler ama bağlantıda araya girebilecek birini engellemez.
 Şifresiz. VNC ekranı, tuş vuruşlarını ve panoyu olduğu gibi gönderir. Yalnızca bir VPN içinde veya 127.0.0.1'e giden bir SSH tüneli üzerinden kullanın.
-FluxDesk'in %1 için hatırladığı sertifika veya anahtar ile şifreleme unutulsun mu?\n\nBunu yalnızca bilgisayarın sertifikasının veya anahtarının değiştirildiğini biliyorsanız yapın. Bir sonraki bağlantıda yeni parmak izini denetlemeniz istenir.
+F01Remote'in %1 için hatırladığı sertifika veya anahtar ile şifreleme unutulsun mu?\n\nBunu yalnızca bilgisayarın sertifikasının veya anahtarının değiştirildiğini biliyorsanız yapın. Bir sonraki bağlantıda yeni parmak izini denetlemeniz istenir.
 Unutuldu. Bilgisayarın yeni kimliğini denetlemek için VNC'yi yeniden açın.
  Bilgisayarın kimliği doğrulanmadığı için bağlantıda araya giren biri bu oturum açma bilgilerini alabilir.
 Bu bilgisayar hesap adı ve parola istiyor. Hiçbir şey kaydedilmez.%1
@@ -2425,7 +2425,7 @@ VNC parolası
 %1 yalnızca şifresiz VNC sunuyor. İki bilgisayar arasındaki ağ yolunda bulunan herkes ekranı ve yazdıklarınızı izleyebilir, yakaladıklarından VNC parolasını çözmeyi deneyebilir.\n\nYalnızca bir VPN veya güvendiğiniz özel bir ağ içinde devam edin. Oturumu korumak için o bilgisayarda TLS'li VeNCrypt'i açın veya VNC bağlantı noktasını bir SSH tüneliyle yönlendirip 127.0.0.1'e bağlanın.
 VPN'imin içinde bağlan
 Bilgisayarın kimliğini denetleyin
-Bu bilgisayardaki hiçbir şey %1 adresine ulaştığınızı kanıtlamıyor. Aşağıdaki parmak izini o bilgisayarda gösterilenle karşılaştırın ve yalnızca eşleşirse devam edin. FluxDesk ardından bunu %2 için hatırlar ve farklı olanı reddeder.
+Bu bilgisayardaki hiçbir şey %1 adresine ulaştığınızı kanıtlamıyor. Aşağıdaki parmak izini o bilgisayarda gösterilenle karşılaştırın ve yalnızca eşleşirse devam edin. F01Remote ardından bunu %2 için hatırlar ve farklı olanı reddeder.
 Eşleşme yok. Başka bir ad deneyin veya filtreyi temizleyin.
 Zaman
 Bitiş
@@ -2443,11 +2443,11 @@ Video, ses veya anlık görüntü kaydetme
 Sistem sesi
 Mikrofonlar
 Kamera yardımı
-Şu zamana kadar teslim alındı: %1. İşiniz bitince teslim edin. FluxDesk bu gizli bilgiyi kaydetmez.
+Şu zamana kadar teslim alındı: %1. İşiniz bitince teslim edin. F01Remote bu gizli bilgiyi kaydetmez.
 Gizli bilgi
-Kopyalandı. FluxDesk panoyu 30 saniye içinde temizler.
+Kopyalandı. F01Remote panoyu 30 saniye içinde temizler.
 İşbirliği
-Bir sonraki paylaşımda neye izin verileceğini seçin. Dosyalar bırakıldıkları yere veya İndirilenler > FluxDesk klasörüne kaydedilir. Görüntüler kabul gerektirir. Pano açıkken kopyalanan metin ve görüntüler iki yönde de aktarılır.
+Bir sonraki paylaşımda neye izin verileceğini seçin. Dosyalar bırakıldıkları yere veya İndirilenler > F01Remote klasörüne kaydedilir. Görüntüler kabul gerektirir. Pano açıkken kopyalanan metin ve görüntüler iki yönde de aktarılır.
 Kamera yardımı · herkes kendi kamerasını başlatır
  dk
 Yerel sınır yok
@@ -2457,7 +2457,7 @@ Oturum süresi
 İşlemsizlik zaman aşımı
 Filigran
 Boşta kalma süresi son uzaktan giriş veya işbirliği işleminden itibaren sayılır. Yalnızca izlemek boşta sayılır. Ekip sınırları ve zorunlu filigranlar önceliklidir.
-FluxDesk çalışma alanları
+F01Remote çalışma alanları
 Kişisel'i kullan
 Çalışma alanı değiştirmeden önce tüm oturumların bağlantısını kesin.
  · Departman: %1
@@ -2543,8 +2543,8 @@ Bu çalışma alanından onaylı bakıma izin ver
 Yalnızca tanılama
 Bakım
 Bakıma izin ver
-FluxDesk çalışırken yöneticilerin bu aygıtta imzalı bakım betikleri çalıştırmasına, imzalı yazılım paketleri kurmasına ve imzalı iş akışları yürütmesine izin verilsin mi? Tanılama yalnızca bilgi toplar.
-İzin verildi. Bu aygıt, FluxDesk çalışırken her dakika onaylı işleri denetler.
+F01Remote çalışırken yöneticilerin bu aygıtta imzalı bakım betikleri çalıştırmasına, imzalı yazılım paketleri kurmasına ve imzalı iş akışları yürütmesine izin verilsin mi? Tanılama yalnızca bilgi toplar.
+İzin verildi. Bu aygıt, F01Remote çalışırken her dakika onaylı işleri denetler.
 İzni geri al
 Bu aygıtta arka plan işleri kapalı.
 İş geçmişi
@@ -2573,7 +2573,7 @@ Randevuları dışa aktar
 Takvim (*.ics)
 Çalışma alanında saklanır. Gizli bilgi yazmayın.
 Tanılama
-FluxDesk %1 · %2 · %3 · %4 iş parçacığı · %5 ekran · sistem biriminde %6 GiB boş
+F01Remote %1 · %2 · %3 · %4 iş parçacığı · %5 ekran · sistem biriminde %6 GiB boş
 Sistem ayrıntılarını incelemek için burada taslak hazırlayın. Yanıtla ile gönderin.
 Yanıtla
 Ata ve randevuyu temizle
@@ -2658,7 +2658,7 @@ Raporu çalıştır
 Bu dönemde onay yok.
 Saniyeler, onay ile son başarılı yetki denetimi arasında ölçülür.
 Denetim kaydını yükle
-FluxDesk üzerinden
+F01Remote üzerinden
 OpenSSH yapılandırması
 Burada kayıtlı
 Korumalı
@@ -2716,7 +2716,7 @@ Bu %1 kayıt sistem çöp kutusuna taşınsın mı? Buna arama filtresinin gizle
 Kayıtlar değişti. Temizliği yeniden inceleyin.
 Çöp kutusuna taşınan: %1. Atlanan: %2.
 Dizin güncellenemedi.
-SSH sunucusu olan her bilgisayarda terminaller, dosyalar ve tüneller. Kayıtlı FluxDesk bilgisayarları için adres gerekmez.
+SSH sunucusu olan her bilgisayarda terminaller, dosyalar ve tüneller. Kayıtlı F01Remote bilgisayarları için adres gerekmez.
 Adres
 ssh me@server.example.org
 SSH adresi veya komutu
@@ -2734,12 +2734,12 @@ Dosyaları aç
 Düzenle…
 Kaldır…
 Anahtar oluştur…
-FluxDesk olmayan bilgisayarlar
+F01Remote olmayan bilgisayarlar
 Onları VNC veya Windows Uzak Masaüstü ile açın ya da ağ üzerinden uyandırın.
 MAC adresi
 Ana bilgisayar adı veya IP
 Ana bilgisayar kimliği
-Burada henüz bir şey yok. FluxDesk kurulu bilgisayarlar için bu listeye gerek yok: onlara bir kodla bağlanın.
+Burada henüz bir şey yok. F01Remote kurulu bilgisayarlar için bu listeye gerek yok: onlara bir kodla bağlanın.
 Ada, gruba veya adrese göre ara
 Bilgisayarı düzenle
 Bir ad ve ağdaki adresini verin. MAC adresi yalnızca uyandırmak içindir.
@@ -2764,7 +2764,7 @@ Ekran Paylaşımı açık Mac'ler ve diğer VNC sunucuları için
 Önce bilgisayarı düzenleyip adresini kaydedin.
 VNC görüntüleyici açıldı.
 Windows Uzak Masaüstü
-FluxDesk içinde
+F01Remote içinde
 RDP istemcisi açıldı.
 Windows Uzak Masaüstü uygulaması
 Başka bir uygulamada VNC
@@ -2779,7 +2779,7 @@ Windows'ta oturum açar
 Windows oturum açma
 %1 Windows Uzak Masaüstü uygulamanızda açılsın mı?
 Windows'ta oturum açmak için uyumlu bir Uzak Masaüstü istemcisi kurun.
-İmzalı FluxDesk bağlantısı…
+İmzalı F01Remote bağlantısı…
 Bağlantıyı kaydettiğiniz ana bilgisayar kimliğiyle karşılaştırır
 Uyandır
 Uyandırmak için önce bilgisayarı düzenleyip MAC adresini kaydedin.

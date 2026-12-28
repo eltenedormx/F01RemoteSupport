@@ -578,7 +578,7 @@ int main(int argc,char **argv) {
     if (app.arguments().size()>2) return tool(app.arguments());
     QTemporaryDir temp;
     if (!temp.isValid()) return 2;
-    app.setOrganizationName("FluxDesk");app.setApplicationName("BrowserTests");
+    app.setOrganizationName("F01Remote");app.setApplicationName("BrowserTests");
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
     try {

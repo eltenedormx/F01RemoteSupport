@@ -41,8 +41,8 @@ mod routes;
 pub mod ssh;
 mod tide;
 
-const ALPN: &[u8] = b"fluxdesk/live/1";
-const SAVED: &[u8] = b"fluxdesk/paired/1";
+const ALPN: &[u8] = b"f01remote/live/1";
+const SAVED: &[u8] = b"f01remote/paired/1";
 const AUTHENTICATED_PEER: u32 = 6;
 // How a host turns a visitor away. Viewers read these reasons when they check
 // whether a saved computer is there, so keep them the same across versions.
@@ -707,7 +707,7 @@ async fn ask(ep: &Endpoint, dir: &Directory, ticket: &[u8]) -> i32 {
     };
     let mut streams = conn.open_bi().await;
     if let Ok((send, _)) = &mut streams {
-        let _ = send.write_all(b"fluxdesk/status?").await;
+        let _ = send.write_all(b"f01remote/status?").await;
     }
     match conn.closed().await {
         ConnectionError::ApplicationClosed(why) if why.reason == WRONG_TOKEN => READY,
@@ -1150,7 +1150,7 @@ async fn establish(
                 .iter()
                 .find(|(_, r)| r == url)
                 .map(|(id, _)| *id)
-                .ok_or_else(|| cause("Unrecognized relay. Update FluxDesk on both devices.", url))?
+                .ok_or_else(|| cause("Unrecognized relay. Update F01Remote on both devices.", url))?
         } else if ticket.len() > TICKET {
             LOCAL_ONLY
         } else {
@@ -1576,7 +1576,7 @@ fn launch(
     };
     let shared = gauge.clone();
     let worker = thread::Builder::new()
-        .name("FluxDesk QUIC".into())
+        .name("F01Remote QUIC".into())
         .spawn(move || {
             urgent();
             // What this thread notes belongs to that session.

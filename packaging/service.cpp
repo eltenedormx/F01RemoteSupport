@@ -54,7 +54,7 @@ bool set(HKEY key,const wchar_t *name,DWORD type,const void *data,DWORD size) {
 // A copy of the registry on another computer must not hold usable keys.
 bool seal(HKEY key,const wchar_t *name,const BYTE *data,DWORD size) {
     DATA_BLOB plain{size,const_cast<BYTE *>(data)},result{};
-    if (!CryptProtectData(&plain,L"FluxDesk unattended access",nullptr,nullptr,nullptr,
+    if (!CryptProtectData(&plain,L"F01Remote unattended access",nullptr,nullptr,nullptr,
                           CRYPTPROTECT_LOCAL_MACHINE|CRYPTPROTECT_UI_FORBIDDEN,&result)) return false;
     const bool ok=set(key,name,REG_BINARY,result.pbData,result.cbData);
     LocalFree(result.pbData);
@@ -110,7 +110,7 @@ std::vector<std::wstring> deviceKeys() {
 // process that asked for this and is readable by administrators only.
 std::vector<BYTE> received(DWORD parent,const std::wstring &token) {
     std::vector<BYTE> data;
-    const auto path=L"\\\\.\\pipe\\FluxDesk.Setup."+token;
+    const auto path=L"\\\\.\\pipe\\F01Remote.Setup."+token;
     Handle pipe(CreateFileW(path.c_str(),GENERIC_READ,0,nullptr,OPEN_EXISTING,SECURITY_SQOS_PRESENT|SECURITY_IDENTIFICATION,nullptr));
     DWORD owner=0;
     if (!pipe || !GetNamedPipeServerProcessId(pipe,&owner) || owner!=parent) return data;
@@ -201,7 +201,7 @@ bool copyProgram() {
     removeFolder(to);
     const auto made=SHCreateDirectoryExW(nullptr,to.c_str(),nullptr);
     if (made!=ERROR_SUCCESS && made!=ERROR_ALREADY_EXISTS) return false;
-    for (const wchar_t *file:{FLUX_PROGRAM,L"FluxService.exe",L"FluxScreen.exe",L"*.dll"}) if (!copyMatching(from,to,file)) return false;
+    for (const wchar_t *file:{FLUX_PROGRAM,L"F01RemoteService.exe",L"F01RemoteScreen.exe",L"*.dll"}) if (!copyMatching(from,to,file)) return false;
     copyMatching(from,to,L"qt.conf");
     for (const wchar_t *part:{L"platforms",L"tls",L"imageformats",L"multimedia"}) {
         CreateDirectoryW((to+L"\\"+part).c_str(),nullptr);
@@ -235,8 +235,8 @@ bool firewall(bool allow) {
     ComPtr<INetFwRule> rule;
     if (FAILED(CoCreateInstance(__uuidof(NetFwRule),nullptr,CLSCTX_INPROC_SERVER,IID_PPV_ARGS(&rule)))) return false;
     rule->put_Name(name);
-    rule->put_Grouping(Bstr(L"FluxDesk"));
-    rule->put_Description(Bstr(L"Direct connections from devices that are allowed in FluxDesk. Every connection proves its saved key."));
+    rule->put_Grouping(Bstr(L"F01Remote"));
+    rule->put_Description(Bstr(L"Direct connections from devices that are allowed in F01Remote. Every connection proves its saved key."));
     rule->put_ApplicationName(Bstr(folder()+L"\\" FLUX_PROGRAM));
     rule->put_Protocol(NET_FW_IP_PROTOCOL_UDP);
     rule->put_Direction(NET_FW_RULE_DIR_IN);
@@ -261,15 +261,15 @@ bool stopService(SC_HANDLE service) {
 }
 bool startService() {
     Manager manager;
-    const auto path=L"\""+folder()+L"\\FluxService.exe\"";
+    const auto path=L"\""+folder()+L"\\F01RemoteService.exe\"";
     auto service=OpenServiceW(manager.value,fluxservice::name,SERVICE_ALL_ACCESS);
     if (service) ChangeServiceConfigW(service,SERVICE_WIN32_OWN_PROCESS,SERVICE_AUTO_START,SERVICE_ERROR_NORMAL,path.c_str(),
                                       nullptr,nullptr,nullptr,nullptr,nullptr,fluxservice::title);
     else service=CreateServiceW(manager.value,fluxservice::name,fluxservice::title,SERVICE_ALL_ACCESS,SERVICE_WIN32_OWN_PROCESS,
                                 SERVICE_AUTO_START,SERVICE_ERROR_NORMAL,path.c_str(),nullptr,nullptr,nullptr,nullptr,nullptr);
     if (!service) return false;
-    wchar_t about[]=L"Lets devices that are allowed in FluxDesk connect before anyone signs in, and covers the displays in privacy mode. "
-                    L"Turn it off in FluxDesk under Settings, Startup and sign-in.";
+    wchar_t about[]=L"Lets devices that are allowed in F01Remote connect before anyone signs in, and covers the displays in privacy mode. "
+                    L"Turn it off in F01Remote under Settings, Startup and sign-in.";
     SERVICE_DESCRIPTIONW description{about};
     ChangeServiceConfig2W(service,SERVICE_CONFIG_DESCRIPTION,&description);
     SC_ACTION again[]{{SC_ACTION_RESTART,2000},{SC_ACTION_RESTART,10000},{SC_ACTION_RESTART,60000}};
@@ -390,7 +390,7 @@ struct Host {
         GUID id{};
         wchar_t text[40]{};
         if (!OpenProcessToken(GetCurrentProcess(),TOKEN_ALL_ACCESS,&own) || FAILED(CoCreateGuid(&id)) || !StringFromGUID2(id,text,40)) return false;
-        const auto name=std::wstring(L"Global\\FluxDesk.Leave.")+text;
+        const auto name=std::wstring(L"Global\\F01Remote.Leave.")+text;
         leave=CreateEventW(nullptr,TRUE,FALSE,name.c_str());
         PROCESS_INFORMATION info{};
         const auto line=L"\""+folder()+L"\\" FLUX_PROGRAM L"\" --agent "+text;
@@ -485,7 +485,7 @@ std::wstring answer(HANDLE pipe,const std::wstring &request) {
         for (auto c:rest.substr(32,60)) if (iswalnum(c) || wcschr(L" ._-",c)) who+=c;
         Handle process(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION,FALSE,client)),token;
         if (!process || !OpenProcessToken(process,TOKEN_DUPLICATE|TOKEN_QUERY|TOKEN_ASSIGN_PRIMARY,&token)) return L"error";
-        const auto line=L"\""+folder()+L"\\FluxService.exe\" curtain "+std::to_wstring(client)+L" "+rest.substr(0,32)+who;
+        const auto line=L"\""+folder()+L"\\F01RemoteService.exe\" curtain "+std::to_wstring(client)+L" "+rest.substr(0,32)+who;
         std::wstring reply=L"ok";
         // The host works on the sign-in screen as well, which needs its own.
         for (const wchar_t *desktop:{L"winsta0\\default",L"winsta0\\winlogon"}) {
@@ -599,7 +599,7 @@ int coverFor(DWORD parent,const std::wstring &rest) {
     const auto token=rest.substr(0,32);
     if (!fluxservice::hex(token,32)) return 1;
     Handle owner(OpenProcess(SYNCHRONIZE,FALSE,parent));
-    const auto base=L"Local\\FluxDesk.Curtain."+token;
+    const auto base=L"Local\\F01Remote.Curtain."+token;
     const auto open=[&](DWORD access,const wchar_t *name){return OpenEventW(access,FALSE,(base+name).c_str());};
     const bool signIn=curtain::desktopName(GetThreadDesktop(GetCurrentThreadId()))!=L"Default";
     Handle lift(open(SYNCHRONIZE,L".lift")),lock(open(SYNCHRONIZE,L".lock")),pen(open(SYNCHRONIZE,L".pen")),

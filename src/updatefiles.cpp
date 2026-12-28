@@ -75,7 +75,7 @@ bool writeList(const fs::path &file,const std::vector<fs::path> &list) {
     out.flush();
     return bool(out);
 }
-constexpr char listName[]=".fluxdesk-files";
+constexpr char listName[]=".f01remote-files";
 std::vector<fs::path> readList(const fs::path &file) {
     std::vector<fs::path> list;
     std::ifstream in(file,std::ios::binary);

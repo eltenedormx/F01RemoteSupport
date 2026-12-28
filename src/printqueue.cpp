@@ -113,8 +113,8 @@ QueueSpec cupsQueue(const QString &viewer,const QString &uri,const QString &tag)
     QueueSpec spec;
     spec.kind=QueueSpec::Cups;spec.tag=tag;spec.uri=uri;
     const auto label=viewerLabel(viewer);
-    spec.description=QString::fromUtf8("FluxDesk – ")+label;
-    spec.location="FluxDesk session";
+    spec.description=QString::fromUtf8("F01Remote – ")+label;
+    spec.location="F01Remote session";
     spec.user=accountName();
     // Queue names cannot hold spaces, slashes or quotes. Keep ASCII letters
     // and digits, and the tag keeps the name apart from every other queue.
@@ -127,13 +127,13 @@ QueueSpec cupsQueue(const QString &viewer,const QString &uri,const QString &tag)
     ascii=ascii.left(24);
     while (ascii.endsWith('-')) ascii.chop(1);
     if (ascii.isEmpty()) ascii="Viewer";
-    if (!spec.user.isEmpty() && validTag(tag)) spec.name="FluxDesk-"+ascii+"-"+tag;
+    if (!spec.user.isEmpty() && validTag(tag)) spec.name="F01Remote-"+ascii+"-"+tag;
     return spec;
 }
 QueueSpec recordedQueue(const QString &tag,const QVariantMap &record,const QString &folder) {
     auto spec=specOf(tag,record);
-    static const QRegularExpression cups("^FluxDesk-[A-Za-z0-9]+(-[A-Za-z0-9]+)*-[0-9a-f]{8}$");
-    const auto prefix=QString::fromUtf8("FluxDesk – "),label=spec.name.mid(prefix.size());
+    static const QRegularExpression cups("^F01Remote-[A-Za-z0-9]+(-[A-Za-z0-9]+)*-[0-9a-f]{8}$");
+    const auto prefix=QString::fromUtf8("F01Remote – "),label=spec.name.mid(prefix.size());
     const bool valid=validTag(tag) && (spec.kind==QueueSpec::Windows?
         spec.name.startsWith(prefix) && viewerLabel(label)==label && spoolPort(spec.port,tag,folder):
         spec.name.size()<=42 && cups.match(spec.name).hasMatch() && spec.name.endsWith(tag) && spec.port.isEmpty());
@@ -286,7 +286,7 @@ int removeStaleQueues(const QueueRunner &runner) {
         const auto record=settings.value(tag).toMap();
         const auto spec=recordedQueue(tag,record);
         if (spec.name.isEmpty()) {
-            qCWarning(lcPrint).noquote()<<QString("Dropped printer record %1, which does not hold what FluxDesk writes. Nothing was removed.")
+            qCWarning(lcPrint).noquote()<<QString("Dropped printer record %1, which does not hold what F01Remote writes. Nothing was removed.")
                 .arg(tag);
             settings.remove(tag);continue;
         }

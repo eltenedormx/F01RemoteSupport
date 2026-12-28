@@ -995,7 +995,7 @@ Viewer::Viewer(int id,const Config &cfg,int sessionNumber)
     move(area.center()-rect().center()+QPoint(24,24)*int(index/screens.size()));
 }
 void Viewer::updateTitle() {
-    QString title=tr("FluxDesk  /  Session %1  /  %2  ·  %3 × %4  ·  %5").arg(session).arg(config.displayName(index))
+    QString title=tr("F01Remote  /  Session %1  /  %2  ·  %3 × %4  ·  %5").arg(session).arg(config.displayName(index))
         .arg(sample.resolution.width()).arg(sample.resolution.height()).arg(sample.control?tr("Remote control"):tr("View only"));
     if (mirrored) title+=tr("  ·  Input to %1 sessions").arg(mirrored);
     if (microphones.send) title+=tr("  ·  Mic on");
@@ -1178,7 +1178,7 @@ void Viewer::listMonitors() {
         virtualTargets->addSection(tr("Open the new screen on"));
         auto *automatic=virtualTargets->addAction(tr("A monitor with room"),this,[this]{emit virtualScreenRequested(nullptr);});
         automatic->setObjectName("virtualTarget0");
-        automatic->setToolTip(tr("The monitor with the fewest FluxDesk windows. Open windows stay where they are."));
+        automatic->setToolTip(tr("The monitor with the fewest F01Remote windows. Open windows stay where they are."));
         for (int i=0;i<screens.size();++i) {
             QPointer<QScreen> s=screens[i];
             const int shown=windowsOn(s);

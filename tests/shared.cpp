@@ -318,7 +318,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("SharedTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("SharedTest");
     const auto args=app.arguments();
     try {
         if (args.contains("--host")) return pairHost();

@@ -360,7 +360,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("TouchTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("TouchTest");
     app.setQuitOnLastWindowClosed(false);
     try {
         check(!TouchControl::available(),"a touch screen without one");

@@ -79,7 +79,7 @@ bool stageDriver(const Package &package) {
     GUID guid{};
     auto size=GetWindowsDirectoryW(windows,MAX_PATH);
     if (!size || size>=MAX_PATH || FAILED(CoCreateGuid(&guid)) || !StringFromGUID2(guid,token,40)) return false;
-    const auto dir=std::wstring(windows)+L"\\Temp\\FluxScreen-"+token;
+    const auto dir=std::wstring(windows)+L"\\Temp\\F01RemoteScreen-"+token;
     PSECURITY_DESCRIPTOR acl=nullptr;
     if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
         L"D:P(A;OICI;FA;;;SY)(A;OICI;FA;;;BA)",SDDL_REVISION_1,&acl,nullptr)) return false;
@@ -160,7 +160,7 @@ HRESULT status=E_PENDING;
 // Each monitor hangs on a device of its own. The first has no number.
 std::wstring deviceId;
 void WINAPI onCreated(HSWDEVICE,HRESULT result,void *,PCWSTR instance) {
-    status=SUCCEEDED(result) && instance && !_wcsicmp(instance,(L"SWD\\FluxDesk\\"+deviceId).c_str())
+    status=SUCCEEDED(result) && instance && !_wcsicmp(instance,(L"SWD\\F01Remote\\"+deviceId).c_str())
         ? S_OK : E_FAIL;
     SetEvent(created);
 }
@@ -207,7 +207,7 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,PWSTR args,int) {
     if (token.find_first_not_of(L"0123456789abcdef")!=std::wstring::npos) return 1;
     HANDLE events[]{
         OpenProcess(SYNCHRONIZE|PROCESS_QUERY_LIMITED_INFORMATION,FALSE,pid),
-        OpenEventW(SYNCHRONIZE,FALSE,(L"Local\\FluxDesk.Screen."+token).c_str()),
+        OpenEventW(SYNCHRONIZE,FALSE,(L"Local\\F01Remote.Screen."+token).c_str()),
         created=CreateEventW(nullptr,TRUE,FALSE,nullptr)
     };
     if (!events[0] || !events[1] || !created || WaitForMultipleObjects(2,events,FALSE,0)!=WAIT_TIMEOUT) return 1;
@@ -219,10 +219,10 @@ int WINAPI wWinMain(HINSTANCE,HINSTANCE,PWSTR args,int) {
     info.cbSize=sizeof(info);
     info.pszInstanceId=deviceId.c_str();
     info.pszzHardwareIds=package.hardware;
-    info.pszDeviceDescription=pads ? L"FluxDesk Gamepads" : L"FluxDesk Virtual Screen";
+    info.pszDeviceDescription=pads ? L"F01Remote Gamepads" : L"F01Remote Virtual Screen";
     info.CapabilityFlags=SWDeviceCapabilitiesRemovable|SWDeviceCapabilitiesSilentInstall|SWDeviceCapabilitiesDriverRequired;
     HSWDEVICE device=nullptr;
-    if (FAILED(SwDeviceCreate(L"FluxDesk",L"HTREE\\ROOT\\0",&info,0,nullptr,onCreated,nullptr,&device))) return 3;
+    if (FAILED(SwDeviceCreate(L"F01Remote",L"HTREE\\ROOT\\0",&info,0,nullptr,onCreated,nullptr,&device))) return 3;
     bool ok=WaitForMultipleObjects(3,events,FALSE,20000)==WAIT_OBJECT_0+2 && SUCCEEDED(status);
     if (ok) WaitForMultipleObjects(2,events,FALSE,INFINITE);
     SwDeviceClose(device);

@@ -44,7 +44,7 @@ target_link_libraries(FluxScreen PRIVATE swdevice setupapi advapi32 ole32 oleaut
 if(MSVC)
   target_link_options(FluxScreen PRIVATE /DEPENDENTLOADFLAG:0x800)
 endif()
-flux_describe(FluxScreen "FluxDesk virtual screens and administrator input")
+flux_describe(FluxScreen "F01Remote virtual screens and administrator input")
 flux_sign(FluxScreen)
 # Access before sign-in and the cover for privacy mode. See packaging/service.cpp.
 set_property(SOURCE packaging/service.rc PROPERTY COMPILE_DEFINITIONS

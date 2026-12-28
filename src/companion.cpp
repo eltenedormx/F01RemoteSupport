@@ -67,7 +67,7 @@ void Companion::forget() {
     device.key=visit.key;
     Saved::remove(device,true);
     if (!Unattended::revoke(visit.key)) {
-        note->setText(tr("Could not remove saved access. Turn off access before sign-in in FluxDesk."));note->show();
+        note->setText(tr("Could not remove saved access. Turn off access before sign-in in F01Remote."));note->show();
     }
 }
 void Companion::receive(int kind,const QByteArray &body) {
@@ -110,7 +110,7 @@ void Companion::begin(const QByteArray &body) {
     since.start();
     qCInfo(lcAccess).noquote()<<"Showing the visit from"<<visit.name<<"("+Log::fingerprint(visit.key)+")"
                               <<(visit.cfg.control?"with control.":"view only.");
-    setWindowTitle(tr("%1 is connected - FluxDesk").arg(visit.name));
+    setWindowTitle(tr("%1 is connected - F01Remote").arg(visit.name));
     title->setText(tr("%1 is connected").arg(visit.name));
     viewOnly->setVisible(visit.cfg.control || visit.cfg.gamepads);
     describe();
@@ -151,7 +151,7 @@ void Companion::closeEvent(QCloseEvent *event) {
 }
 int runCompanion(QApplication &app,const QString &name) {
     QLocalSocket *socket=new QLocalSocket;
-    socket->connectToServer("FluxDesk.Visit."+name);
+    socket->connectToServer("F01Remote.Visit."+name);
     if (!socket->waitForConnected(5000)) {
         qCWarning(lcAccess).noquote()<<"Could not reach the agent that serves the visit:"<<socket->errorString();
         delete socket;return 1;

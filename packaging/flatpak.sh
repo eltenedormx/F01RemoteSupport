@@ -87,7 +87,7 @@ flatpak build-finish --command="$program" --share=network --share=ipc --socket=w
     --socket=fallback-x11 --socket=pulseaudio --device=dri "$app"
 flatpak build --runtime --env=QT_QPA_PLATFORM=offscreen "$app" "/app/bin/$program" --check-runtime
 flatpak build --runtime --env=QT_QPA_PLATFORM=offscreen --bind-mount="/run/fluxdesk=$src" \
-    "$app" /run/fluxdesk/build/FluxCheck
+    "$app" /run/fluxdesk/build/F01RemoteCheck
 
 sign=()
 if [[ -n "${FLUX_FLATPAK_KEY:-}" ]]; then sign+=("--gpg-sign=$FLUX_FLATPAK_KEY"); fi

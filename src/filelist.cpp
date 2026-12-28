@@ -73,7 +73,7 @@ QString label(QString name,qint64 size) {
 }
 }
 FileList::FileList(QWidget *parent):QDialog(parent) {
-    setWindowTitle(tr("FluxDesk · Browse shared files"));resize(630,390);
+    setWindowTitle(tr("F01Remote · Browse shared files"));resize(630,390);
     auto *col=new QVBoxLayout(this);col->setContentsMargins(20,20,20,20);col->setSpacing(12);
     auto *help=new QLabel(tr("Choose up to 96 files. Only their names and sizes are shared. Drag a row onto a session to send or request that file. Withdraw the list to stop sharing it."));
     help->setWordWrap(true);col->addWidget(help);

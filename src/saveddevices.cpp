@@ -201,7 +201,7 @@ QByteArray seed(Identity role,bool create) {
     }
     if (!create || RAND_priv_bytes(reinterpret_cast<uchar *>(secret.data()),32)!=1) return {};
     DATA_BLOB plain{32,reinterpret_cast<BYTE *>(secret.data())},result{};
-    if (!CryptProtectData(&plain,L"FluxDesk saved devices",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&result)) {
+    if (!CryptProtectData(&plain,L"F01Remote saved devices",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&result)) {
         const auto error=GetLastError();
         trouble(role,tr("%1 could not be protected for saving: %2").arg(what,Log::systemError(error)));
         return {};

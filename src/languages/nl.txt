@@ -7,7 +7,7 @@ Klembord
 Klembord delen
 Bestanden
 Bestanden versturen
-Bestanden van de andere computer komen in Downloads > FluxDesk
+Bestanden van de andere computer komen in Downloads > F01Remote
 Stoppen
 Berichten
 Gekopieerd
@@ -186,11 +186,11 @@ De versie, je systeem en het type processor, op dagen dat je de app gebruikt. No
 Over %1
 Over
 Versie %1
-© 2026 De FluxDesk-auteurs. Vrije software die je mag delen onder AGPL 3.0, zonder garantie.
+© 2026 De F01Remote-auteurs. Vrije software die je mag delen onder AGPL 3.0, zonder garantie.
 Project
 Website
 Broncode
-FluxDesk-licentie
+F01Remote-licentie
 Kennisgeving
 Onderdelen
 Netwerkbibliotheken
@@ -282,7 +282,7 @@ Het bestand van de gast is niet ongeschonden aangekomen.
 Kan het bestand van de gast niet schrijven.
 Het bestand van de gast komt niet overeen met de controlesom.
 Kan het bestand van de gast niet opslaan.
-FluxDesk · Browsergast
+F01Remote · Browsergast
 Eén scherm delen
 Een externe gast kan dit scherm na goedkeuring bekijken. Geen account nodig. De link verloopt over vijf minuten. De sessie duurt maximaal 30 minuten.
 Na goedkeuring kan de gast ook, en alleen zolang dit is aangevinkt:
@@ -372,7 +372,7 @@ Daar is te weinig detail om te volgen. Plaats de markering op een rand of hoek v
 Een markering is haar voorwerp kwijt en is verborgen. Ze komt terug als het voorwerp terugkomt. Plaats haar anders opnieuw.
 Een markering heeft de andere camera niet bereikt. Plaats haar opnieuw.
 Een code heeft %1 cijfers. Deze heeft er %2.
-FluxDesk · Sessiehulpmiddelen
+F01Remote · Sessiehulpmiddelen
 Alleen beschikbaar tijdens deze verbinding.
 Sessiehulpmiddelen intrekken
 Bestand opslaan…
@@ -421,10 +421,10 @@ Kan %1 niet versturen. %2
 Er wacht een bestand. Rond het open dialoogvenster af en kies dan Bestand opslaan in deze sessie.
 Binnenkomend bestand opslaan (%1)
 Meer opties
-Een .fluxpart-bestand bewaren bij verbreken
+Een .f01part-bestand bewaren bij verbreken
 Hervatten vanaf deelbestand…
 Selecteer een deelbestand
-FluxDesk-deelbestand (*.fluxpart)
+F01Remote-deelbestand (*.f01part)
 Hervatten vanaf %1
 Afdrukvoorbeeld
 Bestaat al
@@ -433,7 +433,7 @@ Vervangen
 Kies een map voor %1 onderdelen (%2)
 Zet bestanden of mappen hier neer of op een sessievenster. Gebruik Bladeren om gedeelde bestanden tussen sessies te slepen.
 Zet bestanden neer op het externe bureaublad of een geopende map om ze daar op te slaan. Andere bestanden worden opgeslagen in %1.
-Downloads > FluxDesk
+Downloads > F01Remote
 Bij elk bestand vragen waar het moet worden opgeslagen
 Opent op deze computer een venster Opslaan voor elk binnenkomend bestand. Met afdrukvoorbeeld en het hervatten van gedeeltelijke bestanden.
 Geen overdracht bezig.
@@ -464,7 +464,7 @@ Kan %1 niet voorbereiden voor de andere computer.
 Opslaan in %1 op de andere computer.
 Gedeeld bestand doorsturen
 %1 (%2) van %3 ontvangen en naar %4 versturen?
-FluxDesk controleert een tijdelijke privékopie voordat die aan de ontvanger wordt aangeboden.
+F01Remote controleert een tijdelijke privékopie voordat die aan de ontvanger wordt aangeboden.
 Whiteboard
 Teken hier in het blauw. De kijker kan ook iets markeren op je gedeelde schermen.
 Teken hier in het blauw. Gebruik voor live markeringen Sessies → Dit scherm markeren.
@@ -513,8 +513,8 @@ Delen stoppen
 Toegang tot toetsenbord en muis intrekken voor de rest van deze sessie.
 Dit apparaat heeft na dit bezoek een nieuwe code nodig.
 Dit apparaat heeft de volgende keer goedkeuring nodig. Kies Delen stoppen om dit bezoek te beëindigen.
-Kan de opgeslagen toegang niet verwijderen. Zet toegang vóór aanmelding uit in FluxDesk.
-%1 is verbonden - FluxDesk
+Kan de opgeslagen toegang niet verwijderen. Zet toegang vóór aanmelding uit in F01Remote.
+%1 is verbonden - F01Remote
 %1 is verbonden
 Toetsenbord en muis
 Alleen bekijken
@@ -556,7 +556,7 @@ Keur de Windows-vraag goed als administrator om %1 beheerderstoegang te geven.
 %1 heeft beheerderstoegang. Beëindig dit in de melding boven aan het scherm.
 Beheerderstoegang is niet toegestaan.
 De Windows-vraag is geannuleerd. Beheerderstoegang staat uit.
-Beheerderstoegang kon niet starten. Laat FluxScreen.exe naast FluxDesk staan.
+Beheerderstoegang kon niet starten. Laat F01RemoteScreen.exe naast F01Remote staan.
 %1 heeft de beheerderstoegang beëindigd.
 Beheerderstoegang is beëindigd omdat het hulpprogramma is gestopt.
 Beheerderstoegang is beëindigd.
@@ -566,7 +566,7 @@ Laat los om naar het bureaublad van deze computer te kopiëren
 Kopiëren naar %1
 %1 accepteert geen bestanden
 Kopiëren naar deze computer
-FluxDesk · Door gedeelde bestanden bladeren
+F01Remote · Door gedeelde bestanden bladeren
 Kies maximaal 96 bestanden. Alleen de namen en groottes worden gedeeld. Sleep een rij naar een sessie om dat bestand te versturen of op te vragen. Trek de lijst in om niet meer te delen.
 Door jou gedeeld
 Door de ander gedeeld
@@ -750,15 +750,15 @@ In een sessie: een bestand versturen of bekijken
 In een sessie: naar een scherm gaan of alles naast elkaar
 In een sessie: hoe de verbinding het doet
 Vrije software die je mag delen onder AGPL 3.0, zonder garantie. Zie LICENSE en NOTICE.
-%1 is een aangepaste versie van FluxDesk.
-© 2026 De FluxDesk-auteurs. %1
+
+© 2026 De F01Remote-auteurs. %1
 Mijn verbinding controleren
 Logbestanden tonen
 Kies minstens één scherm.
 Deze computer is niet met een netwerk verbonden. Maak verbinding met wifi of sluit een kabel aan en probeer het opnieuw.
 Zet besturing, audio, microfoons en alle samenwerkingsfuncties uit voor goedkeuring vooraf.
 Eén bezoek vooraf goedkeuren
-%1 toestaan om %2 gekozen scherm(en) zonder nieuwe vraag te bekijken? Deelnemen met een authenticator kan binnen %3 minuten. Het kijken stopt na maximaal 15 minuten. Houd FluxDesk geopend.
+%1 toestaan om %2 gekozen scherm(en) zonder nieuwe vraag te bekijken? Deelnemen met een authenticator kan binnen %3 minuten. Het kijken stopt na maximaal 15 minuten. Houd F01Remote geopend.
 Kijken vooraf goedgekeurd
 Uitnodiging bezorgd
 Wachten tot %1 via %2 verbindt.
@@ -997,7 +997,7 @@ Verbinding hersteld.
 Niet-ondersteunde schermselectie. Selecteer minder of kleinere schermen.
 Kan geen TLS-identiteit maken. Controleer de OpenSSL-ondersteuning.
 Dit netwerk is niet beschikbaar. Vernieuw de lijst of kies Automatisch.
-Plak een volledige FluxDesk-uitnodiging.
+Plak een volledige F01Remote-uitnodiging.
 Deze lokale uitnodiging vereist hetzelfde netwerk. Vraag om een Automatisch-link om via internet te verbinden.
 Kan geen beveiligde uitnodiging maken.
 Koppel deze computers opnieuw met een nieuwe uitnodiging.
@@ -1010,7 +1010,7 @@ Internetverbindingen staan uit. Zet ze aan in Instellingen of ga naar hetzelfde 
 Kan de verbinding niet starten. Controleer je netwerk en probeer het opnieuw.
 Kan geen extra kijker toelaten.
 De andere kijker is vertrokken voordat de sessie begon.
-Kan deze computer niet bereiken. Controleer of FluxDesk open is en of je nog toegang hebt.
+Kan deze computer niet bereiken. Controleer of F01Remote open is en of je nog toegang hebt.
 Ongeldige internetuitnodiging.
 Ongeldige internetstream.
 Verbinding mislukt.
@@ -1173,7 +1173,7 @@ Inactief
 Controleren…
 Controleren of deze computer bereikbaar is.
 Klaar om te verbinden.
-Geen antwoord. FluxDesk is daar gesloten of al in een sessie, of de computer staat uit.
+Geen antwoord. F01Remote is daar gesloten of al in een sessie, of de computer staat uit.
 Geen toegang
 Deze computer staat dit apparaat niet meer toe. Vraag om een nieuwe code.
 Verbonden
@@ -1192,7 +1192,7 @@ het is geen leesbare PDF (QPdfDocument-fout %1)
 beginnen met afdrukken
 beginnen aan pagina %1 van %2
 het afdrukken voltooien
-FluxDesk · Lokaal afdrukvoorbeeld
+F01Remote · Lokaal afdrukvoorbeeld
 lpadmin is niet uitgevoerd, dus de printer kon niet worden toegevoegd.
 Voor het toevoegen van een printer zijn beheerdersrechten op deze computer nodig.
 Voor het toevoegen van een printer is hier een beheerdersaccount of lidmaatschap van de groep lpadmin nodig.
@@ -1271,7 +1271,7 @@ handleiding koppelen instructies
 Controleren op updates
 update upgrade nieuwe versie release downloaden installeren
 mcp model context protocol claude code codex cursor copilot gemini vs code agent automatisering ai assistent
-%1:%2 probeerde de sessie door te geven aan %3. FluxDesk volgt zulke omleidingen niet, omdat het het certificaat van die computer niet kan vergelijken met het certificaat dat je vertrouwt, en je wachtwoord ernaartoe zou sturen. Verbind rechtstreeks met die computer.
+%1:%2 probeerde de sessie door te geven aan %3. F01Remote volgt zulke omleidingen niet, omdat het het certificaat van die computer niet kan vergelijken met het certificaat dat je vertrouwt, en je wachtwoord ernaartoe zou sturen. Verbind rechtstreeks met die computer.
 een andere computer
 De verbindingsthread kon niet starten.
 FreeRDP heeft de verbindingsinstellingen geweigerd.
@@ -1284,18 +1284,18 @@ Het wachtwoord is verlopen. Wijzig het eerst op de computer zelf.
 Dit account mag niet extern aanmelden. De beheerder van de computer kan het toevoegen aan Gebruikers van extern bureaublad.
 Kan %1 niet vinden.
 Kan %1 niet bereiken. Controleer of Extern bureaublad aanstaat en door de firewall is toegestaan.
-De computer op %1 ging niet akkoord met een beveiligde verbinding via Extern bureaublad. FluxDesk heeft TLS of verificatie op netwerkniveau nodig.
+De computer op %1 ging niet akkoord met een beveiligde verbinding via Extern bureaublad. F01Remote heeft TLS of verificatie op netwerkniveau nodig.
 De versleutelde verbinding met %1 is mislukt.
 De computer heeft de sessie beëindigd. %1
 Extern bureaublad is mislukt. %1
 De computer heeft de sessie beëindigd.
-De computer bood alleen de eigen versleuteling van RDP aan, die FluxDesk niet gebruikt.
+De computer bood alleen de eigen versleuteling van RDP aan, die F01Remote niet gebruikt.
 Verificatie op netwerkniveau
 Kan de verbinding niet voorbereiden.
-De computer heeft een certificaat gestuurd dat FluxDesk niet kan lezen.
-Het certificaat van %1:%2 is veranderd sinds je het vertrouwde, dus FluxDesk heeft niet verbonden. Mogelijk onderschept iemand de verbinding.\n\nVertrouwd: %3\nAangeboden: %4\n\nAls de beheerder van de computer het certificaat heeft vervangen, vergelijk dan de aangeboden vingerafdruk op die computer, kies Certificaat vergeten en verbind opnieuw.
+De computer heeft een certificaat gestuurd dat F01Remote niet kan lezen.
+Het certificaat van %1:%2 is veranderd sinds je het vertrouwde, dus F01Remote heeft niet verbonden. Mogelijk onderschept iemand de verbinding.\n\nVertrouwd: %3\nAangeboden: %4\n\nAls de beheerder van de computer het certificaat heeft vervangen, vergelijk dan de aangeboden vingerafdruk op die computer, kies Certificaat vergeten en verbind opnieuw.
 onleesbare vermelding
-Je hebt het certificaat van de computer niet vertrouwd, dus FluxDesk heeft niet verbonden.
+Je hebt het certificaat van de computer niet vertrouwd, dus F01Remote heeft niet verbonden.
 Extern scherm
 RDP · %1
 Klembord delen
@@ -1319,7 +1319,7 @@ Account
 Optioneel
 Domein
 Controleer het certificaat van de computer
-FluxDesk heeft nog niet eerder met %1:%2 verbonden. Vergelijk de vingerafdruk met die op de computer voordat je doorgaat. In Windows toont certlm.msc de vingerafdruk onder Extern bureaublad, Certificaten. FluxDesk onthoudt dit certificaat en weigert later een ander.
+F01Remote heeft nog niet eerder met %1:%2 verbonden. Vergelijk de vingerafdruk met die op de computer voordat je doorgaat. In Windows toont certlm.msc de vingerafdruk onder Extern bureaublad, Certificaten. F01Remote onthoudt dit certificaat en weigert later een ander.
 SHA-256-vingerafdruk
 Windows-vingerafdruk (SHA-1)
 Verleend aan: %1\nVerleend door: %2\nGeldig van %3 tot %4%5
@@ -1342,16 +1342,16 @@ Kies Toegang vóór aanmelding bijwerken onder Opstarten en aanmelden om dit op 
 Ook vóór aanmelding
 Nog niet goedgekeurd door Windows
 Toegang intrekken
-Kan de toegang niet intrekken. Sluit FluxDesk en controleer je instellingen.
+Kan de toegang niet intrekken. Sluit F01Remote en controleer je instellingen.
 Kan de toegang vóór aanmelding niet intrekken. Zet die uit onder Opstarten en aanmelden.
 SSH voor apparaten met toetsenbord en muis
 Ze kunnen de SSH-server van deze computer bereiken via %1. Die vraagt hier nog steeds om een account.
-FluxDesk afsluiten
+F01Remote afsluiten
 De verbinding is verbroken. Het bezoek gaat vanzelf verder als de host op tijd antwoordt. Kies Niet meer proberen om het te beëindigen.
 De host heeft niet op tijd geantwoord. Vraag om een nieuwe code.
 Dit bezoek is één keer toegestaan. De toegang kon niet worden opgeslagen. Zie Instellingen, Toegang.
 Deze computer kan nog steeds verbinden zonder te vragen, zoals je eerder koos.
-Kan dit niet wijzigen. Sluit FluxDesk om geen verbindingen meer te accepteren.
+Kan dit niet wijzigen. Sluit F01Remote om geen verbindingen meer te accepteren.
 Hij moet het de volgende keer opnieuw vragen. Dit bezoek gaat door tot je het stopt.
 Opgeslagen toegang is niet beschikbaar. Koppel je computers opnieuw.
 Opgeslagen toegang is niet beschikbaar. %1
@@ -1361,7 +1361,7 @@ Dit apparaat heeft opgeslagen toegang.
    ·   Privacymodus
 De schermen zijn veranderd. Toon een nieuwe code voor dit apparaat.
 Document
-FluxDesk-sessie
+F01Remote-sessie
 Er was geen lokale poort vrij voor de printer.
 De map voor afgedrukte documenten kon niet worden gemaakt.
 Afgedrukt document
@@ -1395,14 +1395,14 @@ De andere computer drukt af op “%1”. Documenten worden hier op je standaardp
 De andere computer drukt af op “%1”. Documenten openen hier in een afdrukvoorbeeld.
 Je printers delen
 De andere computer op de printers van deze computer laten afdrukken?
-Daar wordt een printer met de naam “FluxDesk – %1” toegevoegd. Elk document opent hier in een afdrukvoorbeeld voordat er iets wordt afgedrukt, tenzij je afdrukken zonder vragen aanzet. Je kunt altijd stoppen, en de printer verdwijnt als de sessie eindigt.
+Daar wordt een printer met de naam “F01Remote – %1” toegevoegd. Elk document opent hier in een afdrukvoorbeeld voordat er iets wordt afgedrukt, tenzij je afdrukken zonder vragen aanzet. Je kunt altijd stoppen, en de printer verdwijnt als de sessie eindigt.
 Een printer toevoegen
-De andere persoon biedt zijn printers aan. Op deze computer een printer met de naam “FluxDesk – %1” toevoegen?
+De andere persoon biedt zijn printers aan. Op deze computer een printer met de naam “F01Remote – %1” toevoegen?
 Programma's hier kunnen erop afdrukken tot de sessie eindigt of een van jullie stopt. Elk document gaat als PDF naar de andere persoon.
 De andere persoon biedt zijn printers aan. Antwoord in de sessiehulpmiddelen.
 “%1” is overgeslagen omdat andere documenten op het geopende voorbeeld wachtten.
 “%1” opent zodra het geopende voorbeeld is gesloten.
-Kan “%1” niet tonen. FluxDesk drukt niet-versleutelde PDF's af tot 12 pagina's en 20 MiB.
+Kan “%1” niet tonen. F01Remote drukt niet-versleutelde PDF's af tot 12 pagina's en 20 MiB.
 “%1” afgedrukt op %2.
 “%1” is gereed. Kies een printer in het voorbeeld.
 Computer
@@ -1644,13 +1644,13 @@ Voer de naam of het adres van de computer in.
 Voer een poort van 1 tot en met 65535 in.
 Voer de naam van je account daar in.
 Voer elke tussenliggende computer in als user@host of user@host:poort.
-Je OpenSSH-configuratie bereikt deze computer met een ProxyCommand, die FluxDesk niet uitvoert. Kies Bewerken om hem hier op te slaan en voer de tussenliggende computers in onder Via.
+Je OpenSSH-configuratie bereikt deze computer met een ProxyCommand, die F01Remote niet uitvoert. Kies Bewerken om hem hier op te slaan en voer de tussenliggende computers in onder Via.
 Voer elke variabele in als NAME=value.
 Verbind één keer met het bureaublad van %1, met toetsenbord en muis. Daarna werkt SSH zelfstandig.
 Vraag om een nieuwe uitnodiging om deze computers opnieuw te koppelen.
 %1 is alleen bereikbaar in het eigen netwerk. Ga naar dat netwerk.
 Deze computer is niet meer opgeslagen. Vraag om een nieuwe uitnodiging.
-Je OpenSSH-configuratie bereikt %1 onderweg met een ProxyCommand of in een cirkel, wat FluxDesk niet kan volgen.
+Je OpenSSH-configuratie bereikt %1 onderweg met een ProxyCommand of in een cirkel, wat F01Remote niet kan volgen.
 Je werkruimte staat op deze computer alleen eigen verbindingen toe.
 Poort %1
 SOCKS-proxy: %1 hier
@@ -1675,7 +1675,7 @@ Voer in waar de sleutel moet worden bewaard.
 De twee wachtwoordzinnen verschillen.
 Nieuwe SSH-verbinding
 SSH-verbinding bewerken
-FluxDesk gebruikt deze instellingen uit je OpenSSH-configuratie niet: %1.
+F01Remote gebruikt deze instellingen uit je OpenSSH-configuratie niet: %1.
 Voer de tussenliggende computers in plaats daarvan in onder Via.
 server.example.org of 192.168.1.20
 Je gebruikersnaam daar
@@ -1754,7 +1754,7 @@ De shell is beëindigd.
 Het programma is beëindigd met signaal %1.
 Het programma is beëindigd met code %1.
 Het programma is beëindigd.
-%1 · via FluxDesk
+%1 · via F01Remote
 Voorbereiden…
 Deze verbinding kan niet worden geopend
 Controleer de instellingen ervan.
@@ -1790,7 +1790,7 @@ Beide bewaren
 Overslaan
 Voor de rest hetzelfde doen
 Aanmelden met een sleutel
-FluxDesk voegt de openbare helft van je sleutel toe aan je account op %1. Daarna kun je aanmelden zonder wachtwoord.
+F01Remote voegt de openbare helft van je sleutel toe aan je account op %1. Daarna kun je aanmelden zonder wachtwoord.
 Een nieuwe sleutel maken…
 Sleutel toevoegen
 Sleutel toevoegen…
@@ -1800,7 +1800,7 @@ De sleutel is toegevoegd.
  De volgende aanmelding gebruikt hem.
  Wil je hem voortaan gebruiken, sla deze verbinding dan op met het sleutelbestand %1.
 Computer: %1
-%1, via FluxDesk
+%1, via F01Remote
 Account: %1
 Via: %1
 Sleutel van de computer: %1
@@ -1845,15 +1845,15 @@ De poort wordt op de server geopend. Verbindingen ernaartoe komen aan op het adr
 Tunnel openen
 Voer een naam of adres in, zonder URL.
 Uitzetten
-Kan het niet instellen. Gebruik de volledige FluxDesk-map en keur de Windows-vraag goed als administrator.
+Kan het niet instellen. Gebruik de volledige F01Remote-map en keur de Windows-vraag goed als administrator.
 Kan het niet uitzetten. Keur de Windows-vraag goed als administrator.
 Toegang vóór aanmelding staat aan voor: %1. Zo is deze pc na een herstart bereikbaar, op het aanmeldscherm en als hij vergrendeld is. Windows vraagt daar nog steeds om een wachtwoord.
 Je toegestane apparaat
 Alle %1 toegestane apparaten
-Toegang vóór aanmelding gebruikt een andere versie van FluxDesk. Werk die bij zodat ze overeenkomen.
+Toegang vóór aanmelding gebruikt een andere versie van F01Remote. Werk die bij zodat ze overeenkomen.
 Een apparaat dat je hebt toegestaan, hoort nog niet bij toegang vóór aanmelding. Werk die bij zodat elk toegestaan apparaat erbij hoort.
 Toegang vóór aanmelding bijwerken
-Een ander account of een andere editie van FluxDesk op deze pc is ingesteld voor toegang vóór aanmelding. Dat kan er maar één zijn.
+Een ander account of een andere editie van F01Remote op deze pc is ingesteld voor toegang vóór aanmelding. Dat kan er maar één zijn.
 Dit account gebruiken
 De privacymodus is ingesteld. 
 Wil je deze pc bereiken voordat iemand zich aanmeldt, sta dan eerst een apparaat toe. Verbind er één keer vanaf en vink Altijd toestaan aan.
@@ -1964,12 +1964,12 @@ Alleen deze mensen
 Alleen deze mensen (optioneel)
 Besturing met toetsenbord en muis toestaan
 Het teambeleid staat alleen meekijken toe.
-Zolang FluxDesk hier open en aangemeld is, kunnen de mensen die je kiest zonder vragen verbinden. Genoemde mensen moeten ook in een gekozen groep zitten. Een melding noemt wie verbonden is en kan het bezoek beëindigen. Als je dit uitzet, stopt een lopend bezoek meteen.
+Zolang F01Remote hier open en aangemeld is, kunnen de mensen die je kiest zonder vragen verbinden. Genoemde mensen moeten ook in een gekozen groep zitten. Een melding noemt wie verbonden is en kan het bezoek beëindigen. Als je dit uitzet, stopt een lopend bezoek meteen.
 Opslaan
 Geef deze computer een naam en kies maximaal 32 groepen met geldige namen.
 Voor onbeheerde ondersteuning is X11 nodig. De schermkiezer van Wayland vraagt het elke keer aan iemand.
 Opslaan…
-Aan. De werkruimte toont deze computer zolang FluxDesk open en aangemeld is.
+Aan. De werkruimte toont deze computer zolang F01Remote open en aangemeld is.
 Uit. Een lopend bezoek is beëindigd.
 Uit op deze computer. %1
 Computers die je kunt ondersteunen
@@ -2003,7 +2003,7 @@ Direct
 Aanraken verplaatst de aanwijzer. Overschakelen naar direct aanraken
 Aanraken werkt waar je aanraakt. Overschakelen naar trackpad
 Time-out bij de overdracht.
-Dit bestand is te groot voor de versie van FluxDesk op de andere computer. Werk FluxDesk daar bij om bestanden van meer dan 1 GiB te versturen.
+Dit bestand is te groot voor de versie van F01Remote op de andere computer. Werk F01Remote daar bij om bestanden van meer dan 1 GiB te versturen.
 Kies een leesbaar, gewoon bestand met een overdraagbare naam.
 Kan geen tijdelijke privémap maken.
 Niet genoeg vrije ruimte voor %1 (%2).
@@ -2012,7 +2012,7 @@ Kan de bestemming niet openen.
 Kan de map voor ontvangen bestanden niet maken.
 Kies een nieuwe bestemming voor een hervatbare overdracht.
 Kan hier geen deelbestand maken.
-Kies een onvolledig FluxDesk-deelbestand voor dit aanbod.
+Kies een onvolledig F01Remote-deelbestand voor dit aanbod.
 Kan het deelbestand niet voorbereiden.
 Verbinding beëindigd.
 Buiten de groottelimiet voor voorbeelden.
@@ -2194,13 +2194,13 @@ In gebruik op de andere computer
 Gekoppeld
 Apparaten die de andere persoon uitleent, verschijnen hier. Je beslist over elk apparaat. Programma's hier kunnen een gekoppeld apparaat gebruiken tot je het verwijdert of de sessie eindigt.
 Leen een apparaat van deze computer uit aan de andere. Het verlaat deze computer tot je stopt met delen of de sessie eindigt. Toetsenborden, muizen en hubs blijven hier.
-Deze computer heeft geen USB/IP-client die FluxDesk kent. Apparaten kunnen op Linux en Windows worden gekoppeld.
+Deze computer heeft geen USB/IP-client die F01Remote kent. Apparaten kunnen op Linux en Windows worden gekoppeld.
 Nog niets uitgeleend.
 Beslissen…
 Nu koppelen
 De koppelopdracht is hier niet beschikbaar.
 Koppelopdracht
-Deze kopie van FluxDesk kan geen USB-apparaten uitlenen.
+Deze kopie van F01Remote kan geen USB-apparaten uitlenen.
 Apparaten zoeken…
 Blijft op deze computer.
 Programma's hier kunnen het gebruiken tot je het verwijdert of de sessie eindigt.
@@ -2238,7 +2238,7 @@ Limiet van de host
 Prestaties
 Streamstatistieken
 Alle schermen in deze sessie loskoppelen
-FluxDesk  /  Sessie %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Sessie %1  /  %2  ·  %3 × %4  ·  %5
   ·  Invoer naar %1 sessies
   ·  Microfoon aan
 Nieuwe virtuele schermen passen bij uw monitor
@@ -2261,7 +2261,7 @@ Sessie %1  /  %2  ·  %3
 Scherm %1%2   ·   %3   ·   %4 × %5
 Het nieuwe scherm openen op
 Een beeldscherm met ruimte
-Het beeldscherm met de minste FluxDesk-vensters. Open vensters blijven waar ze zijn.
+Het beeldscherm met de minste F01Remote-vensters. Open vensters blijven waar ze zijn.
 %1 vensters
 1 venster
 De host kan Bestanden delen aanzetten bij Delen voordat je verbindt.
@@ -2305,7 +2305,7 @@ Windows-beveiliging op de andere computer openen? Schermdeling kan stoppen tot h
 Windows-beveiliging
 Sommige kleuren blijven zoals ze zijn. De andere computer geeft niet voor elk scherm een kleurprofiel door.
 Privacymodus staat aan. De schermen daar zijn donker en het toetsenbord en de muis daar zijn geblokkeerd.
-De privacymodus is niet gestart. Mensen daar kunnen het scherm zien. Die Mac moet FluxDesk toestaan onder Toegankelijkheid en Schermopname.
+De privacymodus is niet gestart. Mensen daar kunnen het scherm zien. Die Mac moet F01Remote toestaan onder Toegankelijkheid en Schermopname.
 De privacymodus is niet gestart. Mensen daar kunnen het scherm zien. Stel die op die computer opnieuw in onder Instellingen, Opstarten en aanmelden.
 De privacymodus is beëindigd. Mensen daar kunnen het scherm zien.
 De privacymodus staat uit. Mensen daar kunnen het scherm zien.
@@ -2317,7 +2317,7 @@ Niemand kan verbinden tot hij weer wordt aangezet.
 De veilige modus start alleen basisstuurprogramma's. De herstart daarna is weer normaal.
 Een opgeslagen computer opent deze sessie weer als hij terug is.
 Gamepad %1 speelt op de andere computer.
-FluxDesk · Hulpmiddelen van sessie %1
+F01Remote · Hulpmiddelen van sessie %1
 De host staat in deze sessie geen klembord, bestanden of berichten toe.
 Door gedeelde bestanden bladeren
 Dit scherm markeren
@@ -2338,7 +2338,7 @@ De versleutelde VNC-verbinding is mislukt: %1
 VNC-verbinding mislukt: %1
  De update bevatte een %1-rechthoek van %2 × %3 op %4,%5 op een scherm van %6 × %7.
  Aangeboden SHA-256 %1, vertrouwd %2.
-%1 Mogelijk onderschept iemand de verbinding. FluxDesk heeft niet aangemeld.
+%1 Mogelijk onderschept iemand de verbinding. F01Remote heeft niet aangemeld.
 Kan niet versleutelen voor RSA-AES.
 De VNC-server stuurde beschadigde of vervalste versleutelde gegevens.
 De VNC-server bleef gegevens sturen terwijl hij op je antwoord moest wachten.
@@ -2410,12 +2410,12 @@ De VNC-server stuurde een te grote aanwijzer.
 De VNC-server stuurde een update die zijn scherm vele malen overtekent.
 De VNC-server stuurde ongeldige klembordtekst.
 VNC · %1
-Zolang dit aanstaat, gaat nieuw gekopieerde tekst naar het andere klembord. FluxDesk onthoudt je keuze voor deze computer.
+Zolang dit aanstaat, gaat nieuw gekopieerde tekst naar het andere klembord. F01Remote onthoudt je keuze voor deze computer.
 Opgeslagen identiteit vergeten
 Alleen als het certificaat of de sleutel van de computer bewust is vervangen.
 Versleuteld, maar de identiteit van deze computer is niet geverifieerd. Dat voorkomt afluisteren, maar niet iemand die de verbinding kan onderscheppen.
 Niet versleuteld. VNC verstuurt het scherm, toetsaanslagen en klembord zoals ze zijn. Gebruik het alleen binnen een VPN of via een SSH-tunnel naar 127.0.0.1.
-Het certificaat of de sleutel en de versleuteling die FluxDesk voor %1 onthoudt, vergeten?\n\nDoe dit alleen als je weet dat het certificaat of de sleutel van de computer is vervangen. Bij de volgende verbinding wordt je gevraagd de nieuwe vingerafdruk te controleren.
+Het certificaat of de sleutel en de versleuteling die F01Remote voor %1 onthoudt, vergeten?\n\nDoe dit alleen als je weet dat het certificaat of de sleutel van de computer is vervangen. Bij de volgende verbinding wordt je gevraagd de nieuwe vingerafdruk te controleren.
 Vergeten. Open VNC opnieuw om de nieuwe identiteit van de computer te controleren.
  De identiteit van de computer is niet geverifieerd, dus iemand die de verbinding onderschept, kan deze aanmelding ontvangen.
 Deze computer vraagt om een accountnaam en wachtwoord. Er wordt niets opgeslagen.%1
@@ -2425,7 +2425,7 @@ Niet-versleutelde VNC-verbinding
 %1 biedt VNC alleen zonder versleuteling aan. Iedereen op het netwerkpad tussen de twee computers kan meekijken met het scherm en wat je typt, en kan proberen een VNC-wachtwoord te achterhalen uit wat wordt onderschept.\n\nGa alleen door binnen een VPN of een privénetwerk dat je vertrouwt. Wil je de sessie beschermen, zet dan VeNCrypt met TLS aan op die computer, of stuur de VNC-poort door via een SSH-tunnel en verbind in plaats daarvan met 127.0.0.1.
 Verbinden binnen mijn VPN
 Controleer de identiteit van de computer
-Niets op deze computer garandeert dat je %1 hebt bereikt. Vergelijk de vingerafdruk hieronder met die op die computer en ga alleen door als ze overeenkomen. FluxDesk onthoudt die dan voor %2 en weigert een andere.
+Niets op deze computer garandeert dat je %1 hebt bereikt. Vergelijk de vingerafdruk hieronder met die op die computer en ga alleen door als ze overeenkomen. F01Remote onthoudt die dan voor %2 en weigert een andere.
 Geen resultaten. Probeer een andere naam of wis het filter.
 Wanneer
 Verloopt
@@ -2443,11 +2443,11 @@ Video, audio of momentopnamen opslaan
 Systeemaudio
 Microfoons
 Camerahulp
-Uitgecheckt tot %1. Check het weer in als je klaar bent. FluxDesk slaat dit geheim niet op.
+Uitgecheckt tot %1. Check het weer in als je klaar bent. F01Remote slaat dit geheim niet op.
 Geheim
-Gekopieerd. FluxDesk wist het klembord over 30 seconden.
+Gekopieerd. F01Remote wist het klembord over 30 seconden.
 Samenwerken
-Kies wat je bij de volgende keer delen toestaat. Bestanden worden opgeslagen waar je ze neerzet, of in Downloads > FluxDesk. Afbeeldingen moeten worden geaccepteerd. Gekopieerde tekst en afbeeldingen gaan beide kanten op zolang het klembord aan staat.
+Kies wat je bij de volgende keer delen toestaat. Bestanden worden opgeslagen waar je ze neerzet, of in Downloads > F01Remote. Afbeeldingen moeten worden geaccepteerd. Gekopieerde tekst en afbeeldingen gaan beide kanten op zolang het klembord aan staat.
 Camerahulp · ieder start zijn eigen camera
  min
 Geen lokale limiet
@@ -2457,7 +2457,7 @@ Sessieduur
 Time-out bij inactiviteit
 Watermerk
 Inactieve tijd telt vanaf de laatste invoer op afstand of samenwerkingsactie. Alleen meekijken telt als inactief. Teamlimieten en verplichte watermerken gaan voor.
-FluxDesk-werkruimten
+F01Remote-werkruimten
 Persoonlijk gebruiken
 Verbreek alle sessies voordat je van werkruimte wisselt.
  · Afdeling: %1
@@ -2543,8 +2543,8 @@ Goedgekeurd onderhoud vanuit deze werkruimte toestaan
 Alleen diagnose
 Onderhoud
 Onderhoud toestaan
-Beheerders toestaan om op dit apparaat ondertekende onderhoudsscripts uit te voeren, ondertekende softwarepakketten te installeren en ondertekende workflows uit te voeren terwijl FluxDesk draait? Alleen diagnose verzamelt alleen informatie.
-Toegestaan. Dit apparaat controleert elke minuut op goedgekeurde taken terwijl FluxDesk draait.
+Beheerders toestaan om op dit apparaat ondertekende onderhoudsscripts uit te voeren, ondertekende softwarepakketten te installeren en ondertekende workflows uit te voeren terwijl F01Remote draait? Alleen diagnose verzamelt alleen informatie.
+Toegestaan. Dit apparaat controleert elke minuut op goedgekeurde taken terwijl F01Remote draait.
 Niet meer toestaan
 Achtergrondtaken staan uit voor dit apparaat.
 Taakgeschiedenis
@@ -2573,7 +2573,7 @@ Afspraken exporteren
 Agenda (*.ics)
 Opgeslagen in de werkruimte. Zet er geen geheimen in.
 Diagnose
-FluxDesk %1 · %2 · %3 · %4 threads · %5 schermen · %6 GiB vrij op het systeemvolume
+F01Remote %1 · %2 · %3 · %4 threads · %5 schermen · %6 GiB vrij op het systeemvolume
 Zet hier systeemdetails klaar om te controleren. Verstuur met Antwoorden.
 Antwoorden
 Toewijzen en boeking wissen
@@ -2658,7 +2658,7 @@ Rapport uitvoeren
 Geen goedkeuringen in deze periode.
 Seconden worden gemeten tussen de goedkeuring en de laatste geslaagde autorisatiecontrole.
 Auditlogboek laden
-Via FluxDesk
+Via F01Remote
 OpenSSH-configuratie
 Hier opgeslagen
 Beveiligd
@@ -2716,7 +2716,7 @@ Naar prullenbak
 De opnamen zijn gewijzigd. Controleer het opschonen opnieuw.
 %1 naar de prullenbak verplaatst. %2 overgeslagen.
 Kan de index niet bijwerken.
-Terminals, bestanden en tunnels op elke computer met een SSH-server. Opgeslagen FluxDesk-computers hebben geen adres nodig.
+Terminals, bestanden en tunnels op elke computer met een SSH-server. Opgeslagen F01Remote-computers hebben geen adres nodig.
 Adres
 ssh me@server.example.org
 SSH-adres of -opdracht
@@ -2734,12 +2734,12 @@ Bestanden openen
 Bewerken…
 Verwijderen…
 Een sleutel maken…
-Computers zonder FluxDesk
+Computers zonder F01Remote
 Open ze met VNC of Extern bureaublad van Windows, of wek ze via het netwerk.
 MAC-adres
 Host of IP
 Host-ID
-Hier staat nog niets. Computers met FluxDesk hebben deze lijst niet nodig: verbind ermee met een code.
+Hier staat nog niets. Computers met F01Remote hebben deze lijst niet nodig: verbind ermee met een code.
 Zoek op naam, groep of adres
 Computer bewerken
 Geef de computer een naam en zijn adres in het netwerk. Het MAC-adres is alleen nodig om hem te wekken.
@@ -2764,7 +2764,7 @@ Voor Macs met Schermdeling aan, en andere VNC-servers
 Bewerk de computer en sla eerst zijn adres op.
 De VNC-viewer is geopend.
 Extern bureaublad van Windows
-In FluxDesk
+In F01Remote
 De RDP-client is geopend.
 App Extern bureaublad van Windows
 VNC in een andere app
@@ -2779,7 +2779,7 @@ Sla eerst de naam of het adres van de Windows-computer op.
 Windows-aanmelding
 %1 openen in je app Extern bureaublad van Windows?
 Installeer een geschikte client voor Extern bureaublad om bij Windows aan te melden.
-Ondertekende FluxDesk-link…
+Ondertekende F01Remote-link…
 Controleert de link met de host-ID die je hebt opgeslagen
 Wekken
 Bewerk eerst de computer en sla zijn MAC-adres op om hem te wekken.

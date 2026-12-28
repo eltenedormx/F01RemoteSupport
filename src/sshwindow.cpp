@@ -281,7 +281,7 @@ SshWindow::SshWindow(const SshHost &host,QWidget *parent):QWidget(parent,Qt::Win
 }
 bool SshWindow::occupied() const {return QApplication::activeModalWidget() || QApplication::activePopupWidget();}
 bool SshWindow::about(const QJsonObject &q) const {
-    const auto name=what.device.isEmpty()?what.host:what.name.isEmpty()?QString("FluxDesk"):what.name;
+    const auto name=what.device.isEmpty()?what.host:what.name.isEmpty()?QString("F01Remote"):what.name;
     return q["host"].toString()==name && q["port"].toInt()==what.port && q["user"].toString()==what.user;
 }
 void SshWindow::begin() {
@@ -290,7 +290,7 @@ void SshWindow::begin() {
     const bool fresh=!tunnels->count();
     link->close();
     files->setOnline(false);
-    const auto place=what.device.isEmpty()?what.address():tr("%1 · through FluxDesk").arg(what.user);
+    const auto place=what.device.isEmpty()?what.address():tr("%1 · through F01Remote").arg(what.user);
     heading->setText(what.title());setWindowTitle(tr("SSH · %1").arg(what.title()));sub->setToolTip(place);
     card(tr("Connecting to %1").arg(what.title()),tr("Getting ready…"),false);
     light(Light::Busy,place);
@@ -410,7 +410,7 @@ void SshWindow::say(const QString &text,bool problem,bool actions) {
 void SshWindow::state(const QString &state,const QString &text,const QJsonObject &about) {
     online=state=="ready";mute=false;
     files->setOnline(online);
-    const auto place=what.device.isEmpty()?what.address():tr("%1 · through FluxDesk").arg(what.user);
+    const auto place=what.device.isEmpty()?what.address():tr("%1 · through F01Remote").arg(what.user);
     if (state=="connecting") {
         light(Light::Busy,place);
         if (ever) noticeText->setText(text);
@@ -577,7 +577,7 @@ void SshWindow::install() {
     QDialog d(this);d.setWindowTitle(tr("Sign in with a key"));d.setMinimumWidth(440);
     auto *v=new QVBoxLayout(&d);v->setContentsMargins(22,22,22,22);v->setSpacing(12);
     v->addWidget(words(tr("Sign in with a key"),"heading"));
-    v->addWidget(words(tr("FluxDesk adds the public half of your key to your account on %1. After that you can sign in without a password.").arg(what.title())));
+    v->addWidget(words(tr("F01Remote adds the public half of your key to your account on %1. After that you can sign in without a password.").arg(what.title())));
     auto *pick=new QComboBox;pick->setAccessibleName(tr("Key"));
     for (const auto &name:list) pick->addItem("~/.ssh/"+name.chopped(4),folder.filePath(name));
     pick->addItem(tr("Create a new key…"));v->addWidget(pick);
@@ -615,7 +615,7 @@ void SshWindow::install() {
     });
 }
 void SshWindow::details() {
-    QStringList lines{tr("Computer: %1").arg(what.device.isEmpty()?what.address():tr("%1, through FluxDesk").arg(what.title())),tr("Account: %1").arg(what.user)};
+    QStringList lines{tr("Computer: %1").arg(what.device.isEmpty()?what.address():tr("%1, through F01Remote").arg(what.title())),tr("Account: %1").arg(what.user)};
     if (!what.jumps.isEmpty()) lines<<tr("Through: %1").arg(what.jumps);
     if (online) lines<<tr("Key of the computer: %1").arg(facts["hostKey"].toString())<<tr("Key exchange: %1").arg(facts["exchange"].toString())<<tr("Encryption: %1").arg(facts["cipher"].toString());
     else lines<<tr("Not connected");

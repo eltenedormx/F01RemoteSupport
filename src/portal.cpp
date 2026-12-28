@@ -67,7 +67,7 @@ class PortalCapture final : public QObject,public Capture {
     void ask(const QString &method,QVariantList args,QVariantMap options) {
         // Subscribe before the method call. Only the request handle is
         // returned synchronously. The user's decision arrives in Response.
-        const auto token="fluxdesk_"+QUuid::createUuid().toString(QUuid::Id128);
+        const auto token="f01remote_"+QUuid::createUuid().toString(QUuid::Id128);
         options.insert("handle_token",token);
         if (step==Create) options.insert("session_handle_token",token);
         request=desktop+"/request/"+bus.baseService().mid(1).replace('.','_')+"/"+token;
@@ -133,7 +133,7 @@ class PortalCapture final : public QObject,public Capture {
         pw_loop_enter(loop);
         context=pw_context_new(loop,nullptr,0);
         if (context) core=pw_context_connect_fd(context,remote.takeFileDescriptor(),nullptr,0);
-        if (core) stream=pw_stream_new(core,"FluxDesk",nullptr);
+        if (core) stream=pw_stream_new(core,"F01Remote",nullptr);
         if (!stream) {
             const int error=errno;
             qCWarning(lcCapture).noquote()<<QString("PipeWire could not %1 for screen node %2: %3.")

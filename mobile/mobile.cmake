@@ -55,7 +55,7 @@ include_directories(BEFORE "${CMAKE_CURRENT_BINARY_DIR}/brand")
 
 # The transport as a static library. An iOS app may not carry a loose dylib.
 set(FLUX_NET_DIR "${CMAKE_CURRENT_BINARY_DIR}/net" CACHE PATH "Rust target directory")
-set(net_library "${FLUX_NET_DIR}/${FLUX_RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}fluxnet${CMAKE_STATIC_LIBRARY_SUFFIX}")
+set(net_library "${FLUX_NET_DIR}/${FLUX_RUST_TARGET}/release/${CMAKE_STATIC_LIBRARY_PREFIX}F01RemoteNet${CMAKE_STATIC_LIBRARY_SUFFIX}")
 set(net_env)
 if(IOS)
   # Xcode exports the phone's SDK, which Cargo's build scripts for this Mac cannot use.

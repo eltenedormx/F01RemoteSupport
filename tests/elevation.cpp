@@ -77,7 +77,7 @@ void records() {
         pen(S::inRange|S::penUpdate,10,20),pen(S::inRange|S::inContact|S::penDown,-5,7,1024,359,90,-90,S::barrel|S::inverted|S::eraser),
         pen(S::inRange|S::inContact|S::penUpdate,S::maxPixels,-S::maxPixels,512,0,-90,90),pen(S::inRange|S::penUp,1,1),
         pen(S::penUpdate,1,1)};
-    for (const auto &r:good) check(S::valid(r) && readable(r),"a record FluxDesk sends was refused");
+    for (const auto &r:good) check(S::valid(r) && readable(r),"a record F01Remote sends was refused");
     // Little-endian, and the unused byte stays zero.
     uint8_t bytes[S::recordBytes];
     S::write(pen(S::inRange|S::inContact|S::penDown,-2,0x01020304,1024,359,-90,90,S::eraser),bytes);
@@ -105,10 +105,10 @@ void records() {
     };
     for (const auto &[r,why]:bad) {
         if (S::valid(r)) qWarning()<<why;
-        check(!S::valid(r),"a record FluxDesk never sends was accepted");
+        check(!S::valid(r),"a record F01Remote never sends was accepted");
         S::Record back;
         S::write(r,bytes);
-        check(!S::read(bytes,back),"a record FluxDesk never sends was read");
+        check(!S::read(bytes,back),"a record F01Remote never sends was read");
     }
     // Fields a type does not use stay zero.
     auto stray=key(0x41,0,0);stray.x=1;check(!S::valid(stray),"a key with a position was accepted");
@@ -173,7 +173,7 @@ void records() {
     let.clear();
     pressed.release([&](const S::Record &r){let.append(r);});
     check(let.isEmpty(),"the helper lets go of something twice");
-    qInfo()<<"Input records: every kind FluxDesk sends, exact bytes, malformed fields, sizes, random bytes and releases passed";
+    qInfo()<<"Input records: every kind F01Remote sends, exact bytes, malformed fields, sizes, random bytes and releases passed";
 }
 
 void wire() {
@@ -607,7 +607,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("ElevationTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("ElevationTest");
     app.setQuitOnLastWindowClosed(false);
     QSslSocket::setActiveBackend("openssl");
     const bool quic=app.arguments().contains("--quic");

@@ -201,7 +201,7 @@ class Desktop final : public Capture, public DeepSwitch {
     // come later. It goes dark only once every capture has them out.
     void follow(CGDirectDisplayID identifier,quint64 version) {
         hiding->applied=version;
-        auto filters=dispatch_queue_create("fluxdesk.hidden",DISPATCH_QUEUE_SERIAL);
+        auto filters=dispatch_queue_create("f01remote.hidden",DISPATCH_QUEUE_SERIAL);
         std::weak_ptr<HiddenWindows::Capture> weak=hiding;
         SCStream *target=stream;
         hiding->refresh=[filters,weak,target,identifier]{
@@ -288,7 +288,7 @@ class Desktop final : public Capture, public DeepSwitch {
             config.excludesCurrentProcessAudio=YES;
             output=[FluxOutput new]; output->box=box;
             stream=[[SCStream alloc] initWithFilter:filter configuration:config delegate:output];
-            queue=dispatch_queue_create("fluxdesk.frame",DISPATCH_QUEUE_SERIAL);
+            queue=dispatch_queue_create("f01remote.frame",DISPATCH_QUEUE_SERIAL);
             SCStream *running=stream;
             hdr=std::make_unique<MacDeep>(config,[running,identifier](SCStreamConfiguration *next,std::function<void(bool)> done){
                 [running updateConfiguration:next completionHandler:^(NSError *error){
@@ -687,7 +687,7 @@ QString layout() {
         const auto r=CGDisplayBounds(id);
         QStringList traits;
         if (placeholder(id)) traits<<"placeholder";
-        else if (CGDisplayVendorNumber(id)==0x4644) traits<<"FluxDesk";
+        else if (CGDisplayVendorNumber(id)==0x4644) traits<<"F01Remote";
         if (!CGDisplayIsActive(id)) traits<<"inactive";
         if (CGDisplayIsAsleep(id)) traits<<"asleep";
         if (CGDisplayIsMain(id)) traits<<"main";
@@ -714,7 +714,7 @@ std::shared_ptr<void> takePlaceholder(const CancelScreen &cancelled,QString &err
     const auto shown=displays().value(0); // Also gives the placeholder its lasting id.
     if (shown.pixels!=shown.bounds.size() || !shown.bounds.isValid()) {
         qCWarning(lcCapture).noquote()<<QString("The placeholder display %1 of this Mac is %2x%3 pixels for %4x%5 points. "
-            "FluxDesk can stand in only for one with a pixel per point.").arg(old).arg(shown.pixels.width()).arg(shown.pixels.height())
+            "F01Remote can stand in only for one with a pixel per point.").arg(old).arg(shown.pixels.width()).arg(shown.pixels.height())
             .arg(shown.bounds.width()).arg(shown.bounds.height());
         error="Connect a monitor or a display adapter to this Mac to add virtual screens.";
         return {};
@@ -731,7 +731,7 @@ std::shared_ptr<void> takePlaceholder(const CancelScreen &cancelled,QString &err
     qCInfo(lcCapture).noquote()<<QString("This Mac has no monitor. macOS removes its placeholder display %1 when another display comes, "
         "so a display of %2x%3 at %4 Hz takes its place first.").arg(old).arg(shown.pixels.width()).arg(shown.pixels.height()).arg(hz);
     auto standIn=std::make_shared<StandIn>();
-    standIn->monitor=virtualDisplay(@"FluxDesk Display",shown.pixels,millimeters,2,0x464C5853,hz,error);
+    standIn->monitor=virtualDisplay(@"F01Remote Display",shown.pixels,millimeters,2,0x464C5853,hz,error);
     if (!standIn->monitor) return {};
     standIn->id=standIn->monitor.displayID;
     const auto id=standIn->id;
@@ -833,7 +833,7 @@ VirtualScreen createVirtualScreen(const CancelScreen &cancelled) {
             CGSize millimeters{};
             for (const QSize size:virtualSizes()) {
                 wanted=size;millimeters=CGSizeMake(wanted.width()*25.4/96,wanted.height()*25.4/96);
-                lease->monitor=virtualDisplay(@"FluxDesk Virtual Screen",wanted,millimeters,1,serial,virtualHz,error);
+                lease->monitor=virtualDisplay(@"F01Remote Virtual Screen",wanted,millimeters,1,serial,virtualHz,error);
                 if (lease->monitor) break;
             }
             if (!lease->monitor) return VirtualScreen::failed(error);
@@ -853,7 +853,7 @@ VirtualScreen createVirtualScreen(const CancelScreen &cancelled) {
                         return VirtualScreen::failed("macOS could not add a virtual screen of its own. Remove the virtual screens and try again.");
                     }
                     taken.push_back(lease->monitor);
-                    lease->monitor=virtualDisplay(@"FluxDesk Virtual Screen",wanted,millimeters,1,freeSerial(),virtualHz,error);
+                    lease->monitor=virtualDisplay(@"F01Remote Virtual Screen",wanted,millimeters,1,freeSerial(),virtualHz,error);
                     if (!lease->monitor) return VirtualScreen::failed(error);
                 }
                 if (cancelled->load()) return {};
@@ -918,7 +918,7 @@ bool requestPermissions(bool control,QString &why) {
     static std::atomic<bool> noRecording{false},noAccessibility{false};
     if (!CGPreflightScreenCaptureAccess() && !CGRequestScreenCaptureAccess()) {
         if (!noRecording.exchange(true)) qCWarning(lcCapture)<<"Screen Recording permission is missing, so this Mac cannot be shared.";
-        why="Allow FluxDesk in Privacy & Security → Screen Recording, then reopen the app.";return false;
+        why="Allow F01Remote in Privacy & Security → Screen Recording, then reopen the app.";return false;
     }
     if (control && !AXIsProcessTrusted()) {
         if (!noAccessibility.exchange(true)) qCWarning(lcInput)<<"Accessibility permission is missing, so remote input is off.";

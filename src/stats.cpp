@@ -168,7 +168,7 @@ void Stats::report() {
     if (service.debug) body["debug"]=true;
     QNetworkRequest request(service.url);
     request.setHeader(QNetworkRequest::ContentTypeHeader,"application/json");
-    request.setHeader(QNetworkRequest::UserAgentHeader,"FluxDesk");
+    request.setHeader(QNetworkRequest::UserAgentHeader,"F01Remote");
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,QNetworkRequest::ManualRedirectPolicy);
     request.setAttribute(QNetworkRequest::CookieLoadControlAttribute,QNetworkRequest::Manual);
     request.setAttribute(QNetworkRequest::CookieSaveControlAttribute,QNetworkRequest::Manual);

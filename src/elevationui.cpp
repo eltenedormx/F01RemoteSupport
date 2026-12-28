@@ -142,7 +142,7 @@ void Home::watchElevation() {
         dismiss(elevationNotice,l);
         alert->setText(answer==W::Declined?tr("Administrator access was not allowed."):
             answer==W::Cancelled?tr("The Windows prompt was cancelled. Administrator access is off."):
-            answer==W::Failed?tr("Administrator access could not start. Keep FluxScreen.exe beside FluxDesk."):
+            answer==W::Failed?tr("Administrator access could not start. Keep F01RemoteScreen.exe beside F01Remote."):
             answer==W::Released?tr("%1 ended administrator access.").arg(viewerName(true)):
             answer==W::Lost?tr("Administrator access ended because its helper stopped."):
             tr("Administrator access has ended."));

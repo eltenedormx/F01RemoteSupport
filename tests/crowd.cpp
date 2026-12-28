@@ -91,7 +91,7 @@ std::map<QString,double> spent() {
         std::lock_guard lock(rolesGuard);
         if (const auto known=roles.find(id);known!=roles.end()) return known->second;
         if (name.startsWith("Display ") || name.startsWith("Virtual ")) return QString("viewer: decode");
-        if (name.startsWith("FluxDesk QUIC")) return QString("network");
+        if (name.startsWith("F01Remote QUIC")) return QString("network");
         return name.isEmpty()?QString("helpers"):name;
     };
 #ifdef Q_OS_MACOS
@@ -143,7 +143,7 @@ int number(const char *name,int usual) {bool ok=false;const int v=qEnvironmentVa
 int main(int argc,char **argv) {
     // Three monitors, so that the windows open as they would in life.
     if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) qputenv("QT_QPA_PLATFORM","offscreen");
-    QCoreApplication::setOrganizationName("FluxDesk test");QCoreApplication::setApplicationName("Crowd");
+    QCoreApplication::setOrganizationName("F01Remote test");QCoreApplication::setApplicationName("Crowd");
     QApplication app(argc,argv);
     playing("viewer: interface");
     const QString label=argc>1?argv[1]:"",root=argc>2?QString::fromLocal8Bit(argv[2]):".";

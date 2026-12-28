@@ -37,7 +37,7 @@ struct Server {
         return std::nullopt;
     }
     bool ours() const {
-        for (const auto &[index,line]:modules) if (line.contains("fluxdesk_mic ") || line.contains("fluxdesk_mic_feed ")) return true;
+        for (const auto &[index,line]:modules) if (line.contains("f01remote_mic ") || line.contains("f01remote_mic_feed ")) return true;
         return false;
     }
 };
@@ -58,8 +58,8 @@ struct Speaker final : Audio {
 
 int main(int argc,char **argv) {
     QCoreApplication app(argc,argv);
-    QCoreApplication::setOrganizationName("FluxDesk Tests");
-    QCoreApplication::setApplicationName("FluxDesk");
+    QCoreApplication::setOrganizationName("F01Remote Tests");
+    QCoreApplication::setApplicationName("F01Remote");
     // Settings go to a folder that disappears with the test.
     QTemporaryDir settings;
     QSettings::setDefaultFormat(QSettings::IniFormat);
@@ -74,10 +74,10 @@ int main(int argc,char **argv) {
     Microphones::setEchoCancellation(true);
 
     // Nothing runs at start unless an earlier run may have left a source.
-    server.modules={{12,"module-null-sink\tsink_name=fluxdesk_mic_feed rate=48000 channels=1"},
-                    {13,"module-remap-source\tmaster=fluxdesk_mic_feed.monitor source_name=fluxdesk_mic"},
-                    {20,"module-null-sink\tsink_name=fluxdesk_mic_feed_other"},
-                    {21,"module-remap-source\tsource_name=fluxdesk_mic_other"}};
+    server.modules={{12,"module-null-sink\tsink_name=f01remote_mic_feed rate=48000 channels=1"},
+                    {13,"module-remap-source\tmaster=f01remote_mic_feed.monitor source_name=f01remote_mic"},
+                    {20,"module-null-sink\tsink_name=f01remote_mic_feed_other"},
+                    {21,"module-remap-source\tsource_name=f01remote_mic_other"}};
     VirtualMicrophone::cleanUp();
     expect(server.log.isEmpty(),"pactl ran at start without a reason");
     QSettings().setValue("virtualMicrophoneLoaded",true);
@@ -90,11 +90,11 @@ int main(int argc,char **argv) {
     server.log.clear();
     QString why;
     auto first=VirtualMicrophone::acquire(&why);
-    expect(first && first->device()=="pulse:fluxdesk_mic_feed","No virtual microphone or wrong device");
+    expect(first && first->device()=="pulse:f01remote_mic_feed","No virtual microphone or wrong device");
     expect(server.log==QStringList{
         "list short modules",
-        "load-module module-null-sink sink_name=fluxdesk_mic_feed rate=48000 channels=1 sink_properties=\"device.description='FluxDesk microphone feed'\"",
-        "load-module module-remap-source master=fluxdesk_mic_feed.monitor source_name=fluxdesk_mic source_properties=\"device.description='FluxDesk microphone'\""},
+        "load-module module-null-sink sink_name=f01remote_mic_feed rate=48000 channels=1 sink_properties=\"device.description='F01Remote microphone feed'\"",
+        "load-module module-remap-source master=f01remote_mic_feed.monitor source_name=f01remote_mic source_properties=\"device.description='F01Remote microphone'\""},
         "Unexpected pactl commands");
     expect(QSettings().value("virtualMicrophoneLoaded").toBool(),"A loaded source is not remembered for crashes");
     auto second=VirtualMicrophone::acquire();
@@ -107,7 +107,7 @@ int main(int argc,char **argv) {
 
     // A failure leaves nothing behind and says why.
     server.log.clear();server.refuse=true;
-    expect(!VirtualMicrophone::acquire(&why) && why.contains("Could not create the FluxDesk microphone"),"A failure was not reported");
+    expect(!VirtualMicrophone::acquire(&why) && why.contains("Could not create the F01Remote microphone"),"A failure was not reported");
     expect(!server.ours() && server.log.last()=="unload-module 33","A failure left the sink behind");
     server.refuse=false;
 
@@ -120,7 +120,7 @@ int main(int argc,char **argv) {
         QStringList warnings;
         QObject::connect(&host,&Microphones::warning,[&warnings](QString text){warnings+=text;});
         expect(host.control(QByteArray::fromHex("0000000101")),"The viewer's microphone was refused");
-        expect(warnings.isEmpty() && server.log.size()==4 && server.log[3]=="speaker on pulse:fluxdesk_mic_feed",
+        expect(warnings.isEmpty() && server.log.size()==4 && server.log[3]=="speaker on pulse:f01remote_mic_feed",
                "The viewer's microphone does not play into the virtual microphone");
         QByteArray packet=QByteArray::fromHex("00000001")+QByteArray(960,'\1');
         expect(host.receive(packet),"The viewer's microphone was not played");
@@ -135,7 +135,7 @@ int main(int argc,char **argv) {
         QStringList warnings;
         QObject::connect(&host,&Microphones::warning,[&warnings](QString text){warnings+=text;});
         host.control(QByteArray::fromHex("0000000101"));
-        expect(warnings.size()==1 && warnings[0].contains("FluxDesk microphone") && !server.log.join('\n').contains("speaker"),
+        expect(warnings.size()==1 && warnings[0].contains("F01Remote microphone") && !server.log.join('\n').contains("speaker"),
                "A failed virtual microphone was not reported");
     }
     server.refuse=false;
@@ -163,14 +163,14 @@ int main(int argc,char **argv) {
     }
 
     // Another edition keeps names of its own.
-    QCoreApplication::setApplicationName("FluxDesk Lite");
+    QCoreApplication::setApplicationName("F01Remote Lite");
     server.log.clear();
     auto lite=VirtualMicrophone::acquire();
-    expect(lite && lite->device()=="pulse:fluxdesk_lite_mic_feed" && server.log.size()==3 &&
-           server.log[2].contains("source_name=fluxdesk_lite_mic ") && server.log[2].contains("'FluxDesk Lite microphone'"),
+    expect(lite && lite->device()=="pulse:f01remote_lite_mic_feed" && server.log.size()==3 &&
+           server.log[2].contains("source_name=f01remote_lite_mic ") && server.log[2].contains("'F01Remote Lite microphone'"),
            "The Lite edition shares names with the full one");
     lite.reset();
-    QCoreApplication::setApplicationName("FluxDesk");
+    QCoreApplication::setApplicationName("F01Remote");
 
     // Virtual cables on Windows and macOS: the side other programs record from.
     expect(VirtualMicrophone::cableInput("CABLE Input (VB-Audio Virtual Cable)")==QString("CABLE Output (VB-Audio Virtual Cable)") &&

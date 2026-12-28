@@ -7,7 +7,7 @@ Presse-papiers
 Partager le presse-papiers
 Fichiers
 Envoyer des fichiers
-Les fichiers de l’autre ordinateur vont dans Téléchargements > FluxDesk
+Les fichiers de l’autre ordinateur vont dans Téléchargements > F01Remote
 Arrêter
 Messages
 Copié
@@ -186,11 +186,11 @@ La version, votre système et le type de processeur, les jours où vous l’util
 À propos de %1
 À propos
 Version %1
-© 2026 Les auteurs de FluxDesk. Logiciel libre que vous pouvez partager sous AGPL 3.0, sans garantie.
+© 2026 Les auteurs de F01Remote. Logiciel libre que vous pouvez partager sous AGPL 3.0, sans garantie.
 Projet
 Site web
 Code source
-Licence de FluxDesk
+Licence de F01Remote
 Mentions
 Composants
 Bibliothèques réseau
@@ -282,7 +282,7 @@ Le fichier de l’invité n’est pas arrivé intact.
 Impossible d’écrire le fichier de l’invité.
 Le fichier de l’invité ne correspond pas à sa somme de contrôle.
 Impossible d’enregistrer le fichier de l’invité.
-FluxDesk · Invité par navigateur
+F01Remote · Invité par navigateur
 Partager un écran
 Un invité externe peut voir cet écran après approbation. Aucun compte requis. Le lien expire dans cinq minutes. La session dure jusqu’à 30 minutes.
 Une fois approuvé, et seulement tant que la case est cochée, l’invité peut aussi :
@@ -372,7 +372,7 @@ Trop peu de détails à suivre à cet endroit. Placez le repère sur un bord ou 
 Un repère a perdu son objet et est masqué. Il revient si l’objet réapparaît. Sinon, placez-le à nouveau.
 Un repère n’est pas parvenu à l’autre caméra. Placez-le à nouveau.
 Un code comporte %1 chiffres. Celui-ci en a %2.
-FluxDesk · Outils de session
+F01Remote · Outils de session
 Disponible uniquement pendant cette connexion.
 Révoquer les outils de session
 Enregistrer le fichier…
@@ -421,10 +421,10 @@ Impossible d’envoyer %1. %2
 Fichier en attente. Fermez la boîte de dialogue ouverte, puis choisissez Enregistrer le fichier dans cette session.
 Enregistrer le fichier entrant (%1)
 Plus d’options
-Conserver un fichier .fluxpart en cas de déconnexion
+Conserver un fichier .f01part en cas de déconnexion
 Reprendre un fichier partiel…
 Sélectionnez un fichier partiel
-Fichier partiel FluxDesk (*.fluxpart)
+Fichier partiel F01Remote (*.f01part)
 Reprendre à partir de %1
 Aperçu avant impression
 Existe déjà
@@ -433,7 +433,7 @@ Remplacer
 Choisissez un dossier pour %1 éléments (%2)
 Déposez des fichiers ou dossiers ici ou sur une fenêtre de session. Utilisez Parcourir pour faire glisser des fichiers partagés entre sessions.
 Déposez des fichiers sur le bureau distant ou un dossier ouvert pour les y enregistrer. Les autres fichiers sont enregistrés dans %1.
-Téléchargements > FluxDesk
+Téléchargements > F01Remote
 Demander où enregistrer chaque fichier
 Ouvre une fenêtre d’enregistrement sur cet ordinateur pour chaque fichier entrant. Comprend l’aperçu avant impression et la reprise des fichiers partiels.
 Aucun transfert en cours.
@@ -464,7 +464,7 @@ Impossible de préparer %1 pour l’autre ordinateur.
 Enregistrement dans %1 sur l’autre ordinateur.
 Transférer le fichier partagé
 Recevoir %1 (%2) de %3 et l’envoyer à %4 ?
-FluxDesk vérifie une copie temporaire privée avant de la proposer au destinataire.
+F01Remote vérifie une copie temporaire privée avant de la proposer au destinataire.
 Tableau blanc
 Dessinez ici en bleu. La personne connectée peut aussi annoter les écrans que vous partagez.
 Dessinez ici en bleu. Pour annoter en direct, utilisez Sessions → Annoter cet écran.
@@ -513,8 +513,8 @@ Arrêter le partage
 Révoquer l’accès au clavier et à la souris pour le reste de cette session.
 Cet appareil aura besoin d’un nouveau code après cette session.
 Cet appareil nécessitera une approbation la prochaine fois. Arrêtez le partage pour terminer cette session.
-Impossible de supprimer l’accès enregistré. Désactivez l’accès avant ouverture de session dans FluxDesk.
-%1 a rejoint la session - FluxDesk
+Impossible de supprimer l’accès enregistré. Désactivez l’accès avant ouverture de session dans F01Remote.
+%1 a rejoint la session - F01Remote
 %1 a rejoint la session
 Clavier et souris
 Affichage seul
@@ -556,7 +556,7 @@ Approuvez l’invite Windows en tant qu’administrateur pour donner à %1 l’a
 %1 dispose de l’accès administrateur. Mettez-y fin dans l’avis en haut de l’écran.
 L’accès administrateur n’a pas été autorisé.
 L’invite Windows a été annulée. L’accès administrateur est désactivé.
-L’accès administrateur n’a pas pu démarrer. Gardez FluxScreen.exe à côté de FluxDesk.
+L’accès administrateur n’a pas pu démarrer. Gardez F01RemoteScreen.exe à côté de F01Remote.
 %1 a mis fin à l’accès administrateur.
 L’accès administrateur a pris fin parce que son assistant s’est arrêté.
 L’accès administrateur a pris fin.
@@ -566,7 +566,7 @@ Relâchez pour copier sur le bureau de cet ordinateur
 Copier sur %1
 %1 n’accepte pas de fichiers
 Copier sur cet ordinateur
-FluxDesk · Parcourir les fichiers partagés
+F01Remote · Parcourir les fichiers partagés
 Choisissez jusqu’à 96 fichiers. Seuls leurs noms et leurs tailles sont partagés. Faites glisser une ligne sur une session pour envoyer ou demander ce fichier. Retirez la liste pour ne plus la partager.
 Partagés par vous
 Partagés par l’autre personne
@@ -750,15 +750,15 @@ En session : envoyer ou consulter un fichier
 En session : aller à un écran, ou tous les disposer en mosaïque
 En session : état de la connexion
 Logiciel libre que vous pouvez partager sous AGPL 3.0, sans garantie. Voir LICENSE et NOTICE.
-%1 est une version modifiée de FluxDesk.
-© 2026 Les auteurs de FluxDesk. %1
+
+© 2026 Les auteurs de F01Remote. %1
 Vérifier ma connexion
 Afficher les fichiers journaux
 Choisissez au moins un écran.
 Cet ordinateur n’est sur aucun réseau. Connectez-vous au Wi-Fi ou branchez un câble, puis réessayez.
 Désactivez le contrôle, l’audio, les microphones et tous les outils de collaboration pour l’approbation préalable.
 Préapprouver une session
-Autoriser %1 à voir %2 écran(s) sélectionné(s) sans autre demande ? Le délai pour rejoindre avec un code d’authentification est de %3 minutes. L’affichage se termine après 15 minutes au maximum. Gardez FluxDesk ouvert.
+Autoriser %1 à voir %2 écran(s) sélectionné(s) sans autre demande ? Le délai pour rejoindre avec un code d’authentification est de %3 minutes. L’affichage se termine après 15 minutes au maximum. Gardez F01Remote ouvert.
 Affichage préapprouvé
 Invitation remise
 En attente de la connexion de %1 via %2.
@@ -997,7 +997,7 @@ Connexion rétablie.
 Sélection d’écrans non prise en charge. Sélectionnez des écrans moins nombreux ou plus petits.
 Impossible de créer une identité TLS. Vérifiez la prise en charge d’OpenSSL.
 Ce réseau est indisponible. Actualisez la liste ou choisissez Automatique.
-Collez une invitation FluxDesk complète.
+Collez une invitation F01Remote complète.
 Cette invitation locale exige le même réseau. Demandez un lien Automatique pour vous connecter via Internet.
 Impossible de créer une invitation sécurisée.
 Associez de nouveau ces ordinateurs avec une nouvelle invitation.
@@ -1010,7 +1010,7 @@ Les connexions Internet sont désactivées. Activez-les dans les Réglages ou re
 Impossible de démarrer la connexion. Vérifiez votre réseau et réessayez.
 Impossible d’admettre une autre personne.
 L’autre personne est partie avant le début de la session.
-Impossible de joindre cet ordinateur. Vérifiez que FluxDesk est ouvert et que vous avez toujours accès.
+Impossible de joindre cet ordinateur. Vérifiez que F01Remote est ouvert et que vous avez toujours accès.
 Invitation Internet non valide.
 Flux Internet non valide.
 Échec de la connexion.
@@ -1173,7 +1173,7 @@ Inactif
 Vérification…
 Vérification de l’accessibilité de cet ordinateur.
 Prêt à se connecter.
-Pas de réponse. FluxDesk est fermé ou déjà en session là-bas, ou l’ordinateur est éteint.
+Pas de réponse. F01Remote est fermé ou déjà en session là-bas, ou l’ordinateur est éteint.
 Aucun accès
 Cet ordinateur n’autorise plus cet appareil. Demandez un nouveau code.
 Connecté
@@ -1192,7 +1192,7 @@ ce n’est pas un PDF lisible (erreur QPdfDocument %1)
 démarrer l’impression
 démarrer la page %1 sur %2
 terminer l’impression
-FluxDesk · Aperçu avant impression locale
+F01Remote · Aperçu avant impression locale
 lpadmin ne s’est pas exécuté, l’imprimante n’a donc pas pu être ajoutée.
 L’ajout d’une imprimante nécessite des droits d’administrateur sur cet ordinateur.
 L’ajout d’une imprimante nécessite ici un compte administrateur ou l’appartenance au groupe lpadmin.
@@ -1271,7 +1271,7 @@ guide association instructions
 Rechercher des mises à jour
 mise à jour mettre à niveau nouvelle version publication télécharger installer
 mcp model context protocol claude code codex cursor copilot gemini vs code agent automatisation ia assistant
-%1:%2 a tenté de transférer la session à %3. FluxDesk ne suit pas ce type de redirection, car il ne peut pas comparer le certificat de cet ordinateur à celui que vous avez approuvé et lui enverrait votre mot de passe. Connectez-vous directement à cet ordinateur.
+%1:%2 a tenté de transférer la session à %3. F01Remote ne suit pas ce type de redirection, car il ne peut pas comparer le certificat de cet ordinateur à celui que vous avez approuvé et lui enverrait votre mot de passe. Connectez-vous directement à cet ordinateur.
 un autre ordinateur
 Le fil de connexion n’a pas pu démarrer.
 FreeRDP a refusé les paramètres de connexion.
@@ -1284,18 +1284,18 @@ Le mot de passe a expiré. Changez-le d’abord sur l’ordinateur.
 Ce compte n’a pas le droit de se connecter à distance. L’administrateur de l’ordinateur peut l’ajouter aux utilisateurs du Bureau à distance.
 %1 est introuvable.
 Impossible de joindre %1. Vérifiez que le Bureau à distance est activé et autorisé par le pare-feu.
-L’ordinateur à l’adresse %1 n’a pas accepté une connexion Bureau à distance sécurisée. FluxDesk nécessite TLS ou l’authentification au niveau du réseau.
+L’ordinateur à l’adresse %1 n’a pas accepté une connexion Bureau à distance sécurisée. F01Remote nécessite TLS ou l’authentification au niveau du réseau.
 La connexion chiffrée à %1 a échoué.
 L’ordinateur a mis fin à la session. %1
 Échec du Bureau à distance. %1
 L’ordinateur a mis fin à la session.
-L’ordinateur n’a proposé que le chiffrement propre à RDP, que FluxDesk n’utilise pas.
+L’ordinateur n’a proposé que le chiffrement propre à RDP, que F01Remote n’utilise pas.
 Authentification au niveau du réseau
 Impossible de préparer la connexion.
-L’ordinateur a envoyé un certificat que FluxDesk ne peut pas lire.
-Le certificat de %1:%2 a changé depuis que vous l’avez approuvé, FluxDesk ne s’est donc pas connecté. Quelqu’un intercepte peut-être la connexion.\n\nApprouvé : %3\nProposé : %4\n\nSi l’administrateur de l’ordinateur a remplacé le certificat, comparez l’empreinte proposée sur l’ordinateur, puis choisissez Oublier le certificat et reconnectez-vous.
+L’ordinateur a envoyé un certificat que F01Remote ne peut pas lire.
+Le certificat de %1:%2 a changé depuis que vous l’avez approuvé, F01Remote ne s’est donc pas connecté. Quelqu’un intercepte peut-être la connexion.\n\nApprouvé : %3\nProposé : %4\n\nSi l’administrateur de l’ordinateur a remplacé le certificat, comparez l’empreinte proposée sur l’ordinateur, puis choisissez Oublier le certificat et reconnectez-vous.
 entrée illisible
-Vous n’avez pas approuvé le certificat de l’ordinateur, FluxDesk ne s’est donc pas connecté.
+Vous n’avez pas approuvé le certificat de l’ordinateur, F01Remote ne s’est donc pas connecté.
 Écran distant
 RDP · %1
 Partager le presse-papiers
@@ -1319,7 +1319,7 @@ Compte
 Facultatif
 Domaine
 Vérifiez le certificat de l’ordinateur
-FluxDesk ne s’est encore jamais connecté à %1:%2. Comparez l’empreinte avec celle qu’affiche l’ordinateur avant de continuer. Sous Windows, certlm.msc indique l’empreinte sous Bureau à distance, Certificats. FluxDesk mémorise ce certificat et en refusera un différent par la suite.
+F01Remote ne s’est encore jamais connecté à %1:%2. Comparez l’empreinte avec celle qu’affiche l’ordinateur avant de continuer. Sous Windows, certlm.msc indique l’empreinte sous Bureau à distance, Certificats. F01Remote mémorise ce certificat et en refusera un différent par la suite.
 Empreinte SHA-256
 Empreinte Windows (SHA-1)
 Délivré à : %1\nDélivré par : %2\nValide du %3 au %4%5
@@ -1342,16 +1342,16 @@ Choisissez Mettre à jour l’accès avant ouverture de session sous Démarrage 
 Aussi avant l’ouverture de session
 Pas encore approuvé par Windows
 Retirer l’accès
-Impossible de retirer l’accès. Fermez FluxDesk et vérifiez vos réglages.
+Impossible de retirer l’accès. Fermez F01Remote et vérifiez vos réglages.
 Impossible de retirer l’accès avant ouverture de session. Désactivez-le sous Démarrage et ouverture de session.
 SSH pour les appareils avec clavier et souris
 Ils peuvent atteindre le serveur SSH de cet ordinateur via %1. Il demande quand même un compte d’ici.
-Quitter FluxDesk
+Quitter F01Remote
 La connexion a été perdue. La session reprend automatiquement si l’hôte répond à temps. Choisissez Arrêter d’essayer pour y mettre fin.
 L’hôte n’a pas répondu à temps. Demandez un nouveau code.
 Cette session est autorisée une seule fois. Son accès n’a pas pu être enregistré. Voir Réglages, Accès.
 Cet ordinateur peut toujours se connecter sans demander, comme vous l’avez choisi auparavant.
-Impossible de modifier cela. Fermez FluxDesk pour ne plus accepter de connexions.
+Impossible de modifier cela. Fermez F01Remote pour ne plus accepter de connexions.
 Il devra redemander la prochaine fois. Cette session continue jusqu’à ce que vous l’arrêtiez.
 L’accès enregistré est indisponible. Associez de nouveau vos ordinateurs.
 L’accès enregistré est indisponible. %1
@@ -1361,7 +1361,7 @@ Cet appareil dispose d’un accès enregistré.
    ·   Mode confidentialité
 Les écrans ont changé. Affichez un nouveau code pour cet appareil.
 Document
-Session FluxDesk
+Session F01Remote
 Aucun port local n’était libre pour l’imprimante.
 Impossible de créer le dossier des documents imprimés.
 Document imprimé
@@ -1395,14 +1395,14 @@ L’autre ordinateur imprime sur « %1 ». Les documents s’impriment ici sur
 L’autre ordinateur imprime sur « %1 ». Les documents s’ouvrent ici dans un aperçu avant impression.
 Partagez vos imprimantes
 Laisser l’autre ordinateur imprimer sur les imprimantes de cet ordinateur ?
-Une imprimante nommée « FluxDesk – %1 » y est ajoutée. Chaque document s’ouvre ici dans un aperçu avant impression avant que quoi que ce soit s’imprime, sauf si vous activez l’impression sans demande. Vous pouvez arrêter à tout moment, et l’imprimante disparaît à la fin de la session.
+Une imprimante nommée « F01Remote – %1 » y est ajoutée. Chaque document s’ouvre ici dans un aperçu avant impression avant que quoi que ce soit s’imprime, sauf si vous activez l’impression sans demande. Vous pouvez arrêter à tout moment, et l’imprimante disparaît à la fin de la session.
 Ajouter une imprimante
-L’autre personne propose ses imprimantes. Ajouter une imprimante nommée « FluxDesk – %1 » sur cet ordinateur ?
+L’autre personne propose ses imprimantes. Ajouter une imprimante nommée « F01Remote – %1 » sur cet ordinateur ?
 Les programmes d’ici peuvent y imprimer jusqu’à la fin de la session ou jusqu’à ce que l’une des deux personnes l’arrête. Chaque document est envoyé à l’autre personne au format PDF.
 L’autre personne propose ses imprimantes. Répondez dans les outils de session.
 « %1 » a été ignoré pendant que d’autres documents attendaient l’aperçu ouvert.
 « %1 » s’ouvrira quand l’aperçu ouvert sera fermé.
-Impossible d’afficher « %1 ». FluxDesk imprime les PDF non chiffrés jusqu’à 12 pages et 20 MiB.
+Impossible d’afficher « %1 ». F01Remote imprime les PDF non chiffrés jusqu’à 12 pages et 20 MiB.
 « %1 » imprimé sur %2.
 « %1 » est prêt. Choisissez une imprimante dans l’aperçu.
 Ordinateur
@@ -1644,13 +1644,13 @@ Saisissez le nom ou l’adresse de l’ordinateur.
 Saisissez un port entre 1 et 65535.
 Saisissez le nom de votre compte là-bas.
 Saisissez chaque ordinateur intermédiaire sous la forme user@host ou user@host:port.
-Votre configuration OpenSSH atteint cet ordinateur avec une ProxyCommand, que FluxDesk n’exécute pas. Choisissez Modifier pour l’enregistrer ici, et saisissez les ordinateurs intermédiaires sous Passer par.
+Votre configuration OpenSSH atteint cet ordinateur avec une ProxyCommand, que F01Remote n’exécute pas. Choisissez Modifier pour l’enregistrer ici, et saisissez les ordinateurs intermédiaires sous Passer par.
 Saisissez chaque variable sous la forme NAME=value.
 Connectez-vous une fois au bureau de %1, avec clavier et souris. Ensuite, SSH fonctionne seul.
 Demandez une nouvelle invitation pour associer de nouveau ces ordinateurs.
 %1 n’est joignable que sur son propre réseau. Rejoignez ce réseau.
 Cet ordinateur n’est plus enregistré. Demandez une nouvelle invitation.
-Votre configuration OpenSSH atteint %1 en route avec une ProxyCommand ou en boucle, ce que FluxDesk ne peut pas suivre.
+Votre configuration OpenSSH atteint %1 en route avec une ProxyCommand ou en boucle, ce que F01Remote ne peut pas suivre.
 Votre espace de travail n’autorise que ses propres connexions sur cet ordinateur.
 Port %1
 Proxy SOCKS : %1 ici
@@ -1675,7 +1675,7 @@ Saisissez l’emplacement où conserver la clé.
 Les deux phrases secrètes sont différentes.
 Nouvelle connexion SSH
 Modifier la connexion SSH
-FluxDesk n’utilise pas ces réglages de votre configuration OpenSSH : %1.
+F01Remote n’utilise pas ces réglages de votre configuration OpenSSH : %1.
 Saisissez plutôt les ordinateurs intermédiaires sous Passer par.
 server.example.org ou 192.168.1.20
 Votre nom d’utilisateur là-bas
@@ -1754,7 +1754,7 @@ Le shell s’est terminé.
 Le programme s’est terminé avec le signal %1.
 Le programme s’est terminé avec le code %1.
 Le programme s’est terminé.
-%1 · via FluxDesk
+%1 · via F01Remote
 Préparation…
 Cette connexion ne peut pas être ouverte
 Vérifiez ses réglages.
@@ -1790,7 +1790,7 @@ Conserver les deux
 Ignorer
 Faire de même pour le reste
 S’identifier avec une clé
-FluxDesk ajoute la partie publique de votre clé à votre compte sur %1. Ensuite, vous pourrez vous identifier sans mot de passe.
+F01Remote ajoute la partie publique de votre clé à votre compte sur %1. Ensuite, vous pourrez vous identifier sans mot de passe.
 Créer une nouvelle clé…
 Ajouter la clé
 Ajout de la clé…
@@ -1800,7 +1800,7 @@ La clé a été ajoutée.
  La prochaine identification l’utilisera.
  Pour l’utiliser désormais, enregistrez cette connexion avec le fichier de clé %1.
 Ordinateur : %1
-%1, via FluxDesk
+%1, via F01Remote
 Compte : %1
 En passant par : %1
 Clé de l’ordinateur : %1
@@ -1845,15 +1845,15 @@ Le port s’ouvre sur le serveur. Les connexions vers lui arrivent à l’adress
 Ouvrir le tunnel
 Saisissez un nom ou une adresse, sans URL.
 Désactiver
-Impossible de le configurer. Utilisez le dossier FluxDesk complet et approuvez l’invite Windows en tant qu’administrateur.
+Impossible de le configurer. Utilisez le dossier F01Remote complet et approuvez l’invite Windows en tant qu’administrateur.
 Impossible de le désactiver. Approuvez l’invite Windows en tant qu’administrateur.
 L’accès avant ouverture de session est activé. %1 peut joindre ce PC après un redémarrage, sur l’écran d’ouverture de session et lorsqu’il est verrouillé. Windows y demande toujours un mot de passe.
 Votre appareil autorisé
 Les %1 appareils autorisés
-L’accès avant ouverture de session utilise une autre version de FluxDesk. Mettez-le à jour pour qu’il corresponde à celle-ci.
+L’accès avant ouverture de session utilise une autre version de F01Remote. Mettez-le à jour pour qu’il corresponde à celle-ci.
 Un appareil que vous avez autorisé ne fait pas encore partie de l’accès avant ouverture de session. Mettez-le à jour pour inclure tous les appareils autorisés.
 Mettre à jour l’accès avant ouverture de session
-Un autre compte ou une autre édition de FluxDesk sur ce PC est configuré pour l’accès avant ouverture de session. Un seul peut l’être.
+Un autre compte ou une autre édition de F01Remote sur ce PC est configuré pour l’accès avant ouverture de session. Un seul peut l’être.
 Utiliser plutôt ce compte
 Le mode confidentialité est configuré. 
 Pour joindre ce PC avant toute ouverture de session, autorisez d’abord un appareil. Connectez-vous depuis celui-ci une fois et cochez Toujours autoriser.
@@ -1964,12 +1964,12 @@ Seulement ces personnes
 Seulement ces personnes (facultatif)
 Autoriser le contrôle du clavier et de la souris
 La politique d’équipe autorise seulement l’affichage.
-Tant que FluxDesk est ouvert avec votre identification ici, les personnes que vous choisissez peuvent se connecter sans demander. Les personnes nommées doivent aussi faire partie d’un groupe choisi. Un avis indique qui est connecté et permet de mettre fin à la session. Désactiver cette option met immédiatement fin à une session en cours.
+Tant que F01Remote est ouvert avec votre identification ici, les personnes que vous choisissez peuvent se connecter sans demander. Les personnes nommées doivent aussi faire partie d’un groupe choisi. Un avis indique qui est connecté et permet de mettre fin à la session. Désactiver cette option met immédiatement fin à une session en cours.
 Enregistrer
 Nommez cet ordinateur et choisissez jusqu’à 32 groupes avec des noms valides.
 L’assistance sans surveillance nécessite X11. Le sélecteur d’écran Wayland demande à quelqu’un à chaque fois.
 Enregistrement…
-Activée. L’espace de travail répertorie cet ordinateur tant que FluxDesk est ouvert avec une identification.
+Activée. L’espace de travail répertorie cet ordinateur tant que F01Remote est ouvert avec une identification.
 Désactivée. Une session en cours a pris fin.
 Désactivée sur cet ordinateur. %1
 Ordinateurs que vous pouvez assister
@@ -2003,7 +2003,7 @@ Direct
 Le toucher déplace le pointeur. Passer au toucher direct
 Le toucher agit à l’endroit touché. Passer au pavé tactile
 Le transfert a expiré.
-Ce fichier est trop volumineux pour la version de FluxDesk de l’autre ordinateur. Mettez-la à jour là-bas pour envoyer des fichiers de plus de 1 GiB.
+Ce fichier est trop volumineux pour la version de F01Remote de l’autre ordinateur. Mettez-la à jour là-bas pour envoyer des fichiers de plus de 1 GiB.
 Choisissez un fichier ordinaire lisible avec un nom portable.
 Impossible de créer un dossier temporaire privé.
 Espace libre insuffisant pour %1 (%2).
@@ -2012,7 +2012,7 @@ Impossible d’ouvrir la destination.
 Impossible de créer le dossier des fichiers reçus.
 Choisissez une nouvelle destination pour un transfert pouvant être repris.
 Impossible de créer un fichier partiel ici.
-Choisissez un fichier partiel FluxDesk incomplet pour cette proposition.
+Choisissez un fichier partiel F01Remote incomplet pour cette proposition.
 Impossible de préparer le fichier partiel.
 La connexion est terminée.
 Dépasse la limite de taille de l’aperçu.
@@ -2194,13 +2194,13 @@ Utilisé sur l’autre ordinateur
 Rattaché
 Les périphériques que l’autre personne prête apparaissent ici. Vous décidez pour chacun. Les programmes d’ici peuvent utiliser un périphérique rattaché jusqu’à ce que vous le retiriez ou que la session se termine.
 Prêtez un périphérique de cet ordinateur à l’autre. Il quitte cet ordinateur jusqu’à ce que vous arrêtiez de le partager ou que la session se termine. Les claviers, souris et concentrateurs restent ici.
-Cet ordinateur n’a pas de client USB/IP connu de FluxDesk. Les périphériques peuvent être rattachés sous Linux et Windows.
+Cet ordinateur n’a pas de client USB/IP connu de F01Remote. Les périphériques peuvent être rattachés sous Linux et Windows.
 Rien n’est prêté pour l’instant.
 Décider…
 Rattacher maintenant
 La commande de rattachement n’est pas disponible ici.
 Commande de rattachement
-Cette copie de FluxDesk ne peut pas prêter de périphériques USB.
+Cette copie de F01Remote ne peut pas prêter de périphériques USB.
 Recherche des périphériques…
 Reste sur cet ordinateur.
 Les programmes d’ici peuvent l’utiliser jusqu’à ce que vous le retiriez ou que la session se termine.
@@ -2238,7 +2238,7 @@ Limite de l’hôte
 Performances
 Statistiques du flux
 Déconnecter tous les écrans de cette session
-FluxDesk  /  Session %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Session %1  /  %2  ·  %3 × %4  ·  %5
   ·  Saisie vers %1 sessions
   ·  Micro activé
 Les nouveaux écrans virtuels s’adaptent à votre moniteur
@@ -2261,7 +2261,7 @@ Session %1  /  %2  ·  %3
 Moniteur %1%2   ·   %3   ·   %4 × %5
 Ouvrir le nouvel écran sur
 Un moniteur avec de la place
-Le moniteur ayant le moins de fenêtres FluxDesk. Les fenêtres ouvertes restent où elles sont.
+Le moniteur ayant le moins de fenêtres F01Remote. Les fenêtres ouvertes restent où elles sont.
 %1 fenêtres
 1 fenêtre
 L’hôte peut activer Partage de fichiers dans Partager avant la connexion.
@@ -2305,7 +2305,7 @@ Ouvrir la sécurité Windows sur l’autre ordinateur ? Le partage d’écran p
 Sécurité Windows
 Certaines couleurs restent telles quelles. L’autre ordinateur n’indique pas de profil de couleur pour tous les écrans.
 Le mode confidentialité est activé. Les écrans là-bas sont noirs, et le clavier et la souris là-bas sont bloqués.
-Le mode confidentialité n’a pas démarré. Les personnes sur place peuvent voir l’écran. Ce Mac doit autoriser FluxDesk sous Accessibilité et Enregistrement de l’écran.
+Le mode confidentialité n’a pas démarré. Les personnes sur place peuvent voir l’écran. Ce Mac doit autoriser F01Remote sous Accessibilité et Enregistrement de l’écran.
 Le mode confidentialité n’a pas démarré. Les personnes sur place peuvent voir l’écran. Configurez-le à nouveau sous Réglages, Démarrage et ouverture de session sur cet ordinateur.
 Le mode confidentialité est terminé. Les personnes sur place peuvent voir l’écran.
 Le mode confidentialité est désactivé. Les personnes sur place peuvent voir l’écran.
@@ -2317,7 +2317,7 @@ Personne ne pourra se connecter tant qu’il n’aura pas été rallumé.
 Le mode sans échec ne démarre que les pilotes de base. Le redémarrage suivant est de nouveau normal.
 Un ordinateur enregistré rouvre cette session à son retour.
 La manette %1 joue sur l’autre ordinateur.
-FluxDesk · Outils de la session %1
+F01Remote · Outils de la session %1
 L’hôte n’autorise ni presse-papiers, ni fichiers, ni messages dans cette session.
 Parcourir les fichiers partagés
 Annoter cet écran
@@ -2338,7 +2338,7 @@ La connexion VNC chiffrée a échoué : %1
 La connexion VNC a échoué : %1
  La mise à jour contenait un rectangle %1 de %2 × %3 à la position %4,%5 sur un écran de %6 × %7.
  SHA-256 présenté %1, approuvé %2.
-%1 Quelqu’un intercepte peut-être la connexion. FluxDesk ne s’est pas identifié.
+%1 Quelqu’un intercepte peut-être la connexion. F01Remote ne s’est pas identifié.
 Impossible de chiffrer pour RSA-AES.
 Le serveur VNC a envoyé des données chiffrées endommagées ou falsifiées.
 Le serveur VNC a continué à envoyer des données alors qu’il devait attendre votre réponse.
@@ -2410,12 +2410,12 @@ Le serveur VNC a envoyé un pointeur trop grand.
 Le serveur VNC a envoyé une mise à jour qui redessine son écran plusieurs fois.
 Le serveur VNC a envoyé un texte de presse-papiers non valide.
 VNC · %1
-Tant que cette option est activée, le texte nouvellement copié passe dans l’autre presse-papiers. FluxDesk mémorise votre choix pour cet ordinateur.
+Tant que cette option est activée, le texte nouvellement copié passe dans l’autre presse-papiers. F01Remote mémorise votre choix pour cet ordinateur.
 Oublier l’identité enregistrée
 Uniquement si le certificat ou la clé de l’ordinateur a été remplacé volontairement.
 Chiffré, mais l’identité de cet ordinateur n’est pas vérifiée. Cela empêche l’écoute, mais pas une personne capable d’intercepter la connexion.
 Non chiffré. VNC envoie l’écran, les frappes et le presse-papiers tels quels. Utilisez-le uniquement dans un VPN ou via un tunnel SSH vers 127.0.0.1.
-Oublier le certificat ou la clé et le chiffrement que FluxDesk mémorise pour %1 ?\n\nNe le faites que si vous savez que le certificat ou la clé de l’ordinateur a été remplacé. La prochaine connexion vous demandera de vérifier la nouvelle empreinte.
+Oublier le certificat ou la clé et le chiffrement que F01Remote mémorise pour %1 ?\n\nNe le faites que si vous savez que le certificat ou la clé de l’ordinateur a été remplacé. La prochaine connexion vous demandera de vérifier la nouvelle empreinte.
 Oublié. Rouvrez VNC pour vérifier la nouvelle identité de l’ordinateur.
  L’identité de l’ordinateur n’est pas vérifiée, une personne qui intercepte la connexion pourrait donc recevoir cette identification.
 Cet ordinateur demande un nom de compte et un mot de passe. Rien n’est enregistré.%1
@@ -2425,7 +2425,7 @@ Connexion VNC non chiffrée
 %1 ne propose VNC que sans chiffrement. Toute personne située sur le chemin réseau entre les deux ordinateurs peut voir l’écran et ce que vous saisissez, et peut tenter de retrouver un mot de passe VNC à partir de ce qu’elle capture.\n\nContinuez uniquement dans un VPN ou un réseau privé de confiance. Pour protéger la session, activez VeNCrypt avec TLS sur cet ordinateur, ou transférez le port VNC via un tunnel SSH et connectez-vous plutôt à 127.0.0.1.
 Se connecter dans mon VPN
 Vérifiez l’identité de l’ordinateur
-Rien sur cet ordinateur ne garantit que vous avez atteint %1. Comparez l’empreinte ci-dessous avec celle affichée sur cet ordinateur, et continuez uniquement si elles correspondent. FluxDesk la mémorise ensuite pour %2 et en refusera une différente.
+Rien sur cet ordinateur ne garantit que vous avez atteint %1. Comparez l’empreinte ci-dessous avec celle affichée sur cet ordinateur, et continuez uniquement si elles correspondent. F01Remote la mémorise ensuite pour %2 et en refusera une différente.
 Aucune correspondance. Essayez un autre nom ou effacez le filtre.
 Date
 Expiration
@@ -2443,11 +2443,11 @@ Enregistrer la vidéo, l’audio ou des instantanés
 Son système
 Microphones
 Assistance par caméra
-Emprunté jusqu’à %1. Restituez-le quand vous avez terminé. FluxDesk n’enregistre pas ce secret.
+Emprunté jusqu’à %1. Restituez-le quand vous avez terminé. F01Remote n’enregistre pas ce secret.
 Secret
-Copié. FluxDesk efface le presse-papiers dans 30 secondes.
+Copié. F01Remote efface le presse-papiers dans 30 secondes.
 Collaboration
-Choisissez ce qu’il faut autoriser pour le prochain partage. Les fichiers sont enregistrés là où ils sont déposés, ou dans Téléchargements > FluxDesk. Les images doivent être acceptées. Le texte et les images copiés passent dans les deux sens tant que le presse-papiers est activé.
+Choisissez ce qu’il faut autoriser pour le prochain partage. Les fichiers sont enregistrés là où ils sont déposés, ou dans Téléchargements > F01Remote. Les images doivent être acceptées. Le texte et les images copiés passent dans les deux sens tant que le presse-papiers est activé.
 Assistance par caméra · chaque personne démarre sa propre caméra
  min
 Aucune limite locale
@@ -2457,7 +2457,7 @@ Durée de la session
 Délai d’inactivité
 Filigrane
 Le temps d’inactivité compte depuis la dernière saisie à distance ou action de collaboration. Un simple affichage compte comme inactif. Les limites d’équipe et les filigranes obligatoires ont la priorité.
-Espaces de travail FluxDesk
+Espaces de travail F01Remote
 Utiliser Personnel
 Déconnectez toutes les sessions avant de changer d’espace de travail.
  · Service : %1
@@ -2543,8 +2543,8 @@ Autoriser la maintenance approuvée par cet espace de travail
 Diagnostic uniquement
 Maintenance
 Autoriser la maintenance
-Autoriser les administrateurs à exécuter des scripts de maintenance signés, à installer des paquets logiciels signés et à exécuter des flux de travail signés sur cet appareil tant que FluxDesk fonctionne ? Le diagnostic ne fait que collecter des informations.
-Autorisé. Cet appareil recherche des tâches approuvées chaque minute tant que FluxDesk fonctionne.
+Autoriser les administrateurs à exécuter des scripts de maintenance signés, à installer des paquets logiciels signés et à exécuter des flux de travail signés sur cet appareil tant que F01Remote fonctionne ? Le diagnostic ne fait que collecter des informations.
+Autorisé. Cet appareil recherche des tâches approuvées chaque minute tant que F01Remote fonctionne.
 Ne plus autoriser
 Les tâches en arrière-plan sont désactivées pour cet appareil.
 Historique des tâches
@@ -2573,7 +2573,7 @@ Exporter les rendez-vous
 Calendrier (*.ics)
 Conservé dans l’espace de travail. N’y mettez pas de secrets.
 Diagnostic
-FluxDesk %1 · %2 · %3 · %4 threads · %5 écrans · %6 GiB libres sur le volume système
+F01Remote %1 · %2 · %3 · %4 threads · %5 écrans · %6 GiB libres sur le volume système
 Préparez ici les détails du système pour les relire. Envoyez avec Répondre.
 Répondre
 Attribuer et annuler la réservation
@@ -2658,7 +2658,7 @@ Générer le rapport
 Aucune approbation pendant cette période.
 Les secondes sont mesurées entre l’approbation et la dernière vérification d’autorisation réussie.
 Charger le journal d’audit
-Via FluxDesk
+Via F01Remote
 Configuration OpenSSH
 Enregistré ici
 Protégé
@@ -2716,7 +2716,7 @@ Mettre à la corbeille
 Les enregistrements ont changé. Examinez à nouveau le nettoyage.
 %1 placés dans la corbeille. %2 ignorés.
 Impossible de mettre à jour l’index.
-Terminaux, fichiers et tunnels sur tout ordinateur doté d’un serveur SSH. Les ordinateurs FluxDesk enregistrés ne nécessitent aucune adresse.
+Terminaux, fichiers et tunnels sur tout ordinateur doté d’un serveur SSH. Les ordinateurs F01Remote enregistrés ne nécessitent aucune adresse.
 Adresse
 ssh me@server.example.org
 Adresse ou commande SSH
@@ -2734,12 +2734,12 @@ Ouvrir les fichiers
 Modifier…
 Supprimer…
 Créer une clé…
-Ordinateurs sans FluxDesk
+Ordinateurs sans F01Remote
 Ouvrez-les avec VNC ou le Bureau à distance Windows, ou réveillez-les via le réseau.
 Adresse MAC
 Hôte ou IP
 ID d’hôte
-Rien ici pour l’instant. Les ordinateurs avec FluxDesk n’ont pas besoin de cette liste : connectez-vous avec un code.
+Rien ici pour l’instant. Les ordinateurs avec F01Remote n’ont pas besoin de cette liste : connectez-vous avec un code.
 Rechercher par nom, groupe ou adresse
 Modifier l’ordinateur
 Donnez-lui un nom et son adresse sur le réseau. L’adresse MAC ne sert qu’à le réveiller.
@@ -2764,7 +2764,7 @@ Pour les Mac avec le Partage d’écran activé, et d’autres serveurs VNC
 Modifiez d’abord l’ordinateur et enregistrez son adresse.
 Visionneuse VNC ouverte.
 Bureau à distance Windows
-Dans FluxDesk
+Dans F01Remote
 Client RDP ouvert.
 Application Bureau à distance Windows
 VNC dans une autre application
@@ -2779,7 +2779,7 @@ Enregistrez d’abord le nom ou l’adresse de l’ordinateur Windows.
 Identification Windows
 Ouvrir %1 dans votre application Bureau à distance Windows ?
 Installez un client Bureau à distance compatible pour vous connecter à Windows.
-Lien FluxDesk signé…
+Lien F01Remote signé…
 Compare le lien avec l’ID d’hôte que vous avez enregistré
 Réveiller
 Pour le réveiller, modifiez d’abord l’ordinateur et enregistrez son adresse MAC.

@@ -210,7 +210,7 @@ public:
             self.shrink();
             return VirtualScreen::failed("The window manager could not extend the X11 desktop.");
         }
-        const auto name="FluxDesk-"+QUuid::createUuid().toString(QUuid::Id128);
+        const auto name="F01Remote-"+QUuid::createUuid().toString(QUuid::Id128);
         XRRMonitorInfo info{};
         info.name=XInternAtom(x,name.toLatin1().constData(),False);
         info.x=area.x();info.width=area.width();info.height=area.height();

@@ -34,7 +34,7 @@ constexpr size_t maxRecords=4,maxMessage=recordBytes*maxRecords;
 // answers `ready` before it takes any input.
 constexpr size_t tokenChars=32;
 constexpr uint8_t ready='R';
-constexpr wchar_t pipePrefix[]=L"\\\\.\\pipe\\FluxDesk.Input.";
+constexpr wchar_t pipePrefix[]=L"\\\\.\\pipe\\F01Remote.Input.";
 // Larger than any desktop, and far from overflowing anything.
 constexpr int32_t maxPixels=1<<20;
 

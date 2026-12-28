@@ -46,7 +46,7 @@ Key loadKey(bool create) {
         size_t n=sizeof(seed);
         DATA_BLOB plain{DWORD(n),seed},encrypted{};
         bool ok=key && EVP_PKEY_get_raw_private_key(key.get(),seed,&n)==1 && n==sizeof(seed) &&
-            CryptProtectData(&plain,L"FluxDesk Personal",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&encrypted);
+            CryptProtectData(&plain,L"F01Remote Personal",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&encrypted);
         const auto error=GetLastError();
         SecureZeroMemory(seed,sizeof(seed));
         if (!ok) {

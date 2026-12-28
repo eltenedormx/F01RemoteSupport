@@ -292,7 +292,7 @@ int main(int argc,char **argv) {
 #ifdef Q_OS_LINUX
     qputenv("XDG_DATA_HOME",temp.path().toUtf8());
 #endif
-    app.setOrganizationName("FluxDesk");app.setApplicationName("UnattendedTests");
+    app.setOrganizationName("F01Remote");app.setApplicationName("UnattendedTests");
     QSettings::setDefaultFormat(QSettings::IniFormat);QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
     QSslSocket::setActiveBackend("openssl");
     try {

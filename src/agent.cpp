@@ -290,7 +290,7 @@ void Agent::callCompanion() {
     const auto name=QUuid::createUuid().toString(QUuid::Id128);
     door=new QLocalServer(this);
     door->setSocketOptions(QLocalServer::WorldAccessOption);
-    if (!door->listen("FluxDesk.Visit."+name)) return companionTrouble("Could not open the pipe for the companion window: "+door->errorString());
+    if (!door->listen("F01Remote.Visit."+name)) return companionTrouble("Could not open the pipe for the companion window: "+door->errorString());
     asking=true;
     auto *work=new QFutureWatcher<QByteArray>(this);
     connect(work,&QFutureWatcherBase::finished,this,[this,work,l=link,at=door]{
@@ -364,13 +364,13 @@ int runAgent(int argc,char **argv) {
     SetErrorMode(SEM_FAILCRITICALERRORS|SEM_NOOPENFILEERRORBOX|SEM_NOGPFAULTERRORBOX);
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     QCoreApplication app(argc,argv);
-    QCoreApplication::setOrganizationName("FluxDesk");
-    QCoreApplication::setApplicationName("FluxDesk");
+    QCoreApplication::setOrganizationName("F01Remote");
+    QCoreApplication::setApplicationName("F01Remote");
     QCoreApplication::setApplicationVersion(FLUX_VERSION);
     // Nobody sees this process. Its log is in the system's own profile, where
     // only administrators can look.
     Log::start(Log::Role::Agent);
-    auto event=OpenEventW(SYNCHRONIZE,FALSE,(L"Global\\FluxDesk.Leave."+app.arguments().value(2).toStdWString()).c_str());
+    auto event=OpenEventW(SYNCHRONIZE,FALSE,(L"Global\\F01Remote.Leave."+app.arguments().value(2).toStdWString()).c_str());
     if (!event) {
         qCCritical(lcAccess).noquote()<<"The service's leave event is missing:"<<Log::systemError(GetLastError());
         return Log::finish(2);
@@ -382,7 +382,7 @@ int runAgent(int argc,char **argv) {
     }
     // A computer under management accepts only people signed in to its team.
     HKEY policy=nullptr;
-    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE,L"SOFTWARE\\Policies\\FluxDesk",0,KEY_QUERY_VALUE|KEY_WOW64_64KEY,&policy)==ERROR_SUCCESS) {
+    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE,L"SOFTWARE\\Policies\\F01Remote",0,KEY_QUERY_VALUE|KEY_WOW64_64KEY,&policy)==ERROR_SUCCESS) {
         const bool managed=RegQueryValueExW(policy,L"WorkspaceOrigin",nullptr,nullptr,nullptr,nullptr)==ERROR_SUCCESS;
         RegCloseKey(policy);
         if (managed) {

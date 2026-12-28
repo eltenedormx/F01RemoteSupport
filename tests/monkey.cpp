@@ -355,7 +355,7 @@ int main(int argc,char **argv) {
     if (qgetenv("FLUX_MONKEY")!="1") {fprintf(stderr,"This presses every button there is. See the top of tests/monkey.cpp.\n");return 77;}
     QApplication app(argc,argv);
     app.setQuitOnLastWindowClosed(false);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("FluxMonkey");app.setApplicationVersion(FLUX_VERSION);
+    app.setOrganizationName("F01Remote");app.setApplicationName("FluxMonkey");app.setApplicationVersion(FLUX_VERSION);
     const auto seed=app.arguments().value(1,"1").toUInt();
     const qint64 seconds=app.arguments().value(2,"60").toInt();
     const auto only=app.arguments().value(3);

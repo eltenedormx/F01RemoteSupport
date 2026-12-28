@@ -627,7 +627,7 @@ void redirected() {
     Watch w;
     w.session.open("127.0.0.1",broker.port,QSize(640,480));
     check(waitFor([&]{return w.closed;},30000),"a redirection ends the session");
-    check(broker.peers==1,QString("FluxDesk does not connect to the computer that a redirection names: %1 connections").arg(broker.peers.load()));
+    check(broker.peers==1,QString("F01Remote does not connect to the computer that a redirection names: %1 connections").arg(broker.peers.load()));
     check(w.trustAsked==1 && w.credentialsAsked==1 && !w.changed && w.reason.contains("does not follow"),"refuses a redirection: "+w.reason);
     Rdp::forget("127.0.0.1",broker.port);
 }
@@ -947,7 +947,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,settings.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("RdpTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("RdpTest");
     keyPositions();
     certificates();
     pins();

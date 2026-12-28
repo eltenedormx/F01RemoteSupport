@@ -82,7 +82,7 @@ QByteArray contents(const QString &path) {
 }
 // Nothing half finished may stay in a folder that people look at.
 bool clean(const QString &folder) {
-    return QDir(folder).entryList({".fluxdesk*"},QDir::AllEntries|QDir::Hidden|QDir::System).isEmpty();
+    return QDir(folder).entryList({".f01remote*"},QDir::AllEntries|QDir::Hidden|QDir::System).isEmpty();
 }
 QByteArray packed(const BundlePlan &plan) {
     BundleSource source(plan);
@@ -1070,7 +1070,7 @@ int main(int argc,char **argv) {
         return 0;
     }
 #endif
-    QCoreApplication::setOrganizationName("FluxDesk");QCoreApplication::setApplicationName("FluxFilesCheck");
+    QCoreApplication::setOrganizationName("F01Remote");QCoreApplication::setApplicationName("F01RemoteFilesCheck");
     QStandardPaths::setTestModeEnabled(true);
     QTemporaryDir settings;
     QSettings::setDefaultFormat(QSettings::IniFormat);

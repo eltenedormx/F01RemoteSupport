@@ -1,9 +1,10 @@
 # Every Windows file says what it is, who made it and which version it has.
 # Security software and the people who run it look for that first.
-set(details_company "TLK Industries")
-set(details_product "FluxDesk")
+set(details_company "TLK Industries") # Copyright holder.
+set(details_owner "F01")
+set(details_product "F01Remote")
 function(flux_details name file type text)
-  set(details_name "${name}")
+  string(REGEX REPLACE "^[Ff]lux" "F01Remote" details_name "${name}")
   set(details_file "${file}")
   set(details_type "${type}")
   set(details_text "${text}")
@@ -11,7 +12,8 @@ function(flux_details name file type text)
 endfunction()
 # A program: its details, and the manifest that names the versions of Windows it is for.
 function(flux_describe target text)
-  flux_details(${target} "${target}.exe" VFT_APP "${text}")
+  string(REGEX REPLACE "^Flux" "F01Remote" program "${target}")
+  flux_details(${target} "${program}.exe" VFT_APP "${text}")
   target_sources(${target} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/details/${target}.rc")
   flux_manifest(${target})
 endfunction()

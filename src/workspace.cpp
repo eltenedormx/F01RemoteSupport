@@ -159,7 +159,7 @@ QString date(qint64 stamp) {
     return stamp?QDateTime::fromSecsSinceEpoch(stamp).toString("yyyy-MM-dd  HH:mm"):"—";
 }
 void exportData(QWidget *parent,QJsonArray rows) {
-    auto file=QFileDialog::getSaveFileName(parent,tr("Export activity"),"FluxDesk-activity.json",tr("JSON (*.json)"));
+    auto file=QFileDialog::getSaveFileName(parent,tr("Export activity"),"F01Remote-activity.json",tr("JSON (*.json)"));
     if (file.isEmpty()) return;
     QSaveFile out(file);auto payload=QJsonDocument(rows).toJson();
     if (!out.open(QIODevice::WriteOnly) || out.write(payload)!=payload.size() || !out.commit()) {
@@ -200,7 +200,7 @@ int bits(QList<QCheckBox *> boxes) {
 void reveal(QWidget *parent,QString title,QString secret,qint64 until,Team *team,int checkout) {
     QDialog dialog(parent);dialog.setWindowTitle(title);dialog.setMinimumWidth(480);
     auto *v=new QVBoxLayout(&dialog);v->setContentsMargins(22,22,22,22);
-    auto *note=caption(tr("Checked out until %1. Check it in when you are done. FluxDesk does not save this secret.").arg(date(until)));
+    auto *note=caption(tr("Checked out until %1. Check it in when you are done. F01Remote does not save this secret.").arg(date(until)));
     v->addWidget(note);
     auto *text=new QPlainTextEdit(secret);text->setReadOnly(true);text->setUndoRedoEnabled(false);
     text->setAccessibleName(tr("Secret"));text->setMaximumHeight(secret.contains('\n')?200:64);v->addWidget(text);
@@ -218,7 +218,7 @@ void reveal(QWidget *parent,QString title,QString secret,qint64 until,Team *team
             auto *clip=QGuiApplication::clipboard();
             if (QCryptographicHash::hash(clip->text().toUtf8(),QCryptographicHash::Sha256)==digest) clip->clear();
         });
-        note->setText(tr("Copied. FluxDesk clears the clipboard in 30 seconds."));
+        note->setText(tr("Copied. F01Remote clears the clipboard in 30 seconds."));
     },"primary");
     if (team && checkout>0) SecretTyping::offer(&dialog,row,team,checkout,&secret,note);
     action(row,tr("Done"),[&dialog]{dialog.accept();});
@@ -230,7 +230,7 @@ void configureShare(QWidget *parent,ShareOptions &options,int allowed) {
     QDialog dialog(parent);dialog.setWindowTitle(tr("Session options"));dialog.setMinimumWidth(470);
     auto *v=new QVBoxLayout(&dialog);v->setContentsMargins(24,22,24,22);v->setSpacing(15);
     v->addWidget(caption(tr("Collaboration"),"heading"));
-    v->addWidget(caption(tr("Choose what to allow for the next share. Files are saved where they are dropped, or in Downloads > FluxDesk. Images require acceptance. Copied text and images follow both ways while the clipboard is on.")));
+    v->addWidget(caption(tr("Choose what to allow for the next share. Files are saved where they are dropped, or in Downloads > F01Remote. Images require acceptance. Copied text and images follow both ways while the clipboard is on.")));
     // A settings profile can turn tools off and fix the invitation lifetime and watermark of this computer.
     const int denied=Managed::deniedTools();
     auto boxes=toggles(v,options.tools,Team::tools(allowed)&~denied,5);
@@ -256,7 +256,7 @@ void configureShare(QWidget *parent,ShareOptions &options,int allowed) {
     Managed::enforce(options);
 }
 Workspace::Workspace(Team *client,bool available,QWidget *parent) : QDialog(parent),team(client),canHost(available) {
-    setWindowTitle(tr("FluxDesk workspaces"));setObjectName("workspaces");
+    setWindowTitle(tr("F01Remote workspaces"));setObjectName("workspaces");
     setAttribute(Qt::WA_DeleteOnClose);resize(QSize(900,615).boundedTo(screen()->availableSize()-QSize(36,65)));setMinimumSize(710,470);
     auto *v=new QVBoxLayout(this);v->setContentsMargins(22,18,22,18);v->setSpacing(12);
     auto *top=bar(v);heading=caption("","heading");top->addWidget(heading,1);
@@ -595,10 +595,10 @@ void Workspace::devices() {
         action(jobs,consent==Managed::Off?tr("Allow"):tr("Change"),[this,device,level]{
             if (level->currentIndex() && QMessageBox::question(this,tr("Allow maintenance"),
                 tr("Allow administrators to run signed maintenance scripts, install signed software packages and run signed workflows "
-                "on this device while FluxDesk runs? Diagnostics only collects information."))!=QMessageBox::Yes) return;
+                "on this device while F01Remote runs? Diagnostics only collects information."))!=QMessageBox::Yes) return;
             device->allowJobs(level->currentIndex()?Managed::Maintenance:Managed::Diagnostics,[w=QPointer<Workspace>(this)](QString error){
                 if (!w) return;
-                w->render();w->status->setText(error.isEmpty()?tr("Allowed. This device checks for approved jobs every minute while FluxDesk runs."):error);
+                w->render();w->status->setText(error.isEmpty()?tr("Allowed. This device checks for approved jobs every minute while F01Remote runs."):error);
             });
         },"primary");
         action(jobs,tr("Stop allowing"),[this,device]{
@@ -680,7 +680,7 @@ void Workspace::ticket(QJsonObject info) {
     if (!closed && !bookings.isEmpty()) {
         summary->setText(tr("%1%2").arg(summary->text(),tr(" · %1 booked").arg(bookings.size())));
         action(row,tr("Calendar"),[this,id,d,bookings]{
-            QString path=QFileDialog::getSaveFileName(d,tr("Export appointments"),"FluxDesk.ics",tr("Calendar (*.ics)"));
+            QString path=QFileDialog::getSaveFileName(d,tr("Export appointments"),"F01Remote.ics",tr("Calendar (*.ics)"));
             if (path.isEmpty()) return;
             const auto calendar=Calendar::exportBookings(team->origin(),id,bookings);
             QSaveFile out(path);
@@ -695,7 +695,7 @@ void Workspace::ticket(QJsonObject info) {
         action(row,tr("Diagnostics"),[line]{
             if (!line->text().isEmpty()) return line->setFocus();
             auto disk=QStorageInfo::root();
-            line->setText(tr("FluxDesk %1 · %2 · %3 · %4 threads · %5 displays · %6 GiB free on system volume")
+            line->setText(tr("F01Remote %1 · %2 · %3 · %4 threads · %5 displays · %6 GiB free on system volume")
                 .arg(qApp->applicationVersion(),QSysInfo::prettyProductName(),QSysInfo::currentCpuArchitecture())
                 .arg(QThread::idealThreadCount()).arg(QApplication::screens().size()).arg(disk.bytesAvailable()/(1LL<<30)));
             line->setFocus();line->selectAll();
@@ -932,7 +932,7 @@ static QList<SshHost> sshHosts() {
 }
 static QStringList sshColumns(const SshHost &h) {
     return {h.title(),h.device.isEmpty()?h.address():h.user,h.source==SshHost::Source::Saved?h.group:QString(),
-            h.source==SshHost::Source::Device?tr("Through FluxDesk"):h.source==SshHost::Source::Config?tr("OpenSSH configuration"):tr("Saved here")};
+            h.source==SshHost::Source::Device?tr("Through F01Remote"):h.source==SshHost::Source::Config?tr("OpenSSH configuration"):tr("Saved here")};
 }
 static QStringList columns(Library::Section section,const QJsonObject &entry) {
     switch (section) {
@@ -1161,7 +1161,7 @@ bool Workspace::validTarget(QString value) {
     return true;
 }
 void Library::shells(QVBoxLayout *v) {
-    v->addWidget(caption(tr("Terminals, files and tunnels on any computer with an SSH server. Saved FluxDesk computers need no address.")));
+    v->addWidget(caption(tr("Terminals, files and tunnels on any computer with an SSH server. Saved F01Remote computers need no address.")));
     QString why;
     if (SshHosts::denied(&why)) {
         v->addWidget(caption(why,"warning"));
@@ -1260,11 +1260,11 @@ void Library::shells(QVBoxLayout *v) {
     if (t->rowCount()) t->setCurrentCell(0,0);
 }
 void Library::personal(QVBoxLayout *v) {
-    v->addWidget(caption(tr("Computers without FluxDesk"),"heading"));
+    v->addWidget(caption(tr("Computers without F01Remote"),"heading"));
     v->addWidget(caption(tr("Open them with VNC or Windows Remote Desktop, or wake them up over the network.")));
     auto *t=table(v,{tr("Computer"),tr("Group"),tr("MAC address"),tr("Host or IP"),tr("Host ID")});
     t->setMinimumHeight(ui::dp(190));
-    t->emptyText=tr("Nothing here yet. Computers with FluxDesk do not need this list: connect to them with a code.");
+    t->emptyText=tr("Nothing here yet. Computers with F01Remote do not need this list: connect to them with a code.");
     auto *search=filter(v,t,tr("Search by name, group or address"));auto rows=load("computers");
     for (int i=0;i<rows.size();++i) add(t,columns(Computers,rows.at(i).toObject()),i);
     auto edit=[this,rows](int id) mutable {
@@ -1349,7 +1349,7 @@ void Library::personal(QVBoxLayout *v) {
     });
 #ifdef FLUX_FREERDP
     // The built-in client. Windows sign-in keeps the system's Remote Desktop app.
-    way(tr("Windows Remote Desktop"),tr("Inside FluxDesk"),[this,t,rows]{
+    way(tr("Windows Remote Desktop"),tr("Inside F01Remote"),[this,t,rows]{
         if (!selected(t).isValid()) return;
         const auto target=rows.at(selected(t).toInt()).toObject()["host"].toString();
         if (!Workspace::validTarget(target)) return status->setText(tr("Edit the computer and save its address first."));
@@ -1391,7 +1391,7 @@ void Library::personal(QVBoxLayout *v) {
     });
 #endif
     ways->addSeparator();
-    way(tr("Signed FluxDesk link…"),tr("Checks the link against the host ID you saved"),joinSigned);
+    way(tr("Signed F01Remote link…"),tr("Checks the link against the host ID you saved"),joinSigned);
     auto *wake=action(r,tr("Wake up"),[this,t,rows]{
         if (!selected(t).isValid()) return;
         auto mac=QByteArray::fromHex(rows.at(selected(t).toInt()).toObject()["mac"].toString().toLatin1());

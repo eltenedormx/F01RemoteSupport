@@ -352,7 +352,7 @@ PadBus openPadBus(bool ask,const CancelScreen &cancelled) {
         return {false,{},
             error==ERROR_CANCELLED ? "Administrator approval was cancelled. Gamepads are off." :
             error==ERROR_ELEVATION_REQUIRED ? "Gamepads need an administrator once. Choose Settings > Startup and sign-in on this computer." :
-            "Cannot start the gamepad helper. Extract the complete FluxDesk package and try again."};
+            "Cannot start the gamepad helper. Extract the complete F01Remote package and try again."};
     }
     // The first use installs the driver.
     for (const auto until=micros()+60000000;micros()<until && !cancelled->load();Sleep(100)) {

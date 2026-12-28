@@ -8,6 +8,7 @@
 #define FLUX_RC_PRODUCT_LITE "FluxDesk Lite"
 #define FLUX_RC_ICON "FluxDesk.ico"
 #define FLUX_RC_COMPANY "TLK Industries"
+#define FLUX_RC_FILE "FluxDesk.exe"
 #endif
 #ifdef FLUX_RC_ICON
 1 ICON FLUX_RC_ICON
@@ -34,7 +35,7 @@ BEGIN
             VALUE "LegalCopyright", "Copyright (C) 2026 The FluxDesk authors. AGPL-3.0-only"
             VALUE "ProductName", FLUX_RC_PRODUCT
             VALUE "ProductVersion", FLUX_VERSION
-            VALUE "OriginalFilename", "FluxDesk.exe"
+            VALUE "OriginalFilename", FLUX_RC_FILE
         END
     END
     BLOCK "VarFileInfo"

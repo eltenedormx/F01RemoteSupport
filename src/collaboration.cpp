@@ -209,7 +209,7 @@ Collaboration::Collaboration(ToolChannel *messages,bool host) : folderLookup(&fo
         // Programs often write it in several steps.
         if (syncing()) syncTimer.start(80);
     });
-    setWindowTitle(tr("FluxDesk · Session tools"));resize(680,540);
+    setWindowTitle(tr("F01Remote · Session tools"));resize(680,540);
     auto *v=new QVBoxLayout(this);v->setContentsMargins(18,18,18,18);v->setSpacing(10);
     tabs=new QTabWidget;v->addWidget(tabs,1);
     status=label(tr("Only available during this connection."));
@@ -364,7 +364,7 @@ QFileDialog *Collaboration::openFile(bool save,std::function<void(QString)> sele
             dialog->setSidebarUrls(places);
         }
     }
-    dialog->setWindowTitle(save?tr("Choose a local destination"):suffix=="fluxpart"?
+    dialog->setWindowTitle(save?tr("Choose a local destination"):suffix=="f01part"?
         tr("Select the partial file from your previous transfer"):tr("Select a file to send"));
     dialog->setAcceptMode(save?QFileDialog::AcceptSave:QFileDialog::AcceptOpen);
     dialog->setFileMode(save?QFileDialog::AnyFile:QFileDialog::ExistingFile);
@@ -779,14 +779,14 @@ void Collaboration::chooseDestination() {
     options->addWidget(advanced);options->addStretch();
     advanced->hide();
     connect(more,&QPushButton::toggled,advanced,&QWidget::setVisible);
-    auto *keep=new QCheckBox(tr("Keep a .fluxpart file on disconnect"));
+    auto *keep=new QCheckBox(tr("Keep a .f01part file on disconnect"));
     details->addWidget(keep);keep->setVisible(extended);
     auto *resume=button(details,tr("Resume from partial…"),[save,keep]{
         auto *part=new QFileDialog(save,tr("Select a partial file"));
         part->setAttribute(Qt::WA_DeleteOnClose);
         part->setOption(QFileDialog::DontUseNativeDialog);
         part->setFileMode(QFileDialog::ExistingFile);
-        part->setNameFilter(tr("FluxDesk partial (*.fluxpart)"));
+        part->setNameFilter(tr("F01Remote partial (*.f01part)"));
         connect(part,&QFileDialog::fileSelected,save,[save,keep](const QString &path){
             save->setProperty("partial",path);
             keep->setChecked(true);
@@ -872,10 +872,10 @@ void Collaboration::buildFiles() {
         const auto downloads=QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
         // A separate folder keeps received files away from installers, which
         // can load libraries from the folder they were started in.
-        saveFolder=QDir(downloads.isEmpty()?QDir::homePath():downloads).filePath("FluxDesk");
+        saveFolder=QDir(downloads.isEmpty()?QDir::homePath():downloads).filePath("F01Remote");
     }
     v->addWidget(label(tr("Drop files onto the remote desktop or an open folder to save them there. Other files are saved in %1.").arg(
-        hosting?QDir::toNativeSeparators(saveFolder):tr("Downloads > FluxDesk"))));
+        hosting?QDir::toNativeSeparators(saveFolder):tr("Downloads > F01Remote"))));
     auto *ask=new QCheckBox(tr("Ask where to save each file"));
     ask->setObjectName("askWhereToSave");
     ask->setChecked(QSettings().value("askWhereToSave",false).toBool());
@@ -1141,7 +1141,7 @@ quint8 Collaboration::placeAt(QWidget *target,QPoint point) {
 }
 QString Collaboration::placeLabel(const QString &folder) const {
     const auto desktop=QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
-    if (folder.isEmpty()) return "Downloads > FluxDesk";
+    if (folder.isEmpty()) return "Downloads > F01Remote";
     if (QDir(folder)==QDir(desktop)) return tr("Desktop");
     const auto name=QDir(folder).dirName();
     return name.isEmpty()?QDir::toNativeSeparators(folder):name;
@@ -1284,7 +1284,7 @@ bool Collaboration::confirmForward() {
             QLocale().formattedDataSize(item.size),windowTitle(),destination->windowTitle()),
         QMessageBox::Yes|QMessageBox::Cancel,this);
     box->setObjectName("forwardFile");
-    box->setInformativeText(tr("FluxDesk verifies a private temporary copy before offering it to the recipient."));
+    box->setInformativeText(tr("F01Remote verifies a private temporary copy before offering it to the recipient."));
     box->setTextFormat(Qt::PlainText);box->setDefaultButton(QMessageBox::Cancel);
     box->setAttribute(Qt::WA_DeleteOnClose);
     connect(&transfer,&FileTransfer::update,box,[this,box,ticket]{

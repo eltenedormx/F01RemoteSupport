@@ -94,6 +94,8 @@ bool motion(QSize size,int frames) {
         if (i>=5) {encode<<int(packet.encodeUs);decode<<int(pic.decodeUs);bytes+=packet.data.size();}
         if (i%10==0 || i==frames-1) {
             const auto shown=pic.image();
+            if (i==0) qInfo()<<"Video sample"<<src.img.pixelColor(600,300)<<shown.pixelColor(600,300)
+                            <<"matrix"<<pic.yuv->colorspace<<"range"<<pic.yuv->color_range;
             // A picture from an earlier frame would mean the encoder holds frames back.
             verify(number(shown)==(i&((1<<bits)-1)),"The decoded picture belongs to another frame");
             worst=std::min(worst,psnr(shown,src.img));

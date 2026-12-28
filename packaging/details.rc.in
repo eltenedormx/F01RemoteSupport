@@ -9,7 +9,7 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "CompanyName", "@details_company@"
+            VALUE "CompanyName", "@details_owner@"
             VALUE "FileDescription", "@details_text@"
             VALUE "FileVersion", "@PROJECT_VERSION@"
             VALUE "InternalName", "@details_name@"

@@ -44,9 +44,9 @@ using namespace flux;
 using State=Update::State;
 namespace {
 #ifdef Q_OS_WIN
-const QString programName="FluxDesk.exe";
+const QString programName="F01Remote.exe";
 #else
-const QString programName="bin/FluxDesk";
+const QString programName="bin/F01Remote";
 #endif
 void check(bool ok,const QString &why) {if (!ok) throw std::runtime_error(why.toStdString());}
 void pass(int ms) {QEventLoop loop;QTimer::singleShot(ms,&loop,&QEventLoop::quit);loop.exec();}
@@ -67,7 +67,7 @@ QMap<QString,QByteArray> contents(const QString &root) {
     for (QDirIterator it(root,QDir::Files|QDir::Hidden|QDir::System,QDirIterator::Subdirectories);it.hasNext();) {
         const QFileInfo f=it.nextFileInfo();
         const auto name=QDir(root).relativeFilePath(f.filePath());
-        if (!name.startsWith(".fluxdesk-update/")) all[name]=f.isSymLink()?"-> "+f.readSymLink().toUtf8():QCryptographicHash::hash(read(f.filePath()),QCryptographicHash::Md5);
+        if (!name.startsWith(".f01remote-update/")) all[name]=f.isSymLink()?"-> "+f.readSymLink().toUtf8():QCryptographicHash::hash(read(f.filePath()),QCryptographicHash::Md5);
     }
     return all;
 }
@@ -85,10 +85,10 @@ void install(const QString &root,const QByteArray &version,const QByteArray &rol
 void brought(const QString &root,const QList<QByteArray> &files) {
     QByteArray list;
     for (const auto &file:files) list+=file+'\0';
-    write(root+"/.fluxdesk-files",list);
+    write(root+"/.f01remote-files",list);
 }
 QByteArray packed(const QString &folder,const QByteArray &role,const QByteArray &version="1.1.0") {
-    const auto top="FluxDesk-"+version;
+    const auto top="F01Remote-"+version;
     install(folder+"/"+top,version,role);
     write(folder+"/"+top+"/lib/libadded.so","only in the new version");
     const auto file=folder+"/package";
@@ -215,7 +215,7 @@ void fileChanges() {
         install(fresh,"1.1.0","good");
         write(fresh+"/lib/libadded.so","new");write(fresh+"/extra/deep/file","new");
 #ifndef Q_OS_WIN
-        QFile::link("bin/FluxDesk",fresh+"/FluxDesk");
+        QFile::link("bin/F01Remote",fresh+"/F01Remote");
 #endif
     };
     prepare();
@@ -514,9 +514,9 @@ void live() {
     QTemporaryDir folder;
     Update::Place place;
 #ifdef Q_OS_MACOS
-    place.way=Update::Way::App;place.root=folder.path()+"/FluxDesk.app";place.program="Contents/MacOS/FluxDesk";
+    place.way=Update::Way::App;place.root=folder.path()+"/F01Remote.app";place.program="Contents/MacOS/F01Remote";
 #else
-    place.way=Update::Way::Files;place.root=folder.path()+"/FluxDesk";place.program=programName;
+    place.way=Update::Way::Files;place.root=folder.path()+"/F01Remote";place.program=programName;
 #endif
     write(place.root+"/mine","mine");
     for (bool api:{true,false}) {
@@ -562,10 +562,10 @@ int play(int argc,char **argv,const QString &version,const QString &role) {
 }
 }
 int main(int argc,char **argv) {
-    QCoreApplication::setOrganizationName("FluxDesk");
+    QCoreApplication::setOrganizationName("F01Remote");
     // Each run has its own profile, so that several can go on at once. Copies get its name from the environment.
     if (!qEnvironmentVariableIsSet("FLUX_UPDATE_RUN")) qputenv("FLUX_UPDATE_RUN",QByteArray::number(QCoreApplication::applicationPid()));
-    QCoreApplication::setApplicationName("FluxDesk Update Check "+qEnvironmentVariable("FLUX_UPDATE_RUN"));
+    QCoreApplication::setApplicationName("F01Remote Update Check "+qEnvironmentVariable("FLUX_UPDATE_RUN"));
     QCoreApplication::setApplicationVersion("1.0.0");
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
@@ -585,7 +585,7 @@ int main(int argc,char **argv) {
         styleApp();
         if (app.arguments().contains("--live")) {
             // The release says who it is, and this has to match.
-            QCoreApplication::setApplicationName(Update::Build::current(Update::Way::Files).lite?"FluxDesk Lite":"FluxDesk");
+            QCoreApplication::setApplicationName(Update::Build::current(Update::Way::Files).lite?"F01Remote Lite":"F01Remote");
             QCoreApplication::setApplicationVersion("0.9.0");
             live();
             QDir(Update::folder()).removeRecursively();

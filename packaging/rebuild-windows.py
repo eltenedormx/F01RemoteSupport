@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = re.search(r"project\(FluxDesk VERSION ([\d.]+)", (ROOT/"CMakeLists.txt").read_text())[1]
 SOURCE = ROOT / "dist" / VERSION / "FluxDesk-source.zip"
 FFMPEG = ROOT / "third_party/ffmpeg-n8.1.4-42-g989534991c-win64-lgpl-shared-8.1"
-OUTPUTS = ("FluxDesk.exe","FluxPath.exe","FluxScreen.exe","FluxService.exe","fluxnet.dll")
+OUTPUTS = ("FluxDesk.exe","F01RemotePath.exe","F01RemoteScreen.exe","F01RemoteService.exe","F01RemoteNet.dll")
 
 
 def digest(path):

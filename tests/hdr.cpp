@@ -413,7 +413,7 @@ void real() {
     EnumChildWindows(HWND(viewer->winId()),[](HWND w,LPARAM to)->BOOL {
         wchar_t name[64]{};
         GetClassNameW(w,name,64);
-        if (!wcscmp(name,L"FluxDeskHdr")) *reinterpret_cast<HWND *>(to)=w;
+        if (!wcscmp(name,L"F01RemoteHdr")) *reinterpret_cast<HWND *>(to)=w;
         return TRUE;
     },LPARAM(&glass));
     check(glass,"the viewer has no window for HDR");
@@ -481,7 +481,7 @@ void real() {
 int main(int argc,char **argv) {
     QApplication app(argc,argv);
     app.setQuitOnLastWindowClosed(false);
-    QCoreApplication::setOrganizationName("FluxDesk Tests");
+    QCoreApplication::setOrganizationName("F01Remote Tests");
     QCoreApplication::setApplicationName("Color");
     QSslSocket::setActiveBackend("openssl");
     try {

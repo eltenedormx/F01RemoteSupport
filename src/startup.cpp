@@ -276,7 +276,7 @@ public:
         for (auto *b:{set,off}) row->addWidget(b);
         QObject::connect(set,&QPushButton::clicked,this,[this]{
             change([stream=this->stream,allowed=Saved::devices(true)]{return Unattended::setUp(stream,allowed);},
-                   tr("Could not set it up. Use the complete FluxDesk folder and approve the Windows prompt as an administrator."));
+                   tr("Could not set it up. Use the complete F01Remote folder and approve the Windows prompt as an administrator."));
         });
         QObject::connect(off,&QPushButton::clicked,this,[this]{
             change([]{return Unattended::turnOff();},tr("Could not turn it off. Approve the Windows prompt as an administrator."));
@@ -295,11 +295,11 @@ private:
                                    "Windows still asks for a password there.").arg(allowed.size()==1?tr("Your allowed device"):tr("All %1 allowed devices").arg(allowed.size())));
             set->hide();
         } else if (now.serving() && !allowed.isEmpty()) {
-            about->setText(!now.current?tr("Access before sign-in uses another version of FluxDesk. Update it to match this one."):
+            about->setText(!now.current?tr("Access before sign-in uses another version of F01Remote. Update it to match this one."):
                            tr("A device you allowed is not part of access before sign-in yet. Update it to include every allowed device."));
             set->setText(tr("Update access before sign-in"));
         } else if (now.running && !now.ours) {
-            about->setText(tr("Another account or edition of FluxDesk on this PC is set up for access before sign-in. Only one can be."));
+            about->setText(tr("Another account or edition of F01Remote on this PC is set up for access before sign-in. Only one can be."));
             set->setText(tr("Use this account instead"));set->setEnabled(!allowed.isEmpty());
         } else if (allowed.isEmpty()) {
             about->setText(QString(now.ours?tr("Privacy mode is set up. "):"")+
@@ -452,7 +452,7 @@ void settings(QWidget *parent,bool personal,const Unattended::Settings &stream,s
     });
 #ifdef Q_OS_WIN
     if (personal) {
-        if (service && QFile::exists(QCoreApplication::applicationDirPath()+"/FluxService.exe"))
+        if (service && QFile::exists(QCoreApplication::applicationDirPath()+"/F01RemoteService.exe"))
             layout->addWidget(new BeforeSignIn(stream,service));
         if (windowsSecurityAvailable()) {
             auto *sas=new QCheckBox(tr("Allow Ctrl+Alt+Del with keyboard control"));

@@ -73,13 +73,13 @@ template<class Work,class Done> void inBackground(QObject *owner,Work work,Done 
 }
 bool canChange(const QString &folder) {
 #ifdef Q_OS_WIN
-    QTemporaryFile probe(folder+"/.fluxdesk-XXXXXX");
+    QTemporaryFile probe(folder+"/.f01remote-XXXXXX");
     return probe.open();
 #else
     return !::access(QFile::encodeName(folder).constData(),W_OK);
 #endif
 }
-constexpr char putAside[]="/.fluxdesk-update/old"; // Where the earlier files of a folder go.
+constexpr char putAside[]="/.f01remote-update/old"; // Where the earlier files of a folder go.
 struct Step {bool ok=false,declined=false;QString why;};
 // Runs a step of a program after the system's administrator prompt.
 Step elevated(const QString &program,const QStringList &arguments,const QString &prompt) {
@@ -226,7 +226,7 @@ Update::Source Update::Source::built() {
 QString Update::Place::stage() const {
     if (way==Way::Flatpak || !writable) return folder()+"/stage";
     if (way==Way::App) return QFileInfo(root).path()+"/."+QFileInfo(root).completeBaseName()+"-update";
-    return root+"/.fluxdesk-update";
+    return root+"/.f01remote-update";
 }
 Update::Place Update::Place::find() {
     Place p;

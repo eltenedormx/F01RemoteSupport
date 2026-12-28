@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <policyDefinitionResources revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
-  <displayName>FluxDesk</displayName>
-  <description>Managed team access for FluxDesk on Windows.</description>
+  <displayName>F01Remote</displayName>
+  <description>Managed team access for F01Remote on Windows.</description>
   <resources>
     <stringTable>
-      <string id="FluxDesk">FluxDesk</string>
+      <string id="F01Remote">F01Remote</string>
       <string id="DirectTitle">Disable public and private media relays</string>
-      <string id="DirectHelp">FluxDesk will accept only direct desktop connections. This overrides relay settings and environment variables. Workspace HTTPS and browser guest features have separate policies. Restart FluxDesk after a change.</string>
+      <string id="DirectHelp">F01Remote will accept only direct desktop connections. This overrides relay settings and environment variables. Workspace HTTPS and browser guest features have separate policies. Restart F01Remote after a change.</string>
       <string id="PolicyTitle">Require a team workspace</string>
-      <string id="PolicyHelp">Enter one HTTPS origin such as https://team.example.org. FluxDesk reads this machine setting at startup. When enabled, the desktop app requires sign-in at that origin and disables Personal connections. An invalid value blocks sign-in. Remove the setting and restart FluxDesk to restore Personal access.</string>
+      <string id="PolicyHelp">Enter one HTTPS origin such as https://team.example.org. F01Remote reads this machine setting at startup. When enabled, the desktop app requires sign-in at that origin and disables Personal connections. An invalid value blocks sign-in. Remove the setting and restart F01Remote to restore Personal access.</string>
     </stringTable>
     <presentationTable>
       <presentation id="RequireWorkspace">

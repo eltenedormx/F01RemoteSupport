@@ -228,7 +228,7 @@ void run() {
 }
 int main(int argc,char **argv) {
     QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);
-    app.setOrganizationName("FluxDesk");app.setApplicationName("FluxWorkspaceCheck");
+    app.setOrganizationName("F01Remote");app.setApplicationName("F01RemoteWorkspaceCheck");
     QTemporaryDir scratch;if (!scratch.isValid()) return 2;
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,scratch.path());

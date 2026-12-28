@@ -5,6 +5,9 @@
 #include <limits>
 #include <numbers>
 #include <vector>
+#if defined(_M_X64) || defined(__SSE2__)
+#include <xmmintrin.h>
+#endif
 
 // A multidelay block frequency-domain adaptive filter (MDF, as in Speex) in
 // two copies. The main copy cleans the microphone. It is a Kalman filter in
@@ -84,11 +87,25 @@ private:
         }
         const float *cs=tr,*sn=ti;
         for (int half=1;half<N;half*=2,cs+=half/2,sn+=half/2) {
-            for (int start=0;start<N;start+=2*half) for (int k=0;k<half;++k) {
+            for (int start=0;start<N;start+=2*half) {
+                int k=0;
+#if defined(_M_X64) || defined(__SSE2__)
+                for (;k+2<=half;k+=2) {
+                    float *a=v+2*(start+k),*b=a+2*half;
+                    const auto av=_mm_loadu_ps(a),bv=_mm_loadu_ps(b);
+                    const auto c=_mm_setr_ps(cs[k],cs[k],cs[k+1],cs[k+1]);
+                    const auto s=_mm_setr_ps(-sn[k],sn[k],-sn[k+1],sn[k+1]);
+                    const auto rotated=_mm_add_ps(_mm_mul_ps(bv,c),_mm_mul_ps(_mm_shuffle_ps(bv,bv,_MM_SHUFFLE(2,3,0,1)),s));
+                    _mm_storeu_ps(a,_mm_add_ps(av,rotated));
+                    _mm_storeu_ps(b,_mm_sub_ps(av,rotated));
+                }
+#endif
+                for (;k<half;++k) {
                 float *a=v+2*(start+k),*b=a+2*half;
                 const float c=cs[k],s=sn[k];
                 const float br=b[0]*c-b[1]*s,bi=b[0]*s+b[1]*c;
                 b[0]=a[0]-br;b[1]=a[1]-bi;a[0]+=br;a[1]+=bi;
+                }
             }
         }
     }
@@ -98,11 +115,28 @@ private:
 };
 void accumulate(float *__restrict yr,float *__restrict yi,const float *__restrict wr,const float *__restrict wi,
                 const float *__restrict xr,const float *__restrict xi) {
-    for (int k=0;k<K;++k) {yr[k]+=wr[k]*xr[k]-wi[k]*xi[k];yi[k]+=wr[k]*xi[k]+wi[k]*xr[k];}
+    int k=0;
+#if defined(_M_X64) || defined(__SSE2__)
+    for (;k+4<=K;k+=4) {
+        const auto r=_mm_loadu_ps(wr+k),i=_mm_loadu_ps(wi+k),x=_mm_loadu_ps(xr+k),y=_mm_loadu_ps(xi+k);
+        _mm_storeu_ps(yr+k,_mm_add_ps(_mm_loadu_ps(yr+k),_mm_sub_ps(_mm_mul_ps(r,x),_mm_mul_ps(i,y))));
+        _mm_storeu_ps(yi+k,_mm_add_ps(_mm_loadu_ps(yi+k),_mm_add_ps(_mm_mul_ps(r,y),_mm_mul_ps(i,x))));
+    }
+#endif
+    for (;k<K;++k) {yr[k]+=wr[k]*xr[k]-wi[k]*xi[k];yi[k]+=wr[k]*xi[k]+wi[k]*xr[k];}
 }
 void adapt(float *__restrict wr,float *__restrict wi,const float *__restrict xr,const float *__restrict xi,
            const float *__restrict er,const float *__restrict ei,const float *__restrict mu,float share) {
-    for (int k=0;k<K;++k) {
+    int k=0;
+#if defined(_M_X64) || defined(__SSE2__)
+    for (;k+4<=K;k+=4) {
+        const auto s=_mm_mul_ps(_mm_loadu_ps(mu+k),_mm_set1_ps(share));
+        const auto x=_mm_loadu_ps(xr+k),y=_mm_loadu_ps(xi+k),r=_mm_loadu_ps(er+k),i=_mm_loadu_ps(ei+k);
+        _mm_storeu_ps(wr+k,_mm_add_ps(_mm_loadu_ps(wr+k),_mm_mul_ps(s,_mm_add_ps(_mm_mul_ps(x,r),_mm_mul_ps(y,i)))));
+        _mm_storeu_ps(wi+k,_mm_add_ps(_mm_loadu_ps(wi+k),_mm_mul_ps(s,_mm_sub_ps(_mm_mul_ps(x,i),_mm_mul_ps(y,r)))));
+    }
+#endif
+    for (;k<K;++k) {
         const float s=share*mu[k];
         wr[k]+=s*(xr[k]*er[k]+xi[k]*ei[k]);wi[k]+=s*(xr[k]*ei[k]-xi[k]*er[k]);
     }
@@ -506,7 +540,15 @@ void EchoCanceller::State::step() {
         if (block<0) break;
         const auto at=std::size_t(block%R)*K;
         const float *p=uncertain.data()+std::size_t(m)*K,*xr2=xre.data()+at,*xi2=xim.data()+at;
-        for (int k=0;k<K;++k) missing[k]+=p[k]*(xr2[k]*xr2[k]+xi2[k]*xi2[k]);
+        int k=0;
+#if defined(_M_X64) || defined(__SSE2__)
+        for (;k+4<=K;k+=4) {
+            const auto x=_mm_loadu_ps(xr2+k),y=_mm_loadu_ps(xi2+k);
+            const auto power=_mm_add_ps(_mm_mul_ps(x,x),_mm_mul_ps(y,y));
+            _mm_storeu_ps(missing+k,_mm_add_ps(_mm_loadu_ps(missing+k),_mm_mul_ps(_mm_loadu_ps(p+k),power)));
+        }
+#endif
+        for (;k<K;++k) missing[k]+=p[k]*(xr2[k]*xr2[k]+xi2[k]*xi2[k]);
     }
     for (int k=0;k<K;++k) {
         const float rest=std::max(ere[k]*ere[k]+eim[k]*eim[k]-.5f*missing[k],0.f);
@@ -519,7 +561,19 @@ void EchoCanceller::State::step() {
         const auto at=std::size_t(block%R)*K,w=std::size_t(m)*K;
         float *wr=main.re.data()+w,*wi=main.im.data()+w,*p=uncertain.data()+w;
         const float *xr2=xre.data()+at,*xi2=xim.data()+at;
-        for (int k=0;k<K;++k) {
+        int k=0;
+#if defined(_M_X64) || defined(__SSE2__)
+        for (;k+4<=K;k+=4) {
+            const auto pv=_mm_loadu_ps(p+k),g=_mm_div_ps(pv,_mm_loadu_ps(norm+k));
+            const auto x=_mm_loadu_ps(xr2+k),y=_mm_loadu_ps(xi2+k),r=_mm_loadu_ps(ere+k),i=_mm_loadu_ps(eim+k);
+            _mm_storeu_ps(wr+k,_mm_add_ps(_mm_loadu_ps(wr+k),_mm_mul_ps(g,_mm_add_ps(_mm_mul_ps(x,r),_mm_mul_ps(y,i)))));
+            _mm_storeu_ps(wi+k,_mm_add_ps(_mm_loadu_ps(wi+k),_mm_mul_ps(g,_mm_sub_ps(_mm_mul_ps(x,i),_mm_mul_ps(y,r)))));
+            const auto power=_mm_add_ps(_mm_mul_ps(x,x),_mm_mul_ps(y,y));
+            const auto remain=_mm_sub_ps(_mm_set1_ps(1),_mm_mul_ps(_mm_mul_ps(_mm_set1_ps(.5f),g),power));
+            _mm_storeu_ps(p+k,_mm_mul_ps(pv,_mm_max_ps(_mm_setzero_ps(),remain)));
+        }
+#endif
+        for (;k<K;++k) {
             const float g=p[k]/norm[k];
             wr[k]+=g*(xr2[k]*ere[k]+xi2[k]*eim[k]);wi[k]+=g*(xr2[k]*eim[k]-xi2[k]*ere[k]);
             p[k]*=std::max(0.f,1-.5f*g*(xr2[k]*xr2[k]+xi2[k]*xi2[k]));
@@ -621,7 +675,8 @@ void EchoCanceller::State::step() {
         const float o=ola[i]+tmp[i]*window[i];
         ola[i]=tmp[N+i]*window[N+i];
         sum+=double(o)*o;
-        const auto v=std::lround(std::clamp(o,-32768.f,32767.f));
+        const auto clipped=std::clamp(o,-32768.f,32767.f);
+        const auto v=int(clipped+(clipped>=0?.5f:-.5f));
         out[(outHead+outSize+i)%(2*N)]=std::int16_t(v);
     }
     outSize+=N;
@@ -642,6 +697,15 @@ void EchoCanceller::farEnd(std::span<const std::int16_t> pcm) {
     }
 }
 void EchoCanceller::nearEnd(std::span<std::int16_t> pcm) {
+#if defined(_M_X64) || defined(__SSE2__)
+    // Decaying filter values below the normal float range are inaudible.
+    // Restore the caller's floating point environment when this block ends.
+    struct NormalFloats {
+        unsigned saved = _mm_getcsr();
+        NormalFloats() { _mm_setcsr(saved | 0x8040); }
+        ~NormalFloats() { _mm_setcsr(saved); }
+    } normalFloats;
+#endif
     auto &st=*s;
     for (auto &sample:pcm) {
         const float v=sample;

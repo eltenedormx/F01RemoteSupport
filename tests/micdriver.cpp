@@ -381,7 +381,7 @@ int main(int argc,char **argv) {
     int code=0;
     if (argc==3 && std::strcmp(argv[1],"--installed")==0) code=installedChecks(argv[2]);
     else if (argc==3) code=driverChecks(argv[1],argv[2]);
-    else {std::fprintf(stderr,"usage: FluxMicDriverCheck <driver bundle> <uid> | --installed <uid>\n");return 2;}
+    else {std::fprintf(stderr,"usage: F01RemoteMicDriverCheck <driver bundle> <uid> | --installed <uid>\n");return 2;}
     if (code==0) std::printf("microphone driver checks passed\n");
     return code;
 }

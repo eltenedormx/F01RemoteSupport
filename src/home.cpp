@@ -175,7 +175,7 @@ static QPixmap sidebarLogo(bool compact) {
         const int side=compact?22:28;
         QFont f=QApplication::font();f.setPixelSize(compact?15:18);f.setWeight(QFont::Bold);
         // Reserve the edition badge and row spacing in both sidebar layouts.
-        const auto title=brand::isF01() ? QStringLiteral("F01 Remote") : product;
+        const auto title=product;
         const int room=compact?66:92;
         while (f.pixelSize()>9 && QFontMetrics(f).horizontalAdvance(title)>room)
             f.setPixelSize(f.pixelSize()-1);
@@ -959,9 +959,9 @@ void Home::showHelp(QString query) {
     v->addStretch();v->addSpacing(9);
     // NOTICE asks a modified version to say so and to keep this line.
     const QString terms=tr("Free software you may share under AGPL 3.0, without warranty. See LICENSE and NOTICE.");
-    layout->addWidget(label(brand::branded?tr("%1 is a modified version of FluxDesk.").arg(product)+" "+terms+
+    layout->addWidget(label(brand::branded?tr("%1 is a modified version of the software named below.").arg(product)+" "+terms+
         "\nBased on FluxDesk, Copyright (C) 2026 The FluxDesk authors,\nhttps://github.com/Fluxdeskk/FluxDesk"
-        "\nCódigo fuente de F01 Remote Support: https://github.com/eltenedormx/F01RemoteSupport":
+        "\nCódigo fuente de F01Remote: https://f01mx.com/remote?fuente":
         tr("© 2026 The FluxDesk authors. %1").arg(terms),"note"));
     auto *actions=row(layout);
     auto *check=action(tr("Check my connection"),Icon::Wifi,"soft");actions->addWidget(check);actions->addStretch();
@@ -1021,7 +1021,7 @@ void Home::host() {
         if (Team::permissions(cfg)) return showNotice(tr("Turn off control, audio, microphones and all collaboration tools for advance approval."));
         auto name=team->member(recipient)["name"].toString();
         if (QMessageBox::question(this,tr("Preapprove one visit"),
-            tr("Allow %1 to view %2 selected display(s) without another prompt? They have %3 minutes to join with an authenticator. Viewing ends after at most 15 minutes. Keep FluxDesk open.").arg(name).arg(cfg.screens.size()).arg(cfg.options.invitationSeconds/60),
+            tr("Allow %1 to view %2 selected display(s) without another prompt? They have %3 minutes to join with an authenticator. Viewing ends after at most 15 minutes. Keep F01Remote open.").arg(name).arg(cfg.screens.size()).arg(cfg.options.invitationSeconds/60),
             QMessageBox::Yes|QMessageBox::Cancel,QMessageBox::Cancel)!=QMessageBox::Yes) return;
         cfg.options.durationSeconds=cfg.options.durationSeconds?qMin(900,cfg.options.durationSeconds):900;
         cfg.options.watermark=name+" · "+team->title();

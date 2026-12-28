@@ -76,7 +76,7 @@ public:
             text(p,{12,h-bar-22,w,22},"main*    0 errors  0 warnings                Ln 214, Col 37    Spaces: 4    UTF-8    LF    C++","#ffffff");
         } else {
             p.fillRect(0,0,w,40,QColor("#dee1e6"));p.fillRect(8,6,240,34,Qt::white);
-            const QString title=next==Browser?"FluxDesk guide":next==Sheet?"Budget 2026.xlsx":"Photos";
+            const QString title=next==Browser?"F01Remote guide":next==Sheet?"Budget 2026.xlsx":"Photos";
             text(p,{24,6,220,34},title+"      ×","#202124");
             p.fillRect(0,40,w,42,Qt::white);
             p.setRenderHint(QPainter::Antialiasing);

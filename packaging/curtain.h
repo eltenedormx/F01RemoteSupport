@@ -44,7 +44,7 @@ inline void paint(HWND window) {
     const auto held=escape ? GetTickCount64()-escape : 0;
     struct Line {std::wstring text;int size,weight;COLORREF color;};
     const Line lines[]{
-        {L"FluxDesk  \u00b7  Made by TLK Industries",unit,600,RGB(34,211,238)},
+        {L"F01Remote  \u00b7  f01mx.com",unit,600,RGB(34,211,238)},
         {L"This computer is in use from another device",unit*3/2,600,RGB(235,238,242)},
         {who.empty() ? L"" : who+L" is connected.",unit,400,RGB(150,158,170)},
         {held ? L"Keep holding. The session ends in "+std::to_wstring((holdToEnd-std::min(held,ULONGLONG(holdToEnd)))/1000+1)+L"."
@@ -117,7 +117,7 @@ inline bool cover() {
     bool ok=!areas.empty();
     for (const auto &r:areas) {
         auto window=CreateWindowExW(WS_EX_TOPMOST|WS_EX_LAYERED|WS_EX_TRANSPARENT|WS_EX_TOOLWINDOW|WS_EX_NOACTIVATE,
-            L"FluxDeskCurtain",L"FluxDesk privacy mode",WS_POPUP,r.left,r.top,r.right-r.left,r.bottom-r.top,
+            L"F01RemoteCurtain",L"F01Remote privacy mode",WS_POPUP,r.left,r.top,r.right-r.left,r.bottom-r.top,
             nullptr,nullptr,GetModuleHandleW(nullptr),nullptr);
         if (!window) {ok=false;break;}
         next.push_back(window);
@@ -157,7 +157,7 @@ inline int run(HANDLE parent,const HANDLE (&events)[5],const std::wstring &name)
     if (version.dwBuildNumber<19041) return 10; // It would be black on the other side too.
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     WNDCLASSW type{};
-    type.lpfnWndProc=&receive;type.hInstance=GetModuleHandleW(nullptr);type.lpszClassName=L"FluxDeskCurtain";
+    type.lpfnWndProc=&receive;type.hInstance=GetModuleHandleW(nullptr);type.lpszClassName=L"F01RemoteCurtain";
     type.hCursor=LoadCursorW(nullptr,MAKEINTRESOURCEW(32512 /* IDC_ARROW */));
     RegisterClassW(&type);
     for (int k=1;k<256;++k) heldKeys[k]=GetAsyncKeyState(k)&0x8000;

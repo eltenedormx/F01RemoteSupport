@@ -241,7 +241,7 @@ struct IppPrinter::State {
     QTcpServer server;
     QTimer tick;
     QElapsedTimer clock;
-    QString name="FluxDesk",info="FluxDesk",location="FluxDesk session";
+    QString name="F01Remote",info="F01Remote",location="F01Remote session";
     QByteArray path,uuid,user,password;
     quint16 port=0;
     qint64 limit=printLimit;
@@ -360,7 +360,7 @@ struct IppPrinter::State {
         QByteArray out="HTTP/1.1 "+QByteArray::number(code)+' ';
         out.append(reason);out+="\r\n";
         if (!type.isEmpty()) {out+="Content-Type: ";out.append(type);out+="\r\n";}
-        if (code==401) out+="WWW-Authenticate: Basic realm=\"FluxDesk\"\r\n";
+        if (code==401) out+="WWW-Authenticate: Basic realm=\"F01Remote\"\r\n";
         out+="Content-Length: "+QByteArray::number(body.size())+"\r\n";
         out+=c.keep?"Connection: keep-alive\r\n":"Connection: close\r\n";
         out+="Cache-Control: no-store\r\n\r\n";
@@ -502,7 +502,7 @@ struct IppPrinter::State {
             if (!c.trusted) {refuse(c,401,"Unauthorized");return false;}
             if (target!=path && target!=path+'/') {refuse(c,404,"Not Found");return false;}
             const auto page="<!doctype html><meta charset=\"utf-8\"><title>"+info.toHtmlEscaped().toUtf8()+"</title><p>"+
-                info.toHtmlEscaped().toUtf8()+" sends documents to the other computer of a FluxDesk session.</p>";
+                info.toHtmlEscaped().toUtf8()+" sends documents to the other computer of a F01Remote session.</p>";
             respond(c,200,"OK",page,"text/html; charset=utf-8",method=="HEAD");
             if (!c.keep) {c.phase=Client::Draining;c.socket->disconnectFromHost();return false;}
             return true;
@@ -640,12 +640,12 @@ struct IppPrinter::State {
         add(one("pdl-override-supported",keyword("attempted")));
         add(one("print-color-mode-default",keyword("auto")));
         add(list("print-color-mode-supported",Keyword,{"auto","color","monochrome"}));
-        add(one("printer-device-id",string(Text,"MFG:FluxDesk;MDL:Remote Printer;CMD:PDF;")));
+        add(one("printer-device-id",string(Text,"MFG:F01Remote;MDL:Remote Printer;CMD:PDF;")));
         add(one("printer-get-attributes-supported",keyword("document-format")));
         add(one("printer-info",text(info)));
         add(one("printer-is-accepting-jobs",boolean(live)));
         add(one("printer-location",text(location)));
-        add(one("printer-make-and-model",string(Text,"FluxDesk Remote Printer")));
+        add(one("printer-make-and-model",string(Text,"F01Remote Remote Printer")));
         add(one("printer-more-info",string(Uri,"http://"+host()+path)));
         add(one("printer-name",string(Name,name.toUtf8().left(maxValue))));
         add(one("printer-state",enumeration(active()?4:3)));

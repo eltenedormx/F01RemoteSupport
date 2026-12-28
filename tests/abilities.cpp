@@ -818,7 +818,7 @@ void realDesktop() {
     auto finish=qScopeGuard([&]{done=true;reader.join();});
     check(until(5000,[&]{return frames>0;}),"no picture of the ordinary desktop");
     const auto home=OpenInputDesktop(0,FALSE,GENERIC_ALL);
-    const auto other=CreateDesktopW(L"FluxDeskTest",nullptr,nullptr,0,GENERIC_ALL,nullptr);
+    const auto other=CreateDesktopW(L"F01RemoteTest",nullptr,nullptr,0,GENERIC_ALL,nullptr);
     check(home && other,"cannot create a desktop");
     constexpr COLORREF blue=RGB(24,64,140);
     DWORD thread=0;
@@ -826,7 +826,7 @@ void realDesktop() {
     std::thread painter([&]{
         SetThreadDesktop(other);
         thread=GetCurrentThreadId();
-        WNDCLASSW type{};type.lpszClassName=L"FluxDesktopTest";type.hInstance=GetModuleHandleW(nullptr);
+        WNDCLASSW type{};type.lpszClassName=L"F01RemotetopTest";type.hInstance=GetModuleHandleW(nullptr);
         type.hbrBackground=CreateSolidBrush(blue);
         type.lpfnWndProc=[](HWND w,UINT m,WPARAM a,LPARAM b)->LRESULT {
             if (m==WM_KEYDOWN && a=='K') ++keys;
@@ -900,7 +900,7 @@ void realInput() {
     RegisterClassW(&type);
     const auto screen=displays().first();
     const QRect area(screen.bounds.right()-420,screen.bounds.bottom()-460,400,400);
-    auto window=CreateWindowExW(WS_EX_TOPMOST|WS_EX_NOACTIVATE|WS_EX_TOOLWINDOW,type.lpszClassName,L"FluxDesk input test",
+    auto window=CreateWindowExW(WS_EX_TOPMOST|WS_EX_NOACTIVATE|WS_EX_TOOLWINDOW,type.lpszClassName,L"F01Remote input test",
         WS_POPUP|WS_VISIBLE|WS_BORDER,area.x(),area.y(),area.width(),area.height(),nullptr,nullptr,type.hInstance,nullptr);
     POINT before{};GetCursorPos(&before);
     auto wait=[](int ms){until(ms,[]{return false;});};
@@ -1270,7 +1270,7 @@ int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("AbilityTest");
+    app.setOrganizationName("F01Remote");app.setApplicationName("AbilityTest");
     app.setQuitOnLastWindowClosed(false);
     QSslSocket::setActiveBackend("openssl");
     const bool quic=app.arguments().contains("--quic");

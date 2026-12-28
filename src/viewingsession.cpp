@@ -86,7 +86,7 @@ ViewingSession::ViewingSession(Link *link,QString path,QObject *parent)
             qCWarning(lcInput)<<(why==Link::Uncovered::Lost?"Privacy mode ended on the other computer. Its displays can be seen there again.":
                                  "Privacy mode did not start on the other computer. Its displays can be seen there.");
         if (why==Link::Uncovered::Unavailable) tell(config.keyboardHost==KeyboardHost::Apple
-            ? tr("Privacy mode did not start. People there can see the screen. That Mac must allow FluxDesk under Accessibility and Screen Recording.")
+            ? tr("Privacy mode did not start. People there can see the screen. That Mac must allow F01Remote under Accessibility and Screen Recording.")
             : tr("Privacy mode did not start. People there can see the screen. Set it up again under Settings, Startup and sign-in on that computer."));
         else if (why==Link::Uncovered::Lost) tell(tr("Privacy mode has ended. People there can see the screen."));
         else if (was && why==Link::Uncovered::Asked) tell(tr("Privacy mode is off. People there can see the screen."));
@@ -277,7 +277,7 @@ void ViewingSession::placeNew(Viewer *w) {
 }
 void ViewingSession::start(const Config &cfg,int id,QScreen *destination) {
     number=id;control=cfg.control;begun=micros();
-    tools->setWindowTitle(tr("FluxDesk · Session %1 tools").arg(number));
+    tools->setWindowTitle(tr("F01Remote · Session %1 tools").arg(number));
     QList<Viewer *> windows;
     config=cfg;
     views.resize(cfg.screens.size());

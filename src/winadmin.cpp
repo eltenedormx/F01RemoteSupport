@@ -166,7 +166,7 @@ void watch(std::shared_ptr<Watch> w,HWND owner) {
     HANDLE helper=nullptr;
     const auto params=std::to_wstring(GetCurrentProcessId())+L" "+w->token+L" input";
     // Windows asks here, for as long as the person takes.
-    if (!startElevated(L"FluxScreen.exe",screenHelperHash,params,helper,owner)) {
+    if (!startElevated(L"F01RemoteScreen.exe",screenHelperHash,params,helper,owner)) {
         const auto error=GetLastError();
         return w->say(error==ERROR_CANCELLED?Elevation::Cancelled:Elevation::Failed);
     }
@@ -218,7 +218,7 @@ std::unique_ptr<Elevation> elevateInput(quintptr owner,std::function<void(Elevat
 }
 bool elevationSupported() {
     // FluxDesk that runs as administrator reaches those programs anyway.
-    return !screentask::administrator() && QFileInfo::exists(QCoreApplication::applicationDirPath()+"/FluxScreen.exe");
+    return !screentask::administrator() && QFileInfo::exists(QCoreApplication::applicationDirPath()+"/F01RemoteScreen.exe");
 }
 bool elevatedInput(const INPUT *events,UINT count) {
     S::Record records[S::maxRecords];

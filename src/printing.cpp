@@ -174,7 +174,7 @@ QDialog *previewPages(QWidget *parent,QList<QImage> pages,const PrintOptions &op
     auto *dialog=new QPrintPreviewDialog(printer,parent);
     QObject::connect(dialog,&QObject::destroyed,qApp,[printer]{delete printer;},Qt::QueuedConnection);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
-    dialog->setWindowTitle(options.title.isEmpty()?tr("FluxDesk · Local print preview"):"FluxDesk · "+options.title);
+    dialog->setWindowTitle(options.title.isEmpty()?tr("F01Remote · Local print preview"):"F01Remote · "+options.title);
     QObject::connect(dialog,&QPrintPreviewDialog::paintRequested,dialog,[pages=std::move(pages)](QPrinter *p){
         paintPages(*p,pages);
     });

@@ -673,7 +673,7 @@ int setupMain(int argc,char **argv) {
     const auto *person=getpwuid(st.st_uid);
     if (!person || !person->pw_dir) return fail("Unknown person.");
     store->uid=st.st_uid;store->home=QDir::cleanPath(QString::fromLocal8Bit(person->pw_dir));
-    if (store->devices.isEmpty()) return fail("No allowed devices. Allow a device in FluxDesk first.");
+    if (store->devices.isEmpty()) return fail("No allowed devices. Allow a device in F01Remote first.");
     const auto bundle=ownBundle();
     if (bundle.isEmpty()) return fail("Run the program inside its app bundle.");
     if (!selfContained(bundle,QCoreApplication::applicationFilePath(),&why)) return fail(why);

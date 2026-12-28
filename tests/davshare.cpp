@@ -253,7 +253,7 @@ int mountCheck() {
     }
     const auto keyFile=work.filePath("signin");
     check(save(keyFile,secret) && QFile::setPermissions(keyFile,QFile::ReadOwner|QFile::WriteOwner),"Sign-in file");
-    auto r=run("/sbin/mount_webdav",{"-S","-a","0","-v","FluxDesk test",url,mount},60000,keyFile);
+    auto r=run("/sbin/mount_webdav",{"-S","-a","0","-v","F01Remote test",url,mount},60000,keyFile);
     QFile::remove(keyFile);
     check(r.code==0,"mount_webdav failed: "+QString::fromUtf8(r.out));
     mounted=true;
@@ -285,7 +285,7 @@ int mountCheck() {
     check(r.code==0 && !QFile::exists(root+"/made"),"Removing a folder: "+QString::fromUtf8(r.out));++checks;
     // Finder copies extended attributes as ._ files. Whatever the drive does with them,
     // the copy itself must arrive intact.
-    check(save(work.filePath("tagged.txt"),"tagged") && run("/usr/bin/xattr",{"-w","org.fluxdesk.test","1",work.filePath("tagged.txt")}).code==0,"Tagged file");
+    check(save(work.filePath("tagged.txt"),"tagged") && run("/usr/bin/xattr",{"-w","org.f01remote.test","1",work.filePath("tagged.txt")}).code==0,"Tagged file");
     r=run("/bin/cp",{work.filePath("tagged.txt"),mount+"/tagged.txt"});
     check(load(root+"/tagged.txt")=="tagged","Copying a file with extended attributes ("+QString::number(r.code)+"): "+QString::fromUtf8(r.out));++checks;
     const auto leftovers=QDir(root).entryList(QDir::AllEntries|QDir::Hidden|QDir::System|QDir::NoDotAndDotDot);
@@ -524,6 +524,8 @@ int main(int argc,char **argv) {
         // of growing the queue of answers without end.
         {
             DriveShare flooded(root,false);
+            // Keep the reply queue saturated even on slow test machines.
+            flooded.setRate(1);
             std::vector<QByteArray> sent;
             QString why;
             QObject::connect(&flooded,&DriveShare::send,&flooded,[&](QByteArray m){sent.push_back(m);});

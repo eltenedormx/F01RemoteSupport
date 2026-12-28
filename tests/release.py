@@ -100,7 +100,7 @@ class Release(unittest.TestCase):
         labels = ET.parse(root/"en-US/FluxDesk.adml")
         policy = policies.find(".//{*}policy[@name='DirectOnly']")
         self.assertEqual(policy.get("class"), "Machine")
-        self.assertEqual(policy.get("key"), r"Software\Policies\FluxDesk")
+        self.assertEqual(policy.get("key"), r"Software\Policies\F01Remote")
         self.assertEqual(policy.get("valueName"), "DirectOnly")
         for name, value in (("enabledValue","1"),("disabledValue","0")):
             self.assertEqual(policy.find(f"{{*}}{name}/{{*}}decimal").get("value"), value)

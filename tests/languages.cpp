@@ -17,7 +17,7 @@ static void check(bool ok,const QString &what) {
 int main(int argc,char **argv) {
     QStandardPaths::setTestModeEnabled(true);
     QApplication app(argc,argv);
-    QCoreApplication::setOrganizationName("FluxDeskCheck");QCoreApplication::setApplicationName("Languages");
+    QCoreApplication::setOrganizationName("F01RemoteCheck");QCoreApplication::setApplicationName("Languages");
     QSettings().clear();
     const std::pair<QStringList,QString> wishes[]{{{"en-IN","hi-IN"},"en"},{{"gu-IN","hi-Deva-IN"},"hi"},{{"pt-PT"},"pt-BR"},{{"es-419","en-US"},"es"},
         {{"zh-Hans-CN"},"zh-CN"},{{"zh-Hant-HK"},"zh-TW"},{{"zh-TW"},"zh-TW"},{{"zh"},"zh-CN"},{{"ur-PK"},"ur"},{{"C"},"en"},{{},"en"}};
@@ -52,11 +52,11 @@ int main(int argc,char **argv) {
     check(Language::use("en") && tr("Settings")=="Settings","English did not come back");
     check(!Language::use("xx") && Language::current()=="en","A language that does not exist loaded");
     QCoreApplication::setOrganizationName("F01");
-    QCoreApplication::setApplicationName("F01 Remote Support Lite");
+    QCoreApplication::setApplicationName("F01Remote Lite");
     for (const auto &code:QStringList{"en","es"}) {
         check(Language::use(code),"F01 language missing");
-        const auto title=tr("FluxDesk  /  Session %1  /  %2  ·  %3 × %4  ·  %5");
-        check(title.startsWith("F01 Remote  /") && title.contains("%5"),"Wrong remote session title");
-        check(tr("%1 is a modified version of FluxDesk.").contains("FluxDesk"),"Missing legal attribution");
+        const auto title=tr("F01Remote  /  Session %1  /  %2  ·  %3 × %4  ·  %5");
+        check(title.startsWith("F01Remote  /") && title.contains("%5"),"Wrong remote session title");
+        check(tr("%1 is a modified version of the software named below.").contains("%1"),"Missing modified-version notice");
     }
 }

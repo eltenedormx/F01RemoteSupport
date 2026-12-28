@@ -7,7 +7,7 @@ Schowek
 Udostępniaj schowek
 Pliki
 Wyślij pliki
-Pliki z drugiego komputera trafiają do Pobrane > FluxDesk
+Pliki z drugiego komputera trafiają do Pobrane > F01Remote
 Zatrzymaj
 Wiadomości
 Skopiowano
@@ -186,11 +186,11 @@ Wersja, Twój system i typ procesora w dniach, w których używasz aplikacji. Ni
 O aplikacji %1
 Informacje
 Wersja %1
-© 2026 Autorzy FluxDesk. Wolne oprogramowanie, które możesz udostępniać na licencji AGPL 3.0, bez gwarancji.
+© 2026 Autorzy F01Remote. Wolne oprogramowanie, które możesz udostępniać na licencji AGPL 3.0, bez gwarancji.
 Projekt
 Witryna
 Kod źródłowy
-Licencja FluxDesk
+Licencja F01Remote
 Nota prawna
 Składniki
 Biblioteki sieciowe
@@ -282,7 +282,7 @@ Plik od gościa dotarł uszkodzony.
 Nie można zapisać pliku od gościa.
 Plik od gościa nie zgadza się z sumą kontrolną.
 Nie można zachować pliku od gościa.
-FluxDesk · Gość w przeglądarce
+F01Remote · Gość w przeglądarce
 Udostępnij jeden ekran
 Gość z zewnątrz może oglądać ten ekran po zatwierdzeniu. Konto nie jest wymagane. Link wygasa po pięciu minutach. Sesja trwa do 30 minut.
 Po zatwierdzeniu i tylko przy zaznaczonej opcji gość może też:
@@ -372,7 +372,7 @@ Za mało szczegółów, aby za nimi podążać. Umieść oznaczenie na krawędzi
 Oznaczenie zgubiło obiekt i jest ukryte. Wróci, jeśli obiekt wróci. W przeciwnym razie umieść je ponownie.
 Oznaczenie nie dotarło do drugiej kamery. Umieść je ponownie.
 Liczba cyfr w kodzie: %1. W tym: %2.
-FluxDesk · Narzędzia sesji
+F01Remote · Narzędzia sesji
 Dostępne tylko podczas tego połączenia.
 Cofnij dostęp do narzędzi sesji
 Zapisz plik…
@@ -421,10 +421,10 @@ Pominięto dowiązania lub nieczytelne pliki: %1.
 Plik czeka. Zamknij otwarte okno dialogowe, a potem wybierz Zapisz plik w tej sesji.
 Zapisz przychodzący plik (%1)
 Więcej opcji
-Zachowaj plik .fluxpart po rozłączeniu
+Zachowaj plik .f01part po rozłączeniu
 Wznów z częściowego pliku…
 Wybierz częściowy plik
-Częściowy plik FluxDesk (*.fluxpart)
+Częściowy plik F01Remote (*.f01part)
 Wznów z %1
 Podgląd wydruku
 Już tam jest
@@ -433,7 +433,7 @@ Zastąp
 Wybierz folder na elementy: %1 (%2)
 Upuść pliki lub foldery tutaj albo na okno sesji. Użyj opcji Przeglądaj, aby przeciągać udostępnione pliki między sesjami.
 Upuść pliki na zdalny pulpit lub otwarty folder, aby tam je zapisać. Pozostałe pliki są zapisywane w %1.
-Pobrane > FluxDesk
+Pobrane > F01Remote
 Pytaj, gdzie zapisać każdy plik
 Otwiera na tym komputerze okno Zapisz dla każdego przychodzącego pliku. Obejmuje podgląd wydruku i wznawianie częściowych plików.
 Nic nie jest przesyłane.
@@ -464,7 +464,7 @@ Nie można przygotować %1 dla drugiego komputera.
 Zapisywanie w %1 na drugim komputerze.
 Przekaż udostępniony plik
 Odebrać %1 (%2) od %3 i wysłać do %4?
-FluxDesk sprawdza prywatną kopię tymczasową, zanim zaoferuje ją odbiorcy.
+F01Remote sprawdza prywatną kopię tymczasową, zanim zaoferuje ją odbiorcy.
 Tablica
 Rysuj tutaj na niebiesko. Oglądający może też oznaczać Twoje udostępnione ekrany.
 Rysuj tutaj na niebiesko. Aby oznaczać na żywo, użyj Sesje → Oznacz ten ekran.
@@ -513,8 +513,8 @@ Zakończ udostępnianie
 Cofnij dostęp do klawiatury i myszy do końca tej sesji.
 Po tej wizycie to urządzenie będzie potrzebować nowego kodu.
 To urządzenie będzie następnym razem wymagać zatwierdzenia. Zakończ udostępnianie, aby zakończyć tę wizytę.
-Nie można usunąć zapisanego dostępu. Wyłącz w FluxDesk dostęp przed zalogowaniem.
-%1: połączenie aktywne - FluxDesk
+Nie można usunąć zapisanego dostępu. Wyłącz w F01Remote dostęp przed zalogowaniem.
+%1: połączenie aktywne - F01Remote
 %1: połączenie aktywne
 Klawiatura i mysz
 Tylko podgląd
@@ -556,7 +556,7 @@ Zatwierdź monit Windows jako administrator, aby przyznać dostęp administrator
 %1 ma dostęp administratora. Możesz go zakończyć w powiadomieniu u góry ekranu.
 Nie przyznano dostępu administratora.
 Monit Windows został anulowany. Dostęp administratora jest wyłączony.
-Nie można uruchomić dostępu administratora. Plik FluxScreen.exe musi być obok FluxDesk.
+Nie można uruchomić dostępu administratora. Plik F01RemoteScreen.exe musi być obok F01Remote.
 Dostęp administratora zakończony przez: %1.
 Dostęp administratora zakończył się, ponieważ jego program pomocniczy przestał działać.
 Dostęp administratora się zakończył.
@@ -566,7 +566,7 @@ Upuść, aby skopiować na pulpit tego komputera
 Kopiuj do: %1
 %1 nie przyjmuje plików
 Kopiuj na ten komputer
-FluxDesk · Przeglądaj udostępnione pliki
+F01Remote · Przeglądaj udostępnione pliki
 Wybierz do 96 plików. Udostępniane są tylko ich nazwy i rozmiary. Przeciągnij wiersz na sesję, aby wysłać ten plik lub o niego poprosić. Wycofaj listę, aby przestać ją udostępniać.
 Udostępnione przez Ciebie
 Udostępnione przez drugą stronę
@@ -750,15 +750,15 @@ W sesji: wyślij lub obejrzyj plik
 W sesji: przejdź do ekranu lub ułóż wszystkie obok siebie
 W sesji: jak działa połączenie
 Wolne oprogramowanie, które możesz udostępniać na licencji AGPL 3.0, bez gwarancji. Zobacz LICENSE i NOTICE.
-%1 to zmodyfikowana wersja FluxDesk.
-© 2026 Autorzy FluxDesk. %1
+
+© 2026 Autorzy F01Remote. %1
 Sprawdź moje połączenie
 Pokaż pliki dziennika
 Wybierz co najmniej jeden ekran.
 Ten komputer nie jest w sieci. Połącz się z Wi-Fi lub podłącz kabel, a potem spróbuj ponownie.
 Aby zatwierdzić z góry, wyłącz sterowanie, dźwięk, mikrofony i wszystkie narzędzia współpracy.
 Zatwierdź z góry jedną wizytę
-Czy %1 może bez kolejnego pytania oglądać wybrane ekrany (%2)? Na dołączenie z kodem uwierzytelniającym ta osoba ma minuty: %3. Oglądanie kończy się najpóźniej po 15 minutach. Nie zamykaj FluxDesk.
+Czy %1 może bez kolejnego pytania oglądać wybrane ekrany (%2)? Na dołączenie z kodem uwierzytelniającym ta osoba ma minuty: %3. Oglądanie kończy się najpóźniej po 15 minutach. Nie zamykaj F01Remote.
 Podgląd zatwierdzony z góry
 Zaproszenie dostarczone
 Czekanie, aż %1 połączy się przez %2.
@@ -997,7 +997,7 @@ Przywrócono połączenie.
 Nieobsługiwany wybór ekranów. Wybierz mniej ekranów lub mniejsze.
 Nie można utworzyć tożsamości TLS. Sprawdź obsługę OpenSSL.
 Ta sieć jest niedostępna. Odśwież listę lub wybierz Automatycznie.
-Wklej całe zaproszenie FluxDesk.
+Wklej całe zaproszenie F01Remote.
 To lokalne zaproszenie wymaga tej samej sieci. Poproś o link Automatycznie, aby połączyć się przez internet.
 Nie można utworzyć bezpiecznego zaproszenia.
 Sparuj te komputery ponownie, używając nowego zaproszenia.
@@ -1010,7 +1010,7 @@ Połączenia internetowe są wyłączone. Włącz je w Ustawieniach lub dołącz
 Nie można rozpocząć połączenia. Sprawdź sieć i spróbuj ponownie.
 Nie można wpuścić kolejnego oglądającego.
 Drugi oglądający wychodzi przed rozpoczęciem sesji.
-Nie można połączyć się z tym komputerem. Upewnij się, że FluxDesk jest otwarty i nadal masz dostęp.
+Nie można połączyć się z tym komputerem. Upewnij się, że F01Remote jest otwarty i nadal masz dostęp.
 Nieprawidłowe zaproszenie internetowe.
 Nieprawidłowy strumień internetowy.
 Połączenie nie powiodło się.
@@ -1173,7 +1173,7 @@ Bezczynność
 Sprawdzanie…
 Sprawdzanie, czy ten komputer jest osiągalny.
 Gotowy do połączenia.
-Nie odpowiada. FluxDesk jest tam zamknięty lub trwa już sesja albo komputer jest wyłączony.
+Nie odpowiada. F01Remote jest tam zamknięty lub trwa już sesja albo komputer jest wyłączony.
 Brak dostępu
 Ten komputer już nie zezwala temu urządzeniu. Poproś o nowy kod.
 Połączono
@@ -1192,7 +1192,7 @@ to nie jest czytelny plik PDF (błąd QPdfDocument %1)
 rozpoczęcie drukowania
 rozpoczęcie strony %1 z %2
 zakończenie drukowania
-FluxDesk · Lokalny podgląd wydruku
+F01Remote · Lokalny podgląd wydruku
 Program lpadmin się nie uruchomił, więc nie można dodać drukarki.
 Dodanie drukarki wymaga uprawnień administratora na tym komputerze.
 Dodanie drukarki wymaga tutaj konta administratora lub członkostwa w grupie lpadmin.
@@ -1271,7 +1271,7 @@ poradnik parowanie instrukcje
 Sprawdź aktualizacje
 aktualizacja uaktualnienie nowa wersja wydanie pobierz instaluj
 mcp model context protocol claude code codex cursor copilot gemini vs code agent automatyzacja ai asystent
-%1:%2 próbuje przekazać sesję do %3. FluxDesk nie podąża za takimi przekierowaniami, ponieważ nie może porównać certyfikatu tamtego komputera z zaufanym i wysłałby mu Twoje hasło. Połącz się z tamtym komputerem bezpośrednio.
+%1:%2 próbuje przekazać sesję do %3. F01Remote nie podąża za takimi przekierowaniami, ponieważ nie może porównać certyfikatu tamtego komputera z zaufanym i wysłałby mu Twoje hasło. Połącz się z tamtym komputerem bezpośrednio.
 inny komputer
 Nie można uruchomić wątku połączenia.
 FreeRDP odrzuca ustawienia połączenia.
@@ -1284,18 +1284,18 @@ Hasło wygasło. Najpierw zmień je na tamtym komputerze.
 To konto nie może logować się zdalnie. Administrator komputera może dodać je do użytkowników pulpitu zdalnego.
 Nie można znaleźć %1.
 Nie można połączyć się z %1. Sprawdź, czy Pulpit zdalny jest włączony i dozwolony w zaporze.
-Komputer pod adresem %1 nie zgadza się na bezpieczne połączenie Pulpitu zdalnego. FluxDesk wymaga TLS lub uwierzytelniania na poziomie sieci.
+Komputer pod adresem %1 nie zgadza się na bezpieczne połączenie Pulpitu zdalnego. F01Remote wymaga TLS lub uwierzytelniania na poziomie sieci.
 Szyfrowane połączenie z %1 nie powiodło się.
 Komputer zakończył sesję. %1
 Pulpit zdalny nie powiódł się. %1
 Komputer zakończył sesję.
-Komputer oferuje tylko własne szyfrowanie RDP, którego FluxDesk nie używa.
+Komputer oferuje tylko własne szyfrowanie RDP, którego F01Remote nie używa.
 Uwierzytelnianie na poziomie sieci
 Nie można przygotować połączenia.
-Komputer wysłał certyfikat, którego FluxDesk nie może odczytać.
-Certyfikat %1:%2 zmienił się od czasu, gdy został uznany za zaufany, więc FluxDesk nie nawiązał połączenia. Ktoś może przechwytywać połączenie.\n\nZaufany: %3\nOferowany: %4\n\nJeśli administrator komputera wymienił certyfikat, porównaj oferowany odcisk na tamtym komputerze, a potem wybierz Zapomnij certyfikat i połącz się ponownie.
+Komputer wysłał certyfikat, którego F01Remote nie może odczytać.
+Certyfikat %1:%2 zmienił się od czasu, gdy został uznany za zaufany, więc F01Remote nie nawiązał połączenia. Ktoś może przechwytywać połączenie.\n\nZaufany: %3\nOferowany: %4\n\nJeśli administrator komputera wymienił certyfikat, porównaj oferowany odcisk na tamtym komputerze, a potem wybierz Zapomnij certyfikat i połącz się ponownie.
 nieczytelny wpis
-Certyfikat komputera nie został uznany za zaufany, więc FluxDesk nie nawiązał połączenia.
+Certyfikat komputera nie został uznany za zaufany, więc F01Remote nie nawiązał połączenia.
 Zdalny ekran
 RDP · %1
 Udostępniaj schowek
@@ -1319,7 +1319,7 @@ Konto
 Opcjonalne
 Domena
 Sprawdź certyfikat komputera
-FluxDesk nie ma jeszcze zapisanego połączenia z %1:%2. Zanim przejdziesz dalej, porównaj odcisk z tym, który pokazuje komputer. W Windows narzędzie certlm.msc pokazuje odcisk palca w sekcji Pulpit zdalny, Certyfikaty. FluxDesk zapamięta ten certyfikat i później odrzuci inny.
+F01Remote nie ma jeszcze zapisanego połączenia z %1:%2. Zanim przejdziesz dalej, porównaj odcisk z tym, który pokazuje komputer. W Windows narzędzie certlm.msc pokazuje odcisk palca w sekcji Pulpit zdalny, Certyfikaty. F01Remote zapamięta ten certyfikat i później odrzuci inny.
 Odcisk SHA-256
 Odcisk palca Windows (SHA-1)
 Wystawiony dla: %1\nWystawiony przez: %2\nWażny od %3 do %4%5
@@ -1342,16 +1342,16 @@ Aby używać tego na ekranie logowania, wybierz Zaktualizuj dostęp przed zalogo
 Także przed zalogowaniem
 Jeszcze niezatwierdzone przez Windows
 Usuń dostęp
-Nie można usunąć dostępu. Zamknij FluxDesk i sprawdź ustawienia.
+Nie można usunąć dostępu. Zamknij F01Remote i sprawdź ustawienia.
 Nie można usunąć dostępu przed zalogowaniem. Wyłącz go w sekcji Uruchamianie i logowanie.
 SSH dla urządzeń z klawiaturą i myszą
 Mogą one łączyć się z serwerem SSH tego komputera przez %1. Nadal wymaga on tutejszego konta.
-Zakończ FluxDesk
+Zakończ F01Remote
 Połączenie zostało utracone. Wizyta będzie trwać dalej sama, jeśli host odpowie na czas. Wybierz Przestań próbować, aby ją zakończyć.
 Host nie odpowiedział na czas. Poproś o nowy kod.
 Ta wizyta jest dozwolona jednorazowo. Nie można zapisać dostępu. Zobacz Ustawienia, Dostęp.
 Ten komputer nadal może łączyć się bez pytania, zgodnie z wcześniejszym wyborem.
-Nie można tego zmienić. Zamknij FluxDesk, aby przestać przyjmować połączenia.
+Nie można tego zmienić. Zamknij F01Remote, aby przestać przyjmować połączenia.
 Następnym razem musi zapytać ponownie. Ta wizyta trwa, dopóki jej nie zakończysz.
 Zapisany dostęp jest niedostępny. Sparuj komputery ponownie.
 Zapisany dostęp jest niedostępny. %1
@@ -1361,7 +1361,7 @@ To urządzenie ma zapisany dostęp.
    ·   Tryb prywatności
 Ekrany się zmieniły. Pokaż nowy kod dla tego urządzenia.
 Dokument
-Sesja FluxDesk
+Sesja F01Remote
 Brak wolnego portu lokalnego dla drukarki.
 Nie można utworzyć folderu na drukowane dokumenty.
 Wydrukowany dokument
@@ -1395,14 +1395,14 @@ Drugi komputer drukuje na „%1”. Dokumenty drukują się tutaj na Twojej druk
 Drugi komputer drukuje na „%1”. Dokumenty otwierają się tutaj w podglądzie wydruku.
 Udostępnianie drukarek
 Pozwolić drugiemu komputerowi drukować na drukarkach tego komputera?
-Dodaje to tam drukarkę o nazwie „FluxDesk – %1”. Każdy dokument otwiera się tutaj w podglądzie wydruku, zanim cokolwiek się wydrukuje, chyba że włączysz drukowanie bez pytania. Możesz przerwać w każdej chwili, a drukarka zniknie po zakończeniu sesji.
+Dodaje to tam drukarkę o nazwie „F01Remote – %1”. Każdy dokument otwiera się tutaj w podglądzie wydruku, zanim cokolwiek się wydrukuje, chyba że włączysz drukowanie bez pytania. Możesz przerwać w każdej chwili, a drukarka zniknie po zakończeniu sesji.
 Dodaj drukarkę
-Druga osoba oferuje swoje drukarki. Dodać na tym komputerze drukarkę o nazwie „FluxDesk – %1”?
+Druga osoba oferuje swoje drukarki. Dodać na tym komputerze drukarkę o nazwie „F01Remote – %1”?
 Programy tutaj mogą na niej drukować do końca sesji lub do czasu, gdy ktoś z Was to przerwie. Każdy dokument trafia do drugiej osoby jako PDF.
 Druga osoba oferuje swoje drukarki. Odpowiedz w narzędziach sesji.
 „%1” został pominięty, ponieważ inne dokumenty czekały na otwarty podgląd.
 „%1” otworzy się po zamknięciu otwartego podglądu.
-Nie można pokazać „%1”. FluxDesk drukuje niezaszyfrowane pliki PDF do 12 stron i 20 MiB.
+Nie można pokazać „%1”. F01Remote drukuje niezaszyfrowane pliki PDF do 12 stron i 20 MiB.
 Wydrukowano „%1” na %2.
 „%1” jest gotowy. Wybierz drukarkę w podglądzie.
 Komputer
@@ -1644,13 +1644,13 @@ Wpisz nazwę lub adres komputera.
 Wpisz port od 1 do 65535.
 Wpisz nazwę swojego konta na tamtym komputerze.
 Wpisz każdy komputer po drodze jako user@host lub user@host:port.
-Twoja konfiguracja OpenSSH łączy się z tym komputerem przez ProxyCommand, którego FluxDesk nie uruchamia. Wybierz Edytuj, aby zapisać go tutaj, i wpisz komputery po drodze w polu Przez.
+Twoja konfiguracja OpenSSH łączy się z tym komputerem przez ProxyCommand, którego F01Remote nie uruchamia. Wybierz Edytuj, aby zapisać go tutaj, i wpisz komputery po drodze w polu Przez.
 Wpisz każdą zmienną jako NAME=value.
 Połącz się raz z pulpitem komputera %1, z klawiaturą i myszą. Potem SSH działa samo.
 Poproś o nowe zaproszenie, aby ponownie sparować te komputery.
 %1 jest osiągalny tylko we własnej sieci. Dołącz do niej.
 Ten komputer nie jest już zapisany. Poproś o nowe zaproszenie.
-Twoja konfiguracja OpenSSH prowadzi do %1 przez ProxyCommand albo w kółko, a FluxDesk nie może tego odtworzyć.
+Twoja konfiguracja OpenSSH prowadzi do %1 przez ProxyCommand albo w kółko, a F01Remote nie może tego odtworzyć.
 Twoja przestrzeń robocza zezwala na tym komputerze tylko na własne połączenia.
 Port %1
 Proxy SOCKS: tutaj %1
@@ -1675,7 +1675,7 @@ Wpisz, gdzie zapisać klucz.
 Hasła klucza się różnią.
 Nowe połączenie SSH
 Edytuj połączenie SSH
-FluxDesk nie używa tych ustawień z Twojej konfiguracji OpenSSH: %1.
+F01Remote nie używa tych ustawień z Twojej konfiguracji OpenSSH: %1.
 Wpisz zamiast tego komputery po drodze w polu Przez.
 server.example.org lub 192.168.1.20
 Twoja nazwa użytkownika na tamtym komputerze
@@ -1754,7 +1754,7 @@ Powłoka zakończyła działanie.
 Program zakończył się sygnałem %1.
 Program zakończył się kodem %1.
 Program zakończył działanie.
-%1 · przez FluxDesk
+%1 · przez F01Remote
 Przygotowywanie…
 Nie można otworzyć tego połączenia
 Sprawdź jego ustawienia.
@@ -1790,7 +1790,7 @@ Zachowaj oba
 Pomiń
 Tak samo dla pozostałych
 Logowanie kluczem
-FluxDesk doda publiczną część Twojego klucza do Twojego konta na %1. Potem możesz logować się bez hasła.
+F01Remote doda publiczną część Twojego klucza do Twojego konta na %1. Potem możesz logować się bez hasła.
 Utwórz nowy klucz…
 Dodaj klucz
 Dodawanie klucza…
@@ -1800,7 +1800,7 @@ Klucz został dodany.
  Następne logowanie go użyje.
  Aby używać go od teraz, zapisz to połączenie z plikiem klucza %1.
 Komputer: %1
-%1, przez FluxDesk
+%1, przez F01Remote
 Konto: %1
 Przez: %1
 Klucz komputera: %1
@@ -1845,15 +1845,15 @@ Port otwiera się na serwerze. Połączenia z nim trafiają pod adres wpisany tu
 Otwórz tunel
 Wpisz nazwę lub adres, bez URL.
 Wyłącz
-Nie można skonfigurować. Użyj kompletnego folderu FluxDesk i zatwierdź monit Windows jako administrator.
+Nie można skonfigurować. Użyj kompletnego folderu F01Remote i zatwierdź monit Windows jako administrator.
 Nie można wyłączyć. Zatwierdź monit Windows jako administrator.
 Dostęp przed zalogowaniem jest włączony. %1 może połączyć się z tym komputerem PC po ponownym uruchomieniu, na ekranie logowania i gdy jest zablokowany. Windows nadal wymaga tam hasła.
 Twoje dozwolone urządzenie
 Wszystkie dozwolone urządzenia (%1)
-Dostęp przed zalogowaniem używa innej wersji FluxDesk. Zaktualizuj go do tej wersji.
+Dostęp przed zalogowaniem używa innej wersji F01Remote. Zaktualizuj go do tej wersji.
 Jedno z dozwolonych urządzeń nie jest jeszcze objęte dostępem przed zalogowaniem. Zaktualizuj go, aby obejmował wszystkie dozwolone urządzenia.
 Zaktualizuj dostęp przed zalogowaniem
-Inne konto lub wydanie FluxDesk na tym komputerze PC ma skonfigurowany dostęp przed zalogowaniem. Może być tylko jedno.
+Inne konto lub wydanie F01Remote na tym komputerze PC ma skonfigurowany dostęp przed zalogowaniem. Może być tylko jedno.
 Użyj zamiast tego tego konta
 Tryb prywatności jest skonfigurowany. 
 Aby łączyć się z tym komputerem PC, zanim ktokolwiek się zaloguje, najpierw zezwól urządzeniu. Połącz się z niego raz i zaznacz Zawsze zezwalaj.
@@ -1964,12 +1964,12 @@ Tylko te osoby
 Tylko te osoby (opcjonalnie)
 Zezwalaj na sterowanie klawiaturą i myszą
 Zasady zespołu pozwalają tylko na podgląd.
-Gdy FluxDesk jest tutaj otwarty i zalogowany, wybrane osoby mogą łączyć się bez pytania. Wskazane osoby muszą też należeć do wybranej grupy. Powiadomienie pokazuje, kto jest połączony, i pozwala zakończyć wizytę. Wyłączenie tej opcji od razu kończy trwającą wizytę.
+Gdy F01Remote jest tutaj otwarty i zalogowany, wybrane osoby mogą łączyć się bez pytania. Wskazane osoby muszą też należeć do wybranej grupy. Powiadomienie pokazuje, kto jest połączony, i pozwala zakończyć wizytę. Wyłączenie tej opcji od razu kończy trwającą wizytę.
 Zapisz
 Nazwij ten komputer i wybierz do 32 grup o prawidłowych nazwach.
 Pomoc bez nadzoru wymaga X11. Wybór ekranu w Wayland za każdym razem pyta kogoś o zgodę.
 Zapisywanie…
-Włączone. Przestrzeń robocza pokazuje ten komputer na liście, gdy FluxDesk jest otwarty i zalogowany.
+Włączone. Przestrzeń robocza pokazuje ten komputer na liście, gdy F01Remote jest otwarty i zalogowany.
 Wyłączone. Trwająca wizyta została zakończona.
 Wyłączone na tym komputerze. %1
 Komputery, którym możesz pomagać
@@ -2003,7 +2003,7 @@ Bezpośrednio
 Dotyk przesuwa wskaźnik. Przełącz na dotyk bezpośredni
 Dotyk działa tam, gdzie dotykasz. Przełącz na gładzik
 Przekroczono czas przesyłania.
-Ten plik jest za duży dla wersji FluxDesk na drugim komputerze. Zaktualizuj tam FluxDesk, aby wysyłać pliki większe niż 1 GiB.
+Ten plik jest za duży dla wersji F01Remote na drugim komputerze. Zaktualizuj tam F01Remote, aby wysyłać pliki większe niż 1 GiB.
 Wybierz czytelny, zwykły plik o przenośnej nazwie.
 Nie można utworzyć prywatnego folderu tymczasowego.
 Za mało wolnego miejsca na %1 (%2).
@@ -2012,7 +2012,7 @@ Nie można otworzyć miejsca docelowego.
 Nie można utworzyć folderu na odebrane pliki.
 Wybierz nowe miejsce docelowe dla przesyłania z możliwością wznowienia.
 Nie można tu utworzyć częściowego pliku.
-Wybierz niekompletny częściowy plik FluxDesk dla tej oferty.
+Wybierz niekompletny częściowy plik F01Remote dla tej oferty.
 Nie można przygotować częściowego pliku.
 Połączenie zakończone.
 Poza limitem rozmiaru podglądu.
@@ -2194,13 +2194,13 @@ W użyciu na drugim komputerze
 Dołączone
 Tutaj pojawiają się urządzenia użyczane przez drugą osobę. O każdym decydujesz osobno. Programy tutaj mogą używać dołączonego urządzenia, dopóki go nie usuniesz lub nie skończy się sesja.
 Użycz urządzenie tego komputera drugiemu. Opuszcza ten komputer, dopóki nie przestaniesz go udostępniać lub nie skończy się sesja. Klawiatury, myszy i koncentratory zostają tutaj.
-Ten komputer nie ma klienta USB/IP znanego FluxDesk. Urządzenia można dołączać w Linux i Windows.
+Ten komputer nie ma klienta USB/IP znanego F01Remote. Urządzenia można dołączać w Linux i Windows.
 Nic nie jest jeszcze udostępnione.
 Zdecyduj…
 Dołącz teraz
 Polecenie dołączania jest tu niedostępne.
 Polecenie dołączania
-Ta kopia FluxDesk nie może udostępniać urządzeń USB.
+Ta kopia F01Remote nie może udostępniać urządzeń USB.
 Szukanie urządzeń…
 Zostaje na tym komputerze.
 Programy tutaj mogą go używać, dopóki go nie usuniesz lub nie skończy się sesja.
@@ -2238,7 +2238,7 @@ Limit hosta
 Wydajność
 Statystyki strumienia
 Rozłącz wszystkie ekrany w tej sesji
-FluxDesk  /  Sesja %1  /  %2  ·  %3 × %4  ·  %5
+F01Remote  /  Sesja %1  /  %2  ·  %3 × %4  ·  %5
   ·  Wprowadzanie do sesji: %1
   ·  Mikrofon włączony
 Nowe ekrany wirtualne pasują do Twojego monitora
@@ -2261,7 +2261,7 @@ Sesja %1  /  %2  ·  %3
 Monitor %1%2   ·   %3   ·   %4 × %5
 Otwórz nowy ekran na
 Monitor z wolnym miejscem
-Monitor z najmniejszą liczbą okien FluxDesk. Otwarte okna zostają na miejscu.
+Monitor z najmniejszą liczbą okien F01Remote. Otwarte okna zostają na miejscu.
 Okna: %1
 1 okno
 Host może włączyć Udostępnianie plików w sekcji Udostępnij przed połączeniem.
@@ -2305,7 +2305,7 @@ Otworzyć zabezpieczenia Windows na drugim komputerze? Udostępnianie ekranu mo�
 Zabezpieczenia Windows
 Niektóre kolory zostają bez zmian. Drugi komputer nie podaje profilu kolorów dla każdego ekranu.
 Tryb prywatności jest włączony. Tamtejsze ekrany są ciemne, a klawiatura i mysz są zablokowane.
-Tryb prywatności się nie uruchomił. Osoby po tamtej stronie widzą ekran. Tamten Mac musi zezwolić FluxDesk w sekcjach Dostępność i Nagrywanie ekranu.
+Tryb prywatności się nie uruchomił. Osoby po tamtej stronie widzą ekran. Tamten Mac musi zezwolić F01Remote w sekcjach Dostępność i Nagrywanie ekranu.
 Tryb prywatności się nie uruchomił. Osoby po tamtej stronie widzą ekran. Skonfiguruj go ponownie na tamtym komputerze w Ustawieniach, w sekcji Uruchamianie i logowanie.
 Tryb prywatności się zakończył. Osoby po tamtej stronie widzą ekran.
 Tryb prywatności jest wyłączony. Osoby po tamtej stronie widzą ekran.
@@ -2317,7 +2317,7 @@ Nikt się nie połączy, dopóki nie zostanie znów włączony.
 Tryb awaryjny uruchamia tylko podstawowe sterowniki. Kolejne ponowne uruchomienie jest już normalne.
 Zapisany komputer otworzy tę sesję ponownie, gdy wróci.
 Pad %1 działa na drugim komputerze.
-FluxDesk · Narzędzia sesji %1
+F01Remote · Narzędzia sesji %1
 Host nie zezwala w tej sesji na schowek, pliki ani wiadomości.
 Przeglądaj udostępnione pliki
 Oznacz ten ekran
@@ -2338,7 +2338,7 @@ Szyfrowane połączenie VNC nie powiodło się: %1
 Połączenie VNC nie powiodło się: %1
  Aktualizacja obrazu zawierała prostokąt %1 o rozmiarze %2 × %3 w punkcie %4,%5 na ekranie %6 × %7.
  Przedstawiony SHA-256 %1, zaufany %2.
-%1 Ktoś może przechwytywać połączenie. FluxDesk nie zalogował się.
+%1 Ktoś może przechwytywać połączenie. F01Remote nie zalogował się.
 Nie można zaszyfrować dla RSA-AES.
 Serwer VNC wysłał uszkodzone lub sfałszowane zaszyfrowane dane.
 Serwer VNC wciąż wysyłał dane, choć powinien czekać na Twoją odpowiedź.
@@ -2410,12 +2410,12 @@ Serwer VNC wysłał zbyt duży wskaźnik.
 Serwer VNC wysłał aktualizację, która wielokrotnie zamalowuje cały ekran.
 Serwer VNC wysłał nieprawidłowy tekst schowka.
 VNC · %1
-Gdy to jest włączone, nowo skopiowany tekst trafia do drugiego schowka. FluxDesk zapamiętuje ten wybór dla tego komputera.
+Gdy to jest włączone, nowo skopiowany tekst trafia do drugiego schowka. F01Remote zapamiętuje ten wybór dla tego komputera.
 Zapomnij zapisaną tożsamość
 Tylko jeśli certyfikat lub klucz komputera celowo wymieniono.
 Szyfrowane, ale tożsamość tego komputera nie jest zweryfikowana. To chroni przed podsłuchem, ale nie przed kimś, kto może przechwycić połączenie.
 Nieszyfrowane. VNC wysyła ekran, naciśnięcia klawiszy i schowek bez zabezpieczeń. Używaj tego tylko w VPN lub przez tunel SSH do 127.0.0.1.
-Zapomnieć certyfikat lub klucz i szyfrowanie, które FluxDesk pamięta dla %1?\n\nZrób to tylko wtedy, gdy wiesz, że certyfikat lub klucz komputera został wymieniony. Przy następnym połączeniu zobaczysz prośbę o sprawdzenie nowego odcisku.
+Zapomnieć certyfikat lub klucz i szyfrowanie, które F01Remote pamięta dla %1?\n\nZrób to tylko wtedy, gdy wiesz, że certyfikat lub klucz komputera został wymieniony. Przy następnym połączeniu zobaczysz prośbę o sprawdzenie nowego odcisku.
 Zapomniano. Otwórz VNC ponownie, aby sprawdzić nową tożsamość komputera.
  Tożsamość komputera nie jest zweryfikowana, więc ktoś przechwytujący połączenie mógłby otrzymać te dane logowania.
 Ten komputer prosi o nazwę konta i hasło. Nic nie jest zapisywane.%1
@@ -2425,7 +2425,7 @@ Nieszyfrowane połączenie VNC
 %1 oferuje VNC tylko bez szyfrowania. Każdy na drodze sieciowej między dwoma komputerami może oglądać ekran i to, co piszesz, oraz próbować odgadnąć hasło VNC na podstawie przechwyconych danych.\n\nKontynuuj tylko w VPN lub zaufanej sieci prywatnej. Aby chronić sesję, włącz na tamtym komputerze VeNCrypt z TLS albo przekieruj port VNC przez tunel SSH i połącz się z 127.0.0.1.
 Połącz w moim VPN
 Sprawdź tożsamość komputera
-Nic na tym komputerze nie potwierdza, że to na pewno %1. Porównaj poniższy odcisk z pokazanym na tamtym komputerze i kontynuuj tylko, jeśli się zgadzają. FluxDesk zapamięta go dla %2 i odrzuci inny.
+Nic na tym komputerze nie potwierdza, że to na pewno %1. Porównaj poniższy odcisk z pokazanym na tamtym komputerze i kontynuuj tylko, jeśli się zgadzają. F01Remote zapamięta go dla %2 i odrzuci inny.
 Brak wyników. Spróbuj innej nazwy lub wyczyść filtr.
 Kiedy
 Wygasa
@@ -2443,11 +2443,11 @@ Zapisywanie wideo, dźwięku i zrzutów ekranu
 Dźwięk systemowy
 Mikrofony
 Pomoc przez kamerę
-Pobrane do %1. Zwróć po zakończeniu. FluxDesk nie zapisuje tego sekretu.
+Pobrane do %1. Zwróć po zakończeniu. F01Remote nie zapisuje tego sekretu.
 Sekret
-Skopiowano. FluxDesk wyczyści schowek za 30 sekund.
+Skopiowano. F01Remote wyczyści schowek za 30 sekund.
 Współpraca
-Wybierz, na co zezwolić przy następnym udostępnianiu. Pliki są zapisywane tam, gdzie zostaną upuszczone, lub w Pobrane > FluxDesk. Obrazy wymagają przyjęcia. Gdy schowek jest włączony, skopiowany tekst i obrazy są przekazywane w obie strony.
+Wybierz, na co zezwolić przy następnym udostępnianiu. Pliki są zapisywane tam, gdzie zostaną upuszczone, lub w Pobrane > F01Remote. Obrazy wymagają przyjęcia. Gdy schowek jest włączony, skopiowany tekst i obrazy są przekazywane w obie strony.
 Pomoc przez kamerę · każda osoba włącza własną kamerę
  min
 Bez lokalnego limitu
@@ -2457,7 +2457,7 @@ Długość sesji
 Limit bezczynności
 Znak wodny
 Czas bezczynności liczy się od ostatniego zdalnego działania lub działania we współpracy. Samo oglądanie to bezczynność. Limity zespołu i wymagane znaki wodne mają pierwszeństwo.
-Przestrzenie robocze FluxDesk
+Przestrzenie robocze F01Remote
 Użyj Osobiste
 Rozłącz wszystkie sesje przed zmianą przestrzeni roboczej.
  · Dział: %1
@@ -2543,8 +2543,8 @@ Zezwalaj na zatwierdzone prace konserwacyjne z tej przestrzeni roboczej
 Tylko diagnostyka
 Konserwacja
 Zezwól na konserwację
-Zezwolić administratorom na uruchamianie podpisanych skryptów konserwacyjnych, instalowanie podpisanych pakietów oprogramowania i uruchamianie podpisanych przepływów pracy na tym urządzeniu, gdy działa FluxDesk? Tylko diagnostyka jedynie zbiera informacje.
-Dozwolone. To urządzenie co minutę sprawdza zatwierdzone zadania, gdy działa FluxDesk.
+Zezwolić administratorom na uruchamianie podpisanych skryptów konserwacyjnych, instalowanie podpisanych pakietów oprogramowania i uruchamianie podpisanych przepływów pracy na tym urządzeniu, gdy działa F01Remote? Tylko diagnostyka jedynie zbiera informacje.
+Dozwolone. To urządzenie co minutę sprawdza zatwierdzone zadania, gdy działa F01Remote.
 Przestań zezwalać
 Zadania w tle są wyłączone dla tego urządzenia.
 Historia zadań
@@ -2573,7 +2573,7 @@ Eksportuj terminy
 Kalendarz (*.ics)
 Przechowywane w przestrzeni roboczej. Nie wpisuj sekretów.
 Diagnostyka
-FluxDesk %1 · %2 · %3 · wątki: %4 · ekrany: %5 · wolne na woluminie systemowym: %6 GiB
+F01Remote %1 · %2 · %3 · wątki: %4 · ekrany: %5 · wolne na woluminie systemowym: %6 GiB
 Tu wstaw szkic danych o systemie do sprawdzenia. Wyślij przyciskiem Odpowiedz.
 Odpowiedz
 Przydziel i usuń rezerwację
@@ -2658,7 +2658,7 @@ Uruchom raport
 Brak zatwierdzeń w tym okresie.
 Sekundy są liczone od zatwierdzenia do ostatniego udanego sprawdzenia autoryzacji.
 Wczytaj dziennik audytu
-Przez FluxDesk
+Przez F01Remote
 Konfiguracja OpenSSH
 Zapisane tutaj
 Chronione
@@ -2716,7 +2716,7 @@ Przenieś do kosza
 Nagrania się zmieniły. Przejrzyj czyszczenie ponownie.
 Przeniesione do kosza: %1. Pominięte: %2.
 Nie można zaktualizować indeksu.
-Terminale, pliki i tunele na dowolnym komputerze z serwerem SSH. Zapisane komputery FluxDesk nie potrzebują adresu.
+Terminale, pliki i tunele na dowolnym komputerze z serwerem SSH. Zapisane komputery F01Remote nie potrzebują adresu.
 Adres
 ssh me@server.example.org
 Adres lub polecenie SSH
@@ -2734,12 +2734,12 @@ Otwórz pliki
 Edytuj…
 Usuń…
 Utwórz klucz…
-Komputery bez FluxDesk
+Komputery bez F01Remote
 Otwieraj je przez VNC lub Pulpit zdalny Windows albo wybudzaj je przez sieć.
 Adres MAC
 Host lub IP
 Identyfikator hosta
-Na razie nic tu nie ma. Komputery z FluxDesk nie potrzebują tej listy: połącz się z nimi za pomocą kodu.
+Na razie nic tu nie ma. Komputery z F01Remote nie potrzebują tej listy: połącz się z nimi za pomocą kodu.
 Szukaj według nazwy, grupy lub adresu
 Edytuj komputer
 Nadaj mu nazwę i podaj jego adres w sieci. Adres MAC służy tylko do wybudzania.
@@ -2764,7 +2764,7 @@ Dla komputerów Mac z włączonym Udostępnianiem ekranu i innych serwerów VNC
 Najpierw edytuj komputer i zapisz jego adres.
 Otwarto przeglądarkę VNC.
 Pulpit zdalny Windows
-W FluxDesk
+W F01Remote
 Otwarto klienta RDP.
 Aplikacja Pulpit zdalny Windows
 VNC w innej aplikacji
@@ -2779,7 +2779,7 @@ Najpierw zapisz nazwę lub adres komputera z Windows.
 Logowanie Windows
 Otworzyć %1 w aplikacji Pulpit zdalny Windows?
 Zainstaluj zgodnego klienta Pulpitu zdalnego, aby logować się do Windows.
-Podpisany link FluxDesk…
+Podpisany link F01Remote…
 Porównuje link z zapisanym identyfikatorem hosta
 Wybudź
 Aby go wybudzić, najpierw edytuj komputer i zapisz jego adres MAC.

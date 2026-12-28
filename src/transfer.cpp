@@ -84,7 +84,7 @@ bool Transfer::offer(QString path,ForwardCopy copy,ForwardCopy kept) {
             QString("it has %1, more than the limit of %2.").arg(Log::size(source.size()),Log::size(most)):
             QString("it is not a readable regular local file with a portable name."));
         const bool large=source.isOpen() && source.size()>most;
-        reset(large?tr("This file is too large for the version of FluxDesk on the other computer. Update it there to send files over 1 GiB.")
+        reset(large?tr("This file is too large for the version of F01Remote on the other computer. Update it there to send files over 1 GiB.")
                    :tr("Choose a readable regular file with a portable name."));
         return false;
     }
@@ -158,7 +158,7 @@ void Transfer::acceptInto(const QString &directory,const QString &otherwise) {
     if (!fits(saveFolder)) return;
     if (bundle) {
         // Like the staging file below, it shows whether the folder can be written.
-        QTemporaryFile probe(QDir(saveFolder).filePath(".fluxdesk-XXXXXX.part"));
+        QTemporaryFile probe(QDir(saveFolder).filePath(".f01remote-XXXXXX.part"));
         if (!probe.open()) {
             const auto why=QDir::toNativeSeparators(saveFolder)+": "+probe.errorString();
             if (!otherwise.isEmpty()) {
@@ -172,7 +172,7 @@ void Transfer::acceptInto(const QString &directory,const QString &otherwise) {
         hash.reset();done=confirmed=0;state=Receiving;progress();acknowledge();
         return;
     }
-    staging=std::make_unique<QTemporaryFile>(QDir(saveFolder).filePath(".fluxdesk-XXXXXX.part"));
+    staging=std::make_unique<QTemporaryFile>(QDir(saveFolder).filePath(".f01remote-XXXXXX.part"));
     if (!staging->open() || staging->fileName().isEmpty()) {
         const auto why=QDir::toNativeSeparators(saveFolder)+": "+staging->errorString();
         if (!otherwise.isEmpty()) {
@@ -206,7 +206,7 @@ void Transfer::acceptResumable(const QString &path,const QString &partial) {
     if (target.exists() || target.isSymLink())
         return reset(tr("Choose a new destination for a resumable transfer."),true,QDir::toNativeSeparators(path));
     destination=target.absoluteFilePath();
-    staging=std::make_unique<QTemporaryFile>(destination+".XXXXXX.fluxpart");
+    staging=std::make_unique<QTemporaryFile>(destination+".XXXXXX.f01part");
     if (!staging->open() || staging->fileName().isEmpty())
         return reset(tr("Cannot create a partial file here."),true,QDir::toNativeSeparators(destination)+": "+staging->errorString());
     hash.reset();done=confirmed=0;
@@ -215,10 +215,10 @@ void Transfer::acceptResumable(const QString &path,const QString &partial) {
     }
     QFileInfo info(partial);
     partialInput.setFileName(partial);
-    if (info.suffix()!="fluxpart" || info.isSymLink() || !info.isFile() ||
+    if (info.suffix()!="f01part" || info.isSymLink() || !info.isFile() ||
         !partialInput.open(QIODevice::ReadOnly) || (offset=partialInput.size())<=0 ||
         offset>=total || offset%chunk)
-        return reset(tr("Choose an incomplete FluxDesk partial file for this offer."),true,QDir::toNativeSeparators(partial)+
+        return reset(tr("Choose an incomplete F01Remote partial file for this offer."),true,QDir::toNativeSeparators(partial)+
                      (partialInput.isOpen()?QString(" holds %1 of %2").arg(Log::size(offset),Log::size(total)):QString()));
     state=ReadingPrefix;
     readPrefix();

@@ -617,8 +617,8 @@ QJsonObject Managed::accept(const QJsonObject &settings,QStringList &errors) {
             valid=value.isArray() && list.size()<=8 && !list.contains(QString()) && list.removeDuplicates()==0;
             use=QJsonArray::fromStringList(list);
         } else known=false;
-        if (!known) errors<<key+" is not supported by this version of FluxDesk.";
-        else if (!valid) errors<<key+" has a value this version of FluxDesk cannot use.";
+        if (!known) errors<<key+" is not supported by this version of F01Remote.";
+        else if (!valid) errors<<key+" has a value this version of F01Remote cannot use.";
         else result[key]=use;
     }
     return result;
@@ -908,7 +908,7 @@ void Managed::execute(const QJsonObject &item) {
         if (entry.isEmpty() || run.kind!="maintenance") return finish(run,"refused",{},"The job does not match the signed library.",0);
         package(entry,[this,run](Outcome result){finish(run,result);});
     });
-    if (!run.type.isEmpty()) return finish(run,"refused",{},"This version of FluxDesk cannot run "+clean(run.type,32)+" jobs.",0);
+    if (!run.type.isEmpty()) return finish(run,"refused",{},"This version of F01Remote cannot run "+clean(run.type,32)+" jobs.",0);
     if (!run.job.startsWith("builtin:")) return library(run);
     if (run.kind!="diagnostic") return finish(run,"refused",{},"Built-in collectors only run diagnostics.",0);
     diagnose(run.job,[this,run](Outcome result){finish(run,result);});

@@ -34,7 +34,7 @@ use tokio::{
     time::{interval, sleep, timeout},
 };
 
-const CODE: &[u8] = b"fluxdesk/code/1";
+const CODE: &[u8] = b"f01remote/code/1";
 /// An identity of 32 bytes and a proof of 16.
 const SECRET: usize = 48;
 /// An invitation with a signature and the name of the computer.
@@ -161,7 +161,7 @@ pub unsafe extern "C" fn fx_code_open(secret: *const Secret, options: i32) -> *m
     let port = Arc::new(AtomicU16::new(0));
     let place = port.clone();
     let worker = thread::Builder::new()
-        .name("FluxDesk code".into())
+        .name("F01Remote code".into())
         .spawn(move || {
             let Ok(rt) = tokio::runtime::Builder::new_current_thread()
                 .enable_all()

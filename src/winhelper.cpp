@@ -28,7 +28,7 @@ HANDLE verified(const std::wstring &exe,const char *expected=screenHelperHash) {
     return INVALID_HANDLE_VALUE;
 }
 bool elevate(const std::wstring &params,HANDLE &process) {
-    return startElevated(L"FluxScreen.exe",screenHelperHash,params,process);
+    return startElevated(L"F01RemoteScreen.exe",screenHelperHash,params,process);
 }
 // The remembered approval only counts for this exact build of the helper.
 ComPtr<IRegisteredTask> remembered() {
@@ -36,7 +36,7 @@ ComPtr<IRegisteredTask> remembered() {
     if (file==INVALID_HANDLE_VALUE) {
         static std::atomic_bool told{false};
         if (GetLastError()==ERROR_INVALID_DATA && !told.exchange(true))
-            qCInfo(lcAccess)<<"The remembered approval for virtual screens belongs to another build of FluxScreen.exe, so it no longer counts.";
+            qCInfo(lcAccess)<<"The remembered approval for virtual screens belongs to another build of F01RemoteScreen.exe, so it no longer counts.";
         return {};
     }
     CloseHandle(file); // Only administrators can replace it.
@@ -86,7 +86,7 @@ bool startElevated(const wchar_t *program,const char *hash,const std::wstring &p
 
 bool HelperRun::start(HelperLease &lease,const std::wstring &device,bool ask) {
     const auto token=QUuid::createUuid().toString(QUuid::Id128).toStdWString();
-    lease.stop=CreateEventW(nullptr,TRUE,FALSE,(L"Local\\FluxDesk.Screen."+token).c_str());
+    lease.stop=CreateEventW(nullptr,TRUE,FALSE,(L"Local\\F01Remote.Screen."+token).c_str());
     if (!lease.stop || GetLastError()==ERROR_ALREADY_EXISTS) {
         const DWORD error=lease.stop?DWORD(ERROR_ALREADY_EXISTS):GetLastError();
         qCWarning(lcAccess).noquote()<<"Could not create the stop event of the administrator helper:"<<Log::systemError(error);
@@ -135,7 +135,7 @@ bool setScreenApproval(bool remember) {
     CloseHandle(process);
     if (ok) qCInfo(lcAccess)<<(remember?"Virtual screens now open without asking for an administrator.":
                                          "Virtual screens ask for an administrator again.");
-    else qCWarning(lcAccess).noquote()<<"FluxScreen.exe could not"<<(remember?"remember":"remove")<<"the approval for virtual screens:"
+    else qCWarning(lcAccess).noquote()<<"F01RemoteScreen.exe could not"<<(remember?"remember":"remove")<<"the approval for virtual screens:"
                                       <<(ended?QString("exit code %1.").arg(code):QString("no answer within 90 s."));
     return ok;
 }

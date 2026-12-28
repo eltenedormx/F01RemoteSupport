@@ -121,7 +121,7 @@ int main(int argc,char **argv) {
 #endif
     QSettings::setDefaultFormat(QSettings::IniFormat);
     QSettings::setPath(QSettings::IniFormat,QSettings::UserScope,temp.path());
-    app.setOrganizationName("FluxDesk");app.setApplicationName("AgentsTest");app.setApplicationVersion(FLUX_VERSION);
+    app.setOrganizationName("F01Remote");app.setApplicationName("AgentsTest");app.setApplicationVersion(FLUX_VERSION);
     QSslSocket::setActiveBackend("openssl");
     styleApp();
     try {

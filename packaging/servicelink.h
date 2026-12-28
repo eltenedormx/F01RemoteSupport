@@ -14,18 +14,18 @@
 
 namespace fluxservice {
 #ifdef _WIN32
-inline constexpr wchar_t name[]=L"FluxDeskHost";
-inline constexpr wchar_t title[]=L"FluxDesk unattended access";
+inline constexpr wchar_t name[]=L"F01RemoteHost";
+inline constexpr wchar_t title[]=L"F01Remote unattended access";
 // Requests from this computer. One message each way.
-inline constexpr wchar_t pipe[]=L"\\\\.\\pipe\\FluxDesk.Service";
+inline constexpr wchar_t pipe[]=L"\\\\.\\pipe\\F01Remote.Service";
 // Keys and allowed devices. Only the system and administrators can read it.
-inline constexpr wchar_t store[]=L"SOFTWARE\\FluxDesk\\Unattended";
+inline constexpr wchar_t store[]=L"SOFTWARE\\F01Remote\\Unattended";
 
 // Only administrators can write here, so Windows may run it as the system.
 inline std::wstring folder() {
     PWSTR base=nullptr;
     std::wstring path;
-    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_ProgramFiles,0,nullptr,&base))) path=std::wstring(base)+L"\\FluxDesk Service";
+    if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_ProgramFiles,0,nullptr,&base))) path=std::wstring(base)+L"\\F01Remote Service";
     CoTaskMemFree(base);
     return path;
 }
@@ -56,7 +56,7 @@ enum : BYTE {Control=1,Files=2,Gamepads=4,Privacy=8,Local=16,DisplayChanges=32,P
 // changes, so the start after that is normal even if FluxDesk does not run in
 // safe mode. The service is registered for safe mode while the copy exists,
 // and the registration remembers which entry the copy is.
-inline constexpr std::string_view safeModeEntry="FluxDesk safe mode";
+inline constexpr std::string_view safeModeEntry="F01Remote safe mode";
 // What the steps need from Windows, so that a test can play the boot store.
 struct BootStore {
     bool safeMode=false; // Windows runs in safe mode now.
@@ -237,7 +237,7 @@ inline BootStore bootStore() {
     s.recall=[](std::wstring &entry){
         wchar_t text[40]{};
         DWORD type=0,size=sizeof(text);
-        const auto found=RegGetValueW(HKEY_LOCAL_MACHINE,safeBootKey().c_str(),L"FluxDesk",RRF_RT_ANY|RRF_SUBKEY_WOW6464KEY,&type,text,&size);
+        const auto found=RegGetValueW(HKEY_LOCAL_MACHINE,safeBootKey().c_str(),L"F01Remote",RRF_RT_ANY|RRF_SUBKEY_WOW6464KEY,&type,text,&size);
         entry=found==ERROR_SUCCESS && type==REG_SZ ? text : L"";
         // Without that value, an administrator registered the service, not FluxDesk.
         return found==ERROR_SUCCESS || found==ERROR_MORE_DATA;
@@ -247,7 +247,7 @@ inline BootStore bootStore() {
         if (RegCreateKeyExW(HKEY_LOCAL_MACHINE,safeBootKey().c_str(),0,nullptr,0,KEY_SET_VALUE|KEY_WOW64_64KEY,nullptr,&key,nullptr)!=ERROR_SUCCESS) return false;
         static constexpr wchar_t kind[]=L"Service";
         const bool ok=RegSetValueExW(key,nullptr,0,REG_SZ,reinterpret_cast<const BYTE *>(kind),sizeof(kind))==ERROR_SUCCESS &&
-            RegSetValueExW(key,L"FluxDesk",0,REG_SZ,reinterpret_cast<const BYTE *>(entry.c_str()),DWORD((entry.size()+1)*sizeof(wchar_t)))==ERROR_SUCCESS;
+            RegSetValueExW(key,L"F01Remote",0,REG_SZ,reinterpret_cast<const BYTE *>(entry.c_str()),DWORD((entry.size()+1)*sizeof(wchar_t)))==ERROR_SUCCESS;
         RegCloseKey(key);
         return ok;
     };

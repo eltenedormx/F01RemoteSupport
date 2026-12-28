@@ -569,7 +569,7 @@ def assets(file, folder, tool=None):
     identity = dict(name=brand["MSIX_NAME"],publisher=brand["PUBLISHER"],displayName=name,publisherName=brand["PUBLISHER_NAME"])
     write(folder/"msix.json",(json.dumps(identity,ensure_ascii=False,sort_keys=True)+"\n").encode())
     lines = [f'#define FLUX_RC_PRODUCT "{name}"',f'#define FLUX_RC_PRODUCT_LITE "{name} Lite"',
-             f'#define FLUX_RC_COMPANY "{brand["ORGANIZATION"]}"']
+             f'#define FLUX_RC_COMPANY "{brand["ORGANIZATION"]}"',f'#define FLUX_RC_FILE "{brand["FILE_NAME"]}.exe"']
     if brand["ICON"]:
         lines.append(f'#define FLUX_RC_ICON "{safe((icons/"AppIcon.ico").as_posix(),"build folder",chr(34)+chr(92))}"')
     write(folder/"brandrc.h",("// Written by packaging/brand.py for packaging/flux.rc.\n"+"\n".join(lines)+"\n").encode())

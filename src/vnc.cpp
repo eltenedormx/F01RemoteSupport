@@ -344,7 +344,7 @@ bool VncSession::fail(const QString &reason) {
 // Ends a session whose computer no longer matches what was recorded about it.
 bool VncSession::refuse(const QString &reason) {
     changed=true;
-    return fail(tr("%1 Someone may be intercepting the connection. FluxDesk did not sign in.").arg(reason));
+    return fail(tr("%1 Someone may be intercepting the connection. F01Remote did not sign in.").arg(reason));
 }
 void VncSession::send(const QByteArray &data) {
     if (stage==Stage::Closed) return;
@@ -1644,7 +1644,7 @@ VncWindow::VncWindow(const QString &hostName,quint16 port,QWidget *parent) : QWi
     heading=new QLabel(host);heading->setObjectName("heading");heading->setTextFormat(Qt::PlainText);top->addWidget(heading,1);
     watch=new QCheckBox(tr("View only"));top->addWidget(watch);
     clip=new QCheckBox(tr("Share clipboard"));top->addWidget(clip);
-    clip->setToolTip(tr("New copied text goes to the other clipboard while this is on. FluxDesk remembers your choice for this computer."));
+    clip->setToolTip(tr("New copied text goes to the other clipboard while this is on. F01Remote remembers your choice for this computer."));
     // A settings profile of this computer can turn clipboard sharing off.
     if (Managed::denied("clipboardSync")) {clip->setEnabled(false);clip->setToolTip(tr("Set by your workspace."));}
     scale=new QPushButton(tr("Actual size"));top->addWidget(scale);
@@ -1741,7 +1741,7 @@ VncWindow::VncWindow(const QString &hostName,quint16 port,QWidget *parent) : QWi
     });
     connect(forget,&QPushButton::clicked,this,[this]{
         if (QMessageBox::warning(this,tr("Forget saved identity"),
-            tr("Forget the certificate or key and the encryption that FluxDesk remembers for %1?\n\n"
+            tr("Forget the certificate or key and the encryption that F01Remote remembers for %1?\n\n"
             "Do this only if you know that the computer's certificate or key was replaced. The next connection asks you "
             "to check the new fingerprint.").arg(place),QMessageBox::Yes|QMessageBox::Cancel,QMessageBox::Cancel)!=QMessageBox::Yes) return;
         QSettings prefs;
@@ -1840,7 +1840,7 @@ void VncWindow::confirmIdentity(const QByteArray &fingerprint,const QString &det
     // The details come from the server, so they stay plain text.
     QMessageBox box(QMessageBox::Warning,tr("Check the computer's identity"),
         tr("Nothing on this computer vouches that you reached %1. Compare the fingerprint below with the one shown on that "
-        "computer, and continue only if they match. FluxDesk then remembers it for %2 and refuses a different one.").arg(host,place)+"\n\n"+details,
+        "computer, and continue only if they match. F01Remote then remembers it for %2 and refuses a different one.").arg(host,place)+"\n\n"+details,
         QMessageBox::Cancel,this);
     box.setTextFormat(Qt::PlainText);
     box.setTextInteractionFlags(Qt::TextSelectableByMouse);

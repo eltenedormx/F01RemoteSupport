@@ -115,14 +115,14 @@ About::About(QWidget *parent) : QWidget(parent),pages(new QStackedWidget),text(n
     v->addWidget(phoneText("body",tr("Version %1").arg(QCoreApplication::applicationVersion())));v->addSpacing(4);
     v->addWidget(phoneText("body",tr("© 2026 The FluxDesk authors. Free software you may share under AGPL 3.0, without warranty.")));
     auto *g=group(v,tr("Project"));
-    for (const auto &[name,url]:{std::pair(tr("Website"),"https://fluxdeskk.github.io/"),std::pair(tr("Source code"),"https://github.com/Fluxdeskk/FluxDesk")}) {
+    for (const auto &[name,url]:{std::pair(tr("Website"),"https://fluxdeskk.github.io/"),std::pair(tr("Source code"),"https://github.com/Fluxdeskk/F01Remote")}) {
         auto *row=new Row(name);row->setValue(QUrl(url).host());row->setOpens(true);g->add(row);
         connect(row,&QPushButton::clicked,this,[url=QUrl(url)]{QDesktopServices::openUrl(url);});
     }
     // The notices that mobile/mobile.cmake puts into the app.
     const QDir notices("assets:/licenses");
     QList<std::pair<QString,QString>> found;
-    for (const auto &[file,name]:{std::pair("LICENSE",tr("FluxDesk license")),std::pair("NOTICE",tr("Notice")),std::pair("Components",tr("Components")),
+    for (const auto &[file,name]:{std::pair("LICENSE",tr("F01Remote license")),std::pair("NOTICE",tr("Notice")),std::pair("Components",tr("Components")),
                                   std::pair("Internet",tr("Network libraries")),std::pair("OpenSSL",QString("OpenSSL")),std::pair("LZ4",QString("LZ4")),std::pair("miniaudio",QString("miniaudio")),
                                   std::pair("Geist",QString("Geist")),std::pair("LGPL-3.0",tr("GNU LGPL 3.0")),std::pair("GPL-3.0",tr("GNU GPL 3.0"))})
         if (notices.exists(QString(file)+".txt")) found.append({name,notices.filePath(QString(file)+".txt")});
