@@ -1,13 +1,18 @@
 name: Desktop packages
+run-name: "Desktop packages: ${{ inputs.platform }}${{ (inputs.release || startsWith(github.ref, 'refs/tags/v')) && ', for a release' || '' }}"
 
 on:
   workflow_dispatch:
     inputs:
       platform:
-        description: Build one platform or all packages. Only all can create a draft release.
+        description: Build one kind of package or all of them. On a version tag, all also creates a draft release.
         type: choice
-        options: [all, windows, windows-x64, windows-arm64, macos, linux, flatpak]
+        options: [all, windows, windows-x64, windows-arm64, macos, macos-arm64, macos-x64, linux, deb, rpm, appimage, flatpak]
         default: all
+      release:
+        description: Build for a release whose tag does not exist yet. "Collect a release" puts such packages together.
+        type: boolean
+        default: false
       rdp:
         description: Also build the optional RDP client on Linux. Its result never fails the packages.
         type: boolean
@@ -19,10 +24,10 @@ permissions:
 env:
   # Anonymous usage statistics exist only in release builds of a repository that sets this
   # variable. Forks and test builds have none. See guides/distribution.md.
-  FLUX_STATS_URL: ${{ startsWith(github.ref, 'refs/tags/v') && vars.FLUX_STATS_URL || '' }}
+  FLUX_STATS_URL: ${{ (inputs.release || startsWith(github.ref, 'refs/tags/v')) && vars.FLUX_STATS_URL || '' }}
 
 concurrency:
-  group: packages-${{ github.ref }}-${{ inputs.platform }}
+  group: packages-${{ github.ref }}-${{ inputs.platform }}-${{ inputs.release }}
   cancel-in-progress: true
 
 jobs:
@@ -34,7 +39,7 @@ jobs:
         target: ${{ fromJSON(inputs.platform == 'windows-arm64' && '["arm64"]' || inputs.platform == 'windows-x64' && '["x64"]' || '["x64","arm64"]') }}
     name: Windows ${{ matrix.target }}
     runs-on: ${{ matrix.target == 'arm64' && 'windows-11-arm' || 'windows-2022' }}
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,15 +60,19 @@ jobs:
         id: vcpkg
         with:
           path: ${{ runner.temp }}/vcpkg-cache
-          key: vcpkg-${{ matrix.target == 'arm64' && 'windows-11-arm' || 'windows-2022' }}-${{ env.CACHE_IMAGE }}-${{ env.VCToolsVersion }}
+          key: vcpkg-zlib-${{ matrix.target == 'arm64' && 'windows-11-arm' || 'windows-2022' }}-${{ env.CACHE_IMAGE }}-${{ env.VCToolsVersion }}
       - name: Prepare native tools
         run: |
           rustup default stable-${{ matrix.target == 'arm64' && 'aarch64' || 'x86_64' }}-pc-windows-msvc
           if ($LASTEXITCODE) {throw 'Rust installation failed'}
           $env:VCPKG_DEFAULT_BINARY_CACHE=Join-Path $env:RUNNER_TEMP 'vcpkg-cache'
           New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
-          vcpkg install openssl:${{ matrix.target }}-windows
-      - name: Save OpenSSL for subsequent builds
+          vcpkg install openssl:${{ matrix.target }}-windows zlib:${{ matrix.target }}-windows
+          if ($LASTEXITCODE) {throw 'OpenSSL or zlib failed'}
+          dotnet tool install --global wix --version 5.0.2
+          if ($LASTEXITCODE) {throw 'WiX failed'}
+          "$env:USERPROFILE\.dotnet\tools" >> $env:GITHUB_PATH
+      - name: Save OpenSSL and zlib for subsequent builds
         if: steps.vcpkg.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -81,6 +90,7 @@ jobs:
           python --version
           cmake --version
           rustc --version
+          $failed=@()
           foreach ($edition in 'full','lite') {
             $flags=@()
             $tests=@()
@@ -89,10 +99,21 @@ jobs:
               $tests=@('-TeamPythonAlreadyTested')
             }
             python packaging/ci-run.py "windows-$edition" $pwsh -NoProfile -File packaging/windows.ps1 -VersionedArchive -OpenSslRoot $ssl @flags @tests
-            if ($LASTEXITCODE) {throw "$edition packaging failed"}
+            # The other edition is tried all the same, so that one run shows everything that is wrong.
+            if ($LASTEXITCODE) {$failed+=$edition;continue}
             python packaging/ci-run.py "msix-$edition" $pwsh -NoProfile -File packaging/msix.ps1 @flags
             if ($LASTEXITCODE) {throw "$edition MSIX failed"}
+            python packaging/ci-run.py "setup-$edition" $pwsh -NoProfile -File packaging/setup.ps1 @flags
+            if ($LASTEXITCODE) {throw "$edition installer failed"}
+            # Install, repeat, end and remove it for real.
+            $package=Get-ChildItem dist -Recurse -Directory -Filter $(if ($edition -eq 'lite') {'FluxDesk-Lite'} else {'FluxDesk'}) | Select-Object -First 1
+            $setup=Get-ChildItem $package.Parent.FullName -Filter "$($package.Name)-Setup-*.exe" | Select-Object -First 1
+            python packaging/ci-run.py "setup-check-$edition" $pwsh -NoProfile -File packaging/setup-check.ps1 -Setup $setup.FullName -Package $package.FullName
+            if ($LASTEXITCODE) {throw "$edition installer does not work"}
+            python packaging/ci-run.py "msi-$edition" $pwsh -NoProfile -File packaging/msi.ps1 @flags
+            if ($LASTEXITCODE) {throw "$edition installer failed"}
           }
+          if ($failed) {throw "$failed packaging failed"}
           python packaging/ci-run.py source python -B packaging/source-archives.py
           if ($LASTEXITCODE) {throw 'Source archive failed'}
           python packaging/ci-run.py verify python -B packaging/verify-release.py --arch ${{ matrix.target }}
@@ -102,10 +123,22 @@ jobs:
           if-no-files-found: error
           path: |
             dist/**/*.msix
+            dist/**/*-Setup-*.exe
+            dist/**/*.msi
             dist/**/*.zip
             dist/**/build-info.json
             dist/**/release.json
             dist/**/SHA256SUMS.txt
+      # Last, so that a fault of this check does not cost a new build of the packages above.
+      - name: Install, start, upgrade and remove the installers
+        run: |
+          $pwsh=Join-Path $PSHOME 'pwsh.exe'
+          foreach ($edition in 'full','lite') {
+            & packaging/msi.ps1 -Lite:($edition -eq 'lite') -As 99.0.0 -Out newer | Out-Null
+            $msi=Get-ChildItem dist -Recurse -Filter "FluxDesk$(if ($edition -eq 'lite') {'-Lite'})-win*.msi" | Select-Object -First 1
+            python packaging/ci-run.py "installer-$edition" $pwsh -NoProfile -File packaging/msi-check.ps1 -Msi $msi.FullName -Newer "newer/$($msi.Name)"
+            if ($LASTEXITCODE) {throw "$edition installer check failed"}
+          }
       - &diagnostics
         name: Upload failure logs
         if: failure()
@@ -121,13 +154,13 @@ jobs:
             build*/CMakeFiles/CMakeConfigureLog.yaml
 
   macos:
-    if: inputs.platform == 'all' || inputs.platform == 'macos'
+    if: inputs.platform == 'all' || startsWith(inputs.platform, 'macos')
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-15-intel]
+        runner: ${{ fromJSON(inputs.platform == 'macos-arm64' && '["macos-15"]' || inputs.platform == 'macos-x64' && '["macos-15-intel"]' || '["macos-15","macos-15-intel"]') }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -156,12 +189,23 @@ jobs:
           cmake --version
           rustc --version
           python3 --version
+      - name: Set up signing and notarization
+        env:
+          MAC_CERT_P12: ${{ secrets.MAC_CERT_P12 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          MAC_PROFILE: ${{ secrets.MAC_PROFILE }}
+        run: bash packaging/mac-ci-signing.sh
       - name: Build, test and inspect both app bundles
         run: |
           export QT_DIR="$QT_ROOT_DIR" OPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
           export PATH="$OPENSSL_ROOT_DIR/bin:$PATH"
-          python3 packaging/ci-run.py mac-full bash packaging/mac.sh
-          python3 packaging/ci-run.py mac-lite bash packaging/mac.sh --lite
+          # Both are tried, so that one run shows everything that is wrong.
+          failed=0
+          python3 packaging/ci-run.py mac-full bash packaging/mac.sh || failed=1
+          python3 packaging/ci-run.py mac-lite bash packaging/mac.sh --lite || failed=1
+          exit $failed
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.runner }}-local
@@ -170,13 +214,13 @@ jobs:
       - *diagnostics
 
   linux:
-    if: inputs.platform == 'all' || inputs.platform == 'linux'
+    if: inputs.platform == 'all' || inputs.platform == 'linux' || inputs.platform == 'deb'
     strategy:
       fail-fast: false
       matrix:
         runner: [ubuntu-26.04, ubuntu-26.04-arm]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 75
+    timeout-minutes: 120
     env:
       CMAKE_GENERATOR: Ninja
       QT_QPA_PLATFORM: xcb
@@ -191,8 +235,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build pkg-config libssl-dev qt6-base-dev libqt6opengl6-dev \
             qt6-multimedia-dev qt6-pdf-dev qt6-qpa-plugins qt6-wayland libxrandr-dev libxtst-dev \
-            libpipewire-0.3-dev libavcodec-dev libavutil-dev libswscale-dev xvfb xauth \
-            dbus-daemon dbus-bin sway pipewire wireplumber xdg-desktop-portal xdg-desktop-portal-wlr
+            libpipewire-0.3-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev xvfb xauth \
+            dbus-daemon dbus-bin sway pipewire pipewire-pulse pulseaudio-utils wireplumber xdg-desktop-portal xdg-desktop-portal-wlr
       - name: Test each edition on a virtual desktop
         run: |
           set -euo pipefail
@@ -201,19 +245,120 @@ jobs:
           rustc --version
           python3 --version
           pkg-config --modversion Qt6Core
+          failed=0
           for edition in full lite; do
             flags=()
             if [[ "$edition" == lite ]]; then flags+=(--lite); fi
             display=(xvfb-run -a -s '-screen 0 1440x900x24')
-            python3 packaging/ci-run.py "linux-$edition" "${display[@]}" bash packaging/linux.sh "${flags[@]}"
+            # The other edition is tried all the same, so that one run shows everything that is wrong.
+            python3 packaging/ci-run.py "linux-$edition" "${display[@]}" bash packaging/linux.sh "${flags[@]}" || { failed=1; continue; }
             python3 packaging/ci-run.py "x11-$edition" "${display[@]}" "build-linux-$edition/F01RemoteCheck" --desktop
             python3 packaging/ci-run.py "wayland-$edition" bash tests/wayland.sh "build-linux-$edition/F01RemoteCheck"
+            python3 packaging/ci-run.py "deb-$edition" bash packaging/linux-packages.sh deb "${flags[@]}"
           done
+          exit $failed
+      - name: Install, start and remove the deb packages
+        run: python3 packaging/ci-run.py deb-check bash packaging/linux-check.sh deb dist/*/*.deb
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.runner }}-native
           if-no-files-found: error
-          path: dist/*/*.tar.gz*
+          path: |
+            dist/*/*.tar.gz*
+            dist/*/*.deb*
+      - *diagnostics
+
+  # Built where it runs, as Fedora has its own names and versions of the libraries.
+  rpm:
+    if: inputs.platform == 'all' || inputs.platform == 'linux' || inputs.platform == 'rpm'
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-26.04, ubuntu-26.04-arm]
+    runs-on: ${{ matrix.runner }}
+    container:
+      image: fedora:44
+      # The first process of a container on GitHub never collects those that ended, which would look alive forever.
+      options: --init
+    timeout-minutes: 120
+    env:
+      CMAKE_GENERATOR: Ninja
+      QT_QPA_PLATFORM: offscreen
+      # Fedora's Qt writes what it has to say into the journal otherwise.
+      QT_FORCE_STDERR_LOGGING: '1'
+    steps:
+      - name: Install native dependencies
+        run: |
+          dnf install -y git gcc-c++ cmake ninja-build rust cargo python3 openssl openssl-devel rpm-build rpm-sign \
+            qt6-qtbase-devel qt6-qtbase-private-devel qt6-qtmultimedia-devel qt6-qtpdf-devel qt6-qtwayland libXrandr-devel libXtst-devel libXi-devel libXfixes-devel \
+            pipewire-devel zlib-devel libglvnd-devel ffmpeg-free-devel dbus-daemon procps-ng
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build, test and package both editions
+        run: |
+          set -euo pipefail
+          # The tests are for an ordinary account, as everywhere else. A container only has root.
+          useradd --uid 1001 --create-home builder
+          chown -R builder: . "$GITHUB_STEP_SUMMARY"
+          as=(runuser -u builder --)
+          failed=0
+          for edition in full lite; do
+            flags=()
+            if [[ "$edition" == lite ]]; then flags+=(--lite); fi
+            # The other edition is tried all the same, so that one run shows everything that is wrong.
+            "${as[@]}" python3 packaging/ci-run.py "fedora-$edition" bash packaging/linux.sh "${flags[@]}" || { failed=1; continue; }
+            "${as[@]}" python3 packaging/ci-run.py "rpm-$edition" bash packaging/linux-packages.sh rpm "${flags[@]}"
+          done
+          if ((failed)); then exit 1; fi
+          python3 packaging/ci-run.py rpm-check bash packaging/linux-check.sh rpm dist/*/*.rpm
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.runner }}-rpm
+          if-no-files-found: error
+          path: dist/*/*.rpm*
+      - *diagnostics
+
+  # On the older long-term Ubuntu, so that it starts with glibc 2.39 or newer.
+  appimage:
+    if: inputs.platform == 'all' || inputs.platform == 'linux' || inputs.platform == 'appimage'
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    env:
+      CMAKE_GENERATOR: Ninja
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jurplel/install-qt-action@b344308e4483fc892e0d27b3cd1b173ebdd95f06 # v4.5.0
+        with:
+          version: '6.8.3'
+          host: ${{ matrix.runner == 'ubuntu-24.04-arm' && 'linux_arm64' || 'linux' }}
+          arch: ${{ matrix.runner == 'ubuntu-24.04-arm' && 'linux_gcc_arm64' || 'linux_gcc_64' }}
+          modules: 'qtmultimedia qtshadertools qtpdf'
+      - name: Install native dependencies
+        run: |
+          rustup default stable
+          sudo apt-get update
+          sudo apt-get install -y ninja-build pkg-config patchelf libssl-dev zlib1g-dev libgl-dev libegl-dev libxkbcommon-dev libxkbcommon-x11-0 \
+            libxrandr-dev libxtst-dev libxfixes-dev libpipewire-0.3-dev libavcodec-dev libavformat-dev libavutil-dev libswscale-dev \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1 libpulse0 dbus-daemon
+      - name: Build, test and start the AppImage
+        run: |
+          export QT_DIR="$QT_ROOT_DIR" CMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+          python3 packaging/ci-run.py appimage-build bash packaging/linux.sh
+          python3 packaging/ci-run.py appimage bash packaging/appimage.sh
+          python3 packaging/ci-run.py appimage-check bash packaging/linux-check.sh appimage dist/*/*.AppImage
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.runner }}-appimage
+          if-no-files-found: error
+          path: dist/*/*.AppImage*
       - *diagnostics
 
   flatpak:
@@ -223,7 +368,7 @@ jobs:
       matrix:
         runner: [ubuntu-26.04, ubuntu-26.04-arm]
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 75
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -232,14 +377,37 @@ jobs:
         run: |
           rustup default stable
           sudo apt-get update
-          sudo apt-get install -y flatpak appstream appstream-compose desktop-file-utils dbus-daemon
+          sudo apt-get install -y flatpak ostree appstream appstream-compose desktop-file-utils dbus-daemon
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install --user --noninteractive --no-related flathub org.kde.Platform//6.11 org.kde.Sdk//6.11 \
             org.freedesktop.Sdk.Extension.rust-stable//25.08 io.qt.qtwebengine.BaseApp//6.11
+      - name: Set up signing
+        env:
+          RELEASE_GPG_KEY: ${{ secrets.RELEASE_GPG_KEY }}
+        run: |
+          set -euo pipefail
+          # Forks have no key. Their bundles stay unsigned.
+          if [[ -z "$RELEASE_GPG_KEY" ]]; then echo "No key, so the bundle stays unsigned"; exit 0; fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --quiet --import <<< "$RELEASE_GPG_KEY"
+          key=$(gpg --batch --with-colons --show-keys packaging/release-key.asc | awk -F: '$1=="fpr" {print $10; exit}')
+          gpg --batch --list-secret-keys "$key"
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "FLUX_FLATPAK_KEY=$key" >> "$GITHUB_ENV"
       - name: Build, install and start the bundle
         run: |
           flatpak --version
           python3 packaging/ci-run.py flatpak-build bash packaging/flatpak.sh
+          if [[ -n "${FLUX_FLATPAK_KEY:-}" ]]; then
+            # flatpak install --gpg-file checks this too, but some versions, such as 1.16.6, crash at its end.
+            repo="$RUNNER_TEMP/bundle" ring="$RUNNER_TEMP/release-key"
+            mkdir "$ring"
+            gpg --dearmor < packaging/release-key.asc > "$ring/pubring.gpg"
+            ostree init --repo="$repo" --mode=archive
+            flatpak build-import-bundle "$repo" dist/*/*.flatpak
+            ostree show --repo="$repo" --gpg-homedir="$ring" "$(ostree refs --repo="$repo")" | grep 'Good signature'
+          fi
           flatpak install --user --noninteractive --no-related --bundle dist/*/*.flatpak
           python3 packaging/ci-run.py flatpak-runtime dbus-run-session -- flatpak run --env=QT_QPA_PLATFORM=offscreen io.github.fluxdeskk.FluxDesk --check-runtime
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -271,7 +439,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ninja-build pkg-config libssl-dev qt6-base-dev libqt6opengl6-dev \
             qt6-multimedia-dev qt6-pdf-dev libxrandr-dev libxtst-dev libpipewire-0.3-dev \
-            libavcodec-dev libavutil-dev libswscale-dev freerdp3-dev libwinpr3-dev
+            libavcodec-dev libavformat-dev libavutil-dev libswscale-dev freerdp3-dev libwinpr3-dev
       - name: Build the lite edition with the RDP client and run its checks
         run: |
           python3 packaging/ci-run.py rdp-configure cmake -S . -B build-linux-rdp -DCMAKE_BUILD_TYPE=Release -DFLUX_LITE=ON -DFLUX_FREERDP=ON -DBUILD_TESTING=ON
@@ -281,109 +449,13 @@ jobs:
 
   # A manual run on a version tag collects the packages and SHA256SUMS.txt
   # into a draft GitHub release. A maintainer publishes it.
-  # The packages are unsigned.
   release:
     if: inputs.platform == 'all' && startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, macos, linux, flatpak]
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    needs: [windows, macos, linux, rpm, appimage, flatpak]
     permissions:
       contents: write
       actions: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            CMakeLists.txt
-            packaging/release-check.py
-            packaging/release-packages.json
-          sparse-checkout-cone-mode: false
-      - name: Collect the packages into a draft release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          version=$(sed -n 's/^project(FluxDesk VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
-          if [[ "$TAG" != "v$version" ]]; then echo "Tag $TAG does not match version $version" >&2; exit 1; fi
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir artifacts
-          mkdir release
-          shopt -s nullglob
-          for dir in artifacts/*/; do
-            artifact=$(basename "$dir")
-            # Earlier attempts may have left failure logs on a successful rerun.
-            case "$artifact" in
-              windows-*-unsigned|macos-*-local|ubuntu-*-native|ubuntu-*-flatpak) ;;
-              *) continue ;;
-            esac
-            while IFS= read -r -d '' file; do
-              name=$(basename "$file")
-              case "$artifact" in
-                windows-*-unsigned)
-                  arch=${artifact#windows-}; arch=${arch%-unsigned}
-                  suffix=win64; [[ "$arch" == arm64 ]] && suffix=win-arm64
-                  case "$name" in
-                    FluxDesk-source.zip|FluxDesk-team-server.zip)
-                      [[ "$arch" == x64 ]] || continue
-                      name="${name%.zip}-$version.zip" ;;
-                    *-unsigned.msix) name="${name%-unsigned.msix}-$version-$suffix-unsigned.msix" ;;
-                    *.json|SHA256SUMS.txt) name="$suffix-$name" ;;
-                  esac ;;
-              esac
-              if [[ -e "release/$name" ]]; then echo "Two packages named $name" >&2; exit 1; fi
-              cp "$file" "release/$name"
-            done < <(find "$dir" -type f -print0)
-          done
-          # Every package from a builder must match the checksum it wrote.
-          # Keep nullglob local to package discovery. A missing checksum must fail.
-          shopt -u nullglob
-          (cd release && for sum in *.sha256; do sha256sum -c "$sum"; done)
-          (cd release && sha256sum -- * > ../SHA256SUMS.txt)
-          mv SHA256SUMS.txt release/
-          # The app and the website offer packages by these names.
-          python3 packaging/release-check.py release --version "$version"
-          ls -l release
-          cat > notes.md <<EOF
-          FluxDesk is a free, open-source remote desktop for Windows, macOS and Linux. See and control another computer with a 12-digit code, encrypted end to end and without an account.
-
-          **[Download for your computer](https://fluxdeskk.github.io/download/)** · [Documentation](https://fluxdeskk.github.io/docs/)
-
-          ### New in $version
-
-          - **Drag files out of a session** to your desktop or a folder, or into the window of another session.
-          - **Faster file transfers:** about twice as fast on a local network, and around 20 times for folders full of small files.
-          - **Remove a virtual screen** and its windows move to your main display.
-          - **Sessions open again** when FluxDesk starts, with their windows and screens, also with the lid closed or the monitor off.
-          - **All screens on one board:** arrange the screens of every computer you are connected to, and the pointer goes from one to the next.
-          - **Smoother with several displays and sessions** at once. The pointer stays visible while you type.
-          - **Many crashes fixed,** such as the one when a session ended while a file dialog was open. If FluxDesk ever crashes, it starts again by itself.
-
-          Install it on both computers for all of this. It still connects to 1.0.0.
-
-          ### What it does
-
-          - **Screen and control:** sharp text, low delay, several monitors and virtual screens.
-          - **Slow connections:** text arrives first and exact, photographs and film sharpen as the connection allows.
-          - **Files, clipboard, sound and chat** in both directions, with permissions you choose.
-          - **Access anytime** to your own computers, also after a restart.
-          - **SSH** terminals, files and tunnels.
-          - **Teams:** your own workspace server with members, policies and an audit log.
-          - **22 languages**, and updates from inside the app.
-
-          ### Packages
-
-          - **Windows** x64 and ARM64: portable ZIP, Full and Lite. The unsigned MSIX is for testing.
-          - **macOS** Apple silicon and Intel: app ZIP, Full and Lite.
-          - **Linux** x86_64 and aarch64: tarball, Full and Lite, and a Flatpak bundle.
-          - The source and the standalone Teams server.
-
-          ### Good to know
-
-          - Windows is tested the most. Sharing a Mac or a Linux computer is in preview.
-          - The packages are not signed by a publisher, so Windows and macOS ask before the first start. See how to open them on [Windows](https://fluxdeskk.github.io/docs/install-windows/) and on a [Mac](https://fluxdeskk.github.io/docs/install-mac/).
-          - Check a download against SHA256SUMS.txt.
-          EOF
-          gh release create "$TAG" release/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
-            --title "FluxDesk $version" --notes-file notes.md
-
+    uses: ./.github/workflows/release.yml
+    with:
+      runs: ${{ github.run_id }}
+    secrets: inherit

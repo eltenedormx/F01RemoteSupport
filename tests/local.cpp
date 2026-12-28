@@ -7,6 +7,7 @@
 #include "team.h"
 #include <QLabel>
 #include "recordingindex.h"
+#include "recording.h"
 #include "sharedinput.h"
 #include "viewer.h"
 #include "viewingsession.h"
@@ -323,7 +324,13 @@ void savedAccess() {
     const auto allowed=Saved::devices(true).first();
     Config restored;
     check(allowed.local && allowed.key==key && allowed.restore(restored,offered.screens),"identity or display mismatch");
-    check(restored.control && !restored.audio && !restored.hostMic && !restored.viewerMic &&
+    // Its own microphone and camera for programs here come with control, but only for those.
+    check(restored.viewerMic && restored.viewerMicOutput==VirtualMicrophone::id && restored.viewerCam,"a saved computer cannot lend its camera");
+    lending::setWanted(false);
+    Config plain;
+    check(allowed.restore(plain,offered.screens) && !plain.viewerMic && !plain.viewerCam,"lending cannot be turned off");
+    lending::setWanted(true);
+    check(restored.control && !restored.audio && !restored.hostMic &&
           restored.options.tools==(Files|Clipboard) && restored.options.durationSeconds==120 &&
           restored.options.idleSeconds==60 && restored.options.watermark=="Private","saved permissions expanded");
     check(Saved::revokeFiles(allowed) && Saved::devices(true).first().restore(restored,offered.screens) &&
@@ -363,9 +370,18 @@ void savedAccess() {
     prefs.setValue("reconnect/allowed",original);
     offered.screens[0].hardwareId="replacement";
     check(!allowed.restore(restored,offered.screens),"substituted display accepted");
-    offered.screens[0].portal=true;
-    check(Saved::fromViewer(info,"invite",true,offered).key.isEmpty(),"portal approval persisted");
-    offered.screens[0].portal=false;offered.options.managed=true;
+    {
+        // Where the desktop itself chooses the screen, it stays allowed wherever that screen is. One that the desktop
+        // makes for a visit goes with it.
+        auto desk=offered;desk.screens[0].id="desk";desk.screens[0].portal=true;
+        const auto there=Saved::fromViewer(info,"invite",true,desk);
+        desk.screens[0].bounds.moveTopLeft({640,120});
+        check(!there.key.isEmpty() && there.restore(restored,desk.screens) && restored.screens.value(0).id=="desk","a screen that the desktop chooses is not found again");
+        check(!there.restore(restored,{offered.screens[0]}),"another screen stands in for the one that the desktop chooses");
+        desk.screens[0].virtualScreen=true;
+        check(Saved::fromViewer(info,"invite",true,desk).key.isEmpty(),"a screen made for one visit persisted");
+    }
+    offered.options.managed=true;
     check(Saved::fromViewer(info,"invite",false,offered).key.isEmpty(),"team policy bypassed");
     check(Saved::remove(device,true) && Saved::devices(true).isEmpty(),"revocation did not persist");
     check(Saved::revokeFiles(allowed) && Saved::devices(true).isEmpty(),"stale file revocation restored device");
@@ -718,7 +734,7 @@ void savedPath() {
     QObject::connect(&client,&Link::toolsChanged,&loop,[&](int flags){
         if (!flags) {revoked=true;if (sharp) loop.quit();return;}
         elapsed.start();
-        permitted=flags==Files && upload->offerBytes("test.bin",sample);
+        permitted=(flags&~int(Clipboard))==Files && upload->offerBytes("test.bin",sample);
     });
     QObject::connect(download,&FileTransfer::offered,&loop,[&]{download->acceptBytes(int(sample.size()));});
     QObject::connect(download,&FileTransfer::receivedBytes,&loop,[&](QByteArray data){
@@ -1347,8 +1363,8 @@ void calendarEdits() {
 }
 void recordings(const QString &path) {
     using namespace RecordingIndex;
-    WaveWriter writer;
-    check(writer.start(path) && writer.append(QByteArray(128,0)) && writer.path()==path && writer.finish(),"sample wave");
+    auto writer=MovieFile::make(MovieFile::Kind::WAV);
+    check(writer->start({path,{},true}) && writer->sound(QByteArray(128,0)) && writer->finish(1000),"sample wave");
     check(remember(path,"WAV") && entries().isEmpty(),"index must be opt-in");
     QSettings().setValue("indexRecordings",true);
     check(remember(path,"WAV") && remember(path,"WAV") && entries().size()==1,"index duplicate");

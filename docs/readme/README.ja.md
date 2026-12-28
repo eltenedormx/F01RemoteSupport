@@ -163,11 +163,11 @@ Claude Code、Codex、CursorがMCPを通じて[FluxDeskを操作](../../guides/d
 - [TeamViewer、AnyDesk、Parsec、RustDeskとの比較](https://fluxdeskk.github.io/compare/)
 - [自分のサーバーを運用](https://fluxdeskk.github.io/docs/self-hosted-server/)
 - [問題の解決](https://fluxdeskk.github.io/docs/troubleshooting/)
-- [デスクトップガイド](../../guides/desktop.md) · [Teamsガイド](../../guides/teams.md)
+- [デスクトップガイド](../../guides/desktop.md) · [Teamsガイド](../../guides/teams.md) · [Tailscale](../../guides/tailscale.md)
 
-## 1.0.1の状況
+## 1.0.2の状況
 
-最も多くテストされているのはWindowsです。MacやLinuxコンピューターの共有と、Android版ビューアはプレビュー段階です。[パッケージ](../../guides/distribution.md)をご覧ください。[自分でビルドする](../../guides/desktop.md#build-from-source)こともできます。
+最も多くテストされているのはWindowsです。MacやLinuxコンピューターの共有と、Android版アプリはプレビュー段階です。[パッケージ](../../guides/distribution.md)をご覧ください。[自分でビルドする](../../guides/desktop.md#build-from-source)こともできます。
 
 ## ライセンス
 

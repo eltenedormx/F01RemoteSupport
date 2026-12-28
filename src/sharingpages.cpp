@@ -1,6 +1,8 @@
 // Sharing this computer: what someone may see and do, the code they type, the
 // question before they get in, and what is going on while they are here.
 #include "home.h"
+#include "codewindow.h"
+#include "webcam.h"
 #include "language.h"
 #include "brandinfo.h"
 #include "code.h"
@@ -44,6 +46,7 @@ void Home::setLevel(bool full) {
         for (auto *more:{allowGamepads,allowPrivacy,allowUsb}) more->setChecked(false);
         updateMicrophones({});
     }
+    if (allowLend) allowLend->setChecked(full && lending::wanted());
     shareLevel->setCurrent(control->isChecked()?fullControl:watchOnly);
 }
 void Home::chooseLevel(bool full) {
@@ -74,12 +77,8 @@ QWidget *Home::sharePage() {
         auto *sw=new ui::Switch(text);r->addWidget(sw,1);left->addSpacing(7);return sw;
     };
     control=option(tr("Mouse and keyboard"),Icon::Mouse);control->setObjectName("allowControl");
-#ifdef Q_OS_LINUX
-    sound=new QCheckBox(this);
-    sound->hide(); // Only playback and the two microphone directions are available.
-#else
     sound=option(tr("Sound from this computer"),Icon::Audio);
-#endif
+    if (!soundSupported()) {sound->setEnabled(false);sound->setToolTip(tr("This system cannot share its sound."));}
     sound->setObjectName("allowSound");
     connect(sound,&QCheckBox::toggled,this,&Home::summarizeShare);
     fileSharing=option(tr("Copy files both ways"),Icon::Folder);
@@ -110,7 +109,14 @@ QWidget *Home::sharePage() {
     allowPrivacy->setObjectName("allowPrivacy");
     allowPrivacy->setToolTip(tr("The viewer can darken the displays here and block this keyboard and mouse. Needs keyboard and mouse permission."));
 #ifdef Q_OS_LINUX
-    allowPrivacy->setToolTip(tr("Not available on Linux. X11 sharing would show the dark screen to the viewer too."));
+    // What works depends on the desktop. It is asked about the displays only when someone looks.
+    const auto explain=[this]{
+        allowPrivacy->setToolTip(!coverSupported()?tr("This desktop has no way to darken the displays, or to block the keyboard and mouse."):
+                                 !coverDarkens()?tr("The viewer can block this keyboard and mouse. This desktop has no safe way to darken the displays."):
+                                 tr("The viewer can darken the displays here and block this keyboard and mouse. Needs keyboard and mouse permission."));
+    };
+    connect(moreMenu,&QMenu::aboutToShow,this,explain);
+    watchCover(this,[this,moreMenu,explain]{if (moreMenu->isVisible()) explain();updateMorePermissions();});
 #endif
     connect(allowPrivacy,&QAction::triggered,this,[this](bool on){if (on) preparePrivacy();});
     for (auto *item:{allowGamepads,allowPrivacy}) {
@@ -122,6 +128,11 @@ QWidget *Home::sharePage() {
     allowUsb->setToolTip(UsbShare::canAttach()?tr("The viewer may lend security keys, smart card readers, scanners and other USB devices. You approve each one."):
                                                tr("Needs a Linux or Windows computer with a USB/IP client."));
     connect(allowUsb,&QAction::toggled,this,&Home::updateMorePermissions);
+    allowLend=moreMenu->addAction(tr("Camera and microphone"));
+    allowLend->setObjectName("allowLend");allowLend->setCheckable(true);
+    allowLend->setToolTip(tr("The viewer’s own camera and microphone work in programs here, such as video calls. Nothing here is turned on. "
+                             "Needs keyboard and mouse permission."));
+    connect(allowLend,&QAction::toggled,this,&Home::updateMorePermissions);
     connect(moreMenu,&QMenu::aboutToShow,this,&Home::updateMorePermissions);
     auto *more=row(left,2);more->addWidget(microphoneOptions);more->addWidget(morePermissions);more->addStretch();
     left->addSpacing(4);accessHint=label("","note");left->addWidget(accessHint);
@@ -131,7 +142,11 @@ QWidget *Home::sharePage() {
     left->addWidget(optionsButton);left->addSpacing(5);
     left->addWidget(label(tr("Chat, recording, time limits and more"),"note"));
     connect(optionsButton,&QPushButton::clicked,this,[this]{
-        configureShare(this,options,team->signedIn()?team->permissions(recipient):511);
+        // This one stays chosen, as it protects this computer.
+        bool lock=QSettings().value("lockAfterShare",false).toBool();
+        const bool personal=!team->signedIn() && !team->managed();
+        configureShare(this,options,team->signedIn()?team->permissions(recipient):511,personal?&lock:nullptr);
+        if (personal) QSettings().setValue("lockAfterShare",lock);
         updateShareOptions();
     });
     connect(control,&QCheckBox::toggled,this,[this](bool on){
@@ -248,6 +263,9 @@ QWidget *Home::sessionPage() {
     restoreDisplays=button(tr("Restore display"));restoreDisplays->setObjectName("restoreDisplays");
     restoreDisplays->setToolTip(tr("Put back the resolution your displays had before the viewer changed it."));
     restoreDisplays->hide();grants->addWidget(restoreDisplays);
+    askSwitch=button(tr("Switch sides…"));askSwitch->setObjectName("askSwitch");askSwitch->setToolTip(tr("Ask to see the screen of the other person instead."));
+    askSwitch->hide();grants->addWidget(askSwitch);
+    connect(askSwitch,&QPushButton::clicked,this,&Home::wantSides);
     connect(restoreDisplays,&QPushButton::clicked,this,[this]{
         if (link && !disconnecting) QMetaObject::invokeMethod(link,&Link::restoreDisplayModes);
     });
@@ -262,6 +280,8 @@ QWidget *Home::sessionPage() {
     connect(sendFileButton,&QPushButton::clicked,this,[this]{if (tools) tools->sendFile();});
     toolsButton=button(tr("Chat and tools"));toolsButton->hide();sharingTools->addWidget(toolsButton);
     connect(toolsButton,&QPushButton::clicked,this,[this]{if (tools) tools->present();});
+    codeButton=button(tr("Shared code"));codeButton->hide();sharingTools->addWidget(codeButton);
+    connect(codeButton,&QPushButton::clicked,this,[]{CodeWindow::open(nullptr);});
     revoke->setToolTip(tr("They keep seeing the screen, without mouse and keyboard, until they leave."));
     connect(revoke,&QPushButton::clicked,this,[this]{
         if (!forgetAccess->isHidden()) forgetViewer();
@@ -272,6 +292,10 @@ QWidget *Home::sessionPage() {
     revokeMics=button(tr("Revoke microphone access"));revokeMics->hide();area->addWidget(revokeMics);
     connect(revokeMics,&QPushButton::clicked,this,[this]{
         if (link) {revokeMics->setEnabled(false);QMetaObject::invokeMethod(link,&Link::revokeMicrophones);}
+    });
+    revokeCam=button({});revokeCam->setObjectName("revokeCam");revokeCam->hide();area->addWidget(revokeCam);
+    connect(revokeCam,&QPushButton::clicked,this,[this]{
+        if (link) {revokeCam->setEnabled(false);QMetaObject::invokeMethod(link,&Link::revokeWebcam);}
     });
     v->addSpacing(18);auto *actions=row(v);
     viewersButton=button(tr("Viewers (1)"));ui::fix(viewersButton,0,46);viewersButton->hide();actions->addWidget(viewersButton);
@@ -328,6 +352,7 @@ void Home::showCode() {
 void Home::stage(Stage next) {
     const bool news=moment!=next;
     moment=next;
+    QTimer::singleShot(0,this,&Home::receive);
     const bool inviting=next==Stage::Inviting || next==Stage::Preparing,asking=next==Stage::Asking;
     const bool personal=!team->signedIn() && !team->managed();
     codePanel->setVisible(inviting && desk);

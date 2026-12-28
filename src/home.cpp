@@ -1,12 +1,18 @@
+#include "halls.h"
 #include "home.h"
+#include "relays.h"
 #include "screenmap.h"
+#include "shortcuts.h"
 #include "language.h"
 #include "awake.h"
+#include "circle.h"
 #include "code.h"
 #include "computers.h"
+#include "desktopasks.h"
 #include "guide.h"
 #include "parts.h"
 #include "deviceid.h"
+#include "entrance.h"
 #include "startup.h"
 #include "virtualscreen.h"
 #include "helpindex.h"
@@ -16,16 +22,25 @@
 #include "managed.h"
 #include "archivequeue.h"
 #include "collaboration.h"
+#include "codewindow.h"
+#include "shareddocs.h"
 #include "usbshare.h"
 #include "participants.h"
 #include "teamunattended.h"
 #include "mcp.h"
+#include "mcptools.h"
 #include "shelldoor.h"
+#include "sshdesktop.h"
 #include "sshwindow.h"
 #include "stats.h"
+#include "tabwindow.h"
 #include "updatewindow.h"
 #include "brandinfo.h"
+#include "handcontrol.h"
 #include "log.h"
+#ifdef FLUX_LOGIN_AGENT
+#include "loginwindow.h"
+#endif
 #include <QApplication>
 #include <QButtonGroup>
 #include <QClipboard>
@@ -45,6 +60,7 @@
 #include <QNetworkInterface>
 #include <QPainter>
 #include <QPlainTextEdit>
+#include <QHelpEvent>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSaveFile>
@@ -61,6 +77,9 @@
 #include <QVBoxLayout>
 #include <QStackedWidget>
 #include <QStyleHints>
+#include <QStyleOptionButton>
+#include <QStylePainter>
+#include <QToolTip>
 #include <QFutureWatcher>
 #include <QtConcurrentRun>
 #include <QtEndian>
@@ -146,15 +165,17 @@ public:
         if (!index) title+=" · "+tr("Main");
         auto size=QString("%1 × %2").arg(d.pixels.width()).arg(d.pixels.height());
         if (d.portal) {
-            title=tr("Choose a screen after approval");
-            size=tr("System picker · View only · Up to 1080p");
+            const bool known=DesktopAsks::remembers(true) || DesktopAsks::remembers(false);
+            title=known?tr("Your desktop remembers it"):tr("Choose a screen after approval");
+            size=known?tr("It does not ask again"):DesktopAsks::control()?tr("Your desktop asks which one"):tr("Your desktop asks · View only");
         }
-        if (!supported(d.pixels)) size+="   ·   Unsupported";
+        if (!supported(d.pixels)) size+="   ·   "+tr("Unsupported");
         auto *top=label(title,"rowTitle"),*bottom=label(size,"subtle");
         top->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
         bottom->setSizePolicy(QSizePolicy::Ignored,QSizePolicy::Preferred);
         c->addStretch();c->addWidget(top);c->addWidget(bottom);c->addStretch();
         setAccessibleName(title+", "+size);setToolTip(d.name+"   "+size);
+        if (d.portal) setToolTip(DesktopAsks::control()?tr("Your desktop asks which screen to share, and whether others may use it."):tr("Your desktop asks which screen to share. It lets others only watch."));
         auto *check=new Indicator("displayIndicator",20,16);r->addWidget(check);
         connect(this,&QCheckBox::toggled,check,&Indicator::setChecked);
         for(auto *l:findChildren<QLabel *>()) l->setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -196,8 +217,32 @@ static QPixmap sidebarLogo(bool compact) {
 #endif
 }
 void Home::showPresence() {
-    for (auto *grid:{computers,allComputers})
-        if (grid) grid->showStates([this](const QByteArray &key){return presenceOf(key);});
+    if (allComputers) allComputers->showStates([this](const Saved::Device &device){return presenceOf(device);});
+    for (auto *grid:{computers,tailnet,around})
+        if (grid) grid->showStates([this](const Saved::Device &device){return presenceOf(device);});
+}
+namespace {
+// An entry of the side bar. A word that is longer than its place ends in "…",
+// and all of it comes up under the pointer.
+class SideEntry final : public QPushButton {
+public:
+    using QPushButton::QPushButton;
+protected:
+    int over() const {return sizeHint().width()-width();}
+    void paintEvent(QPaintEvent *) override {
+        QStylePainter p(this);
+        QStyleOptionButton option;initStyleOption(&option);
+        if (over()>0) option.text=fontMetrics().elidedText(option.text,Qt::ElideRight,fontMetrics().horizontalAdvance(option.text)-over());
+        p.drawControl(QStyle::CE_PushButton,option);
+        // Something waits behind it.
+        if (property("news").toBool()) p.fillRect(QRect(width()-ui::dp(12),(height()-ui::dp(8))/2,ui::dp(8),ui::dp(8)),QColor("#12a150"));
+    }
+    bool event(QEvent *event) override {
+        if (event->type()!=QEvent::ToolTip || !toolTip().isEmpty() || over()<=0) return QPushButton::event(event);
+        QToolTip::showText(static_cast<QHelpEvent *>(event)->globalPos(),text(),this);
+        return true;
+    }
+};
 }
 QFrame *Home::sidebar() {
     auto *panel=frame("side");
@@ -212,8 +257,8 @@ QFrame *Home::sidebar() {
     auto *by=maker();by->setContentsMargins(6,0,0,0);v->addSpacing(1);v->addWidget(by);
     auto *group=new QButtonGroup(this);
     auto nav=[&](QString title,Icon glyph,QString id) {
-        auto *b=action(title,glyph,id,Tone::Side);
-        ui::fixIcon(b,20,28);
+        auto *b=new SideEntry(title);b->setObjectName(id);b->setCursor(Qt::PointingHandCursor);b->setAutoDefault(false);
+        b->setIcon(ui::glyph(glyph,Tone::Side));ui::fixIcon(b,20,28);
         b->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Fixed);
         v->addWidget(b);
         if (id=="nav" || id=="library") {b->setCheckable(true);group->addButton(b);}
@@ -240,6 +285,20 @@ QFrame *Home::sidebar() {
     libraryLink(tr("History"),Icon::History,Library::History);
     libraryLink(tr("Recordings"),Icon::Recordings,Library::Recordings);
     libraryLink("SSH",Icon::Terminal,Library::Ssh)->setToolTip(tr("Terminals, files and tunnels on other computers"));
+    auto *code=codeEntry=nav(tr("Shared code"),Icon::Code,"codeSpace");
+    code->setToolTip(tr("Write code and text together with everyone in a session"));
+    connect(code,&QPushButton::clicked,this,[]{CodeWindow::openAll();});
+    auto *docs=&SharedDocs::here();
+    docs->setAllowed(!Managed::denied("clipboardSync")); // From the start, as visitors of other programs come here too.
+    // After whoever sent it is through, since a line that ends still counts until then.
+    connect(docs,&SharedDocs::listChanged,this,&Home::updateCode,Qt::QueuedConnection);
+    connect(docs,&SharedDocs::circlesChanged,this,&Home::updateCode,Qt::QueuedConnection);
+    connect(docs,&SharedDocs::allowedChanged,this,&Home::updateCode,Qt::QueuedConnection);
+    connect(docs,&SharedDocs::arrived,this,[this](SharedDoc *doc,DocLine *line){
+        // Whoever works in another program would not see it.
+        if (QApplication::activeWindow() || !tray || !tray->isVisible()) return;
+        tray->showMessage(QString::fromUtf8(brand::name),tr("%1 shares “%2” with you. Open it with Shared code.").arg(line->name(),doc->title()),QSystemTrayIcon::Information,6000);
+    });
     teamSpace=nav(tr("Teams"),Icon::Users,"teamSpace");
     teamSpace->setToolTip(tr("Share a workspace with other people"));
     connect(teamSpace,&QPushButton::clicked,this,[this]{openWorkspace();});
@@ -325,14 +384,52 @@ void Home::themeChanged() {
     showPresence();
     QResizeEvent same(size(),size());resizeEvent(&same);
 }
+void Home::startHands() {hands->start();}
 Home::Home() {
+    DesktopAsks::begin(this,[this]{refresh();});
     team=new Team(this);
     door=new ShellDoor(this);
     stats=new Stats(this);
     updates=new Update(this);
+    hands=new HandControl(this);
+    circle=new Circle(this);
+    connect(circle,&Circle::listChanged,this,&Home::refreshDevices,Qt::QueuedConnection);
+    // Nobody here agreed to any of that, so it should not happen unnoticed. The history keeps it, as the next notice comes soon.
+    const auto news=[this](const QString &text,const char *entry,const QString &who){
+        Workspace::log(entry,who);
+        showNotice(text);offerRemedy(tr("Your other devices"),[this]{openCircle();});
+        if (tray && tray->isVisible() && !isVisible()) tray->showMessage(QString::fromUtf8(brand::name),text,QSystemTrayIcon::Information,10000);
+    };
+    connect(circle,&Circle::appeared,this,[news](const QString &name,const QString &by){
+        news(tr("%1 now has your list of computers. %2 let it in.").arg(name,by),"New device in the common list",name+" · "+by);
+    });
+    connect(circle,&Circle::vanished,this,[news](const QString &name,const QString &by){
+        news(by.isEmpty()?tr("%1 left your list of devices.").arg(name):tr("%1 is no longer one of your devices. %2 took it out.").arg(name,by),"Device left the common list",by.isEmpty()?name:name+" · "+by);
+    });
+    connect(circle,&Circle::parted,this,[news](const QString &name){
+        news(tr("%1 no longer shares its list with this device.").arg(name),"No longer in one list",name);
+    });
+    connect(circle,&Circle::broughtTo,this,[news](const QString &computer,const QString &by){
+        news(tr("This device can connect to %1 now. %2 brought it there.").arg(computer,by),"Brought to a computer",computer+" · "+by);
+    });
+    connect(circle,&Circle::removed,this,[this,news]{
+        // The window for it says so itself.
+        if (circleDialog) return Workspace::log("Taken out of the common list",{});
+        news(tr("Another device took this one out of the common list. This device keeps its own computers."),"Taken out of the common list",{});
+    });
     unattended=new TeamUnattended(team);
-    connect(unattended,&TeamUnattended::requested,this,&Home::hostUnattended);
+    connect(unattended,&TeamUnattended::requested,this,[this](const UnattendedRequest &request){hostUnattended(unattended,request);});
+    connect(unattended,&TeamUnattended::enrolled,this,&Home::enrolled);
+    connect(team,&Team::changed,this,[this]{takeStation();});
     unattended->start();
+    QTimer::singleShot(0,this,&Home::takeStation);
+#ifdef FLUX_LOGIN_AGENT
+    auto *around=new QTimer(this);
+    connect(around,&QTimer::timeout,this,&Home::lookAround);
+    around->start(2000);
+#endif
+    // Nobody visits yet. Access for one visit that never said goodbye ends soon.
+    Saved::settleVisits();
     // Recordings that the workspace collects upload in the background, even after a restart.
     connect(ArchiveQueue::of(team),&ArchiveQueue::message,this,[this](QString text){showNotice(text);});
     options=Managed::shareDefaults();
@@ -355,11 +452,15 @@ Home::Home() {
     auto *libraryPanel=frame();auto *libraryContent=new QWidget;
     libraryLayout=column(libraryContent,0,14);sections.append(libraryLayout);
     column(libraryPanel)->addWidget(scrolling(libraryContent));
-    libraryTitle=label("","title");libraryLayout->addWidget(libraryTitle);
-    allComputers=new ComputerGrid;libraryLayout->addWidget(allComputers);
+    libraryTitle=label("","title");
+    auto *libraryHead=row(libraryLayout);libraryHead->addWidget(libraryTitle,1);
+    ownDevices=button(tr("Your other devices…"));ownDevices->setObjectName("ownDevices");ownDevices->setToolTip(tr("Keep this list the same on all of them"));
+    connect(ownDevices,&QPushButton::clicked,this,[this]{openCircle();});
+    libraryHead->addWidget(ownDevices);
+    allComputers=new ComputerList;libraryLayout->addWidget(allComputers);
     allComputers->hide();
-    connect(allComputers,&ComputerGrid::chosen,this,[this](const Saved::Device &device){showPage(0);openComputer(device);});
-    connect(allComputers,&ComputerGrid::menuWanted,this,&Home::computerMenu);
+    connect(allComputers,&ComputerList::chosen,this,[this](const Saved::Device &device){showPage(0);openComputer(device);});
+    connect(allComputers,&ComputerList::menuWanted,this,&Home::computerMenu);
     pages->addWidget(roomy(libraryPanel,rooms));
     // Messages have the full width and stay until read. Some offer what to do next.
     notification=frame("notice");auto *n=horizontal(notification,11);n->setContentsMargins(15,10,9,10);
@@ -391,12 +492,12 @@ Home::Home() {
         // one that Qt made up. What is still being chosen may be out of date.
         auto verify=[this]{
             const auto &shown=sharing?originalDisplays:pendingDisplays;
-            if ((link || sharing) && hosting && (shown.isEmpty() || !displaysPresent(shown,displays()))) {
+            if ((link || sharing) && hosting && (shown.isEmpty() || !displaysPresent(shown,seen()))) {
                 qCWarning(lcSession)<<(sharing?"A shared display is gone or changed after a monitor was removed. Sharing ends.":
                                        "A monitor was removed before sharing started. The pending share ends.");
                 // A device with saved access and control comes back by itself,
                 // to the displays there are then or to a virtual one.
-                if (sharing && link && reconnecting && pendingDevice.control && pendingDevice.key.size()==32)
+                if (sharing && link && comesBack())
                     QMetaObject::invokeMethod(link,&Link::leave);
                 else end();
             }
@@ -411,6 +512,7 @@ Home::Home() {
         // Its windows move to the monitors with the most room, one at a time.
         for (auto *client:sessions) for (auto *w:client->windows())
             w->leaveMonitor(s);
+        if (auto *tabs=TabWindow::here()) tabs->leaveMonitor(s);
         changed();
     });
     presence=new Presence(this);
@@ -424,9 +526,15 @@ Home::Home() {
     refreshDevices();
     // A resolution a session changed comes back if the app ended without that.
     if (!ModeRecord::entries().isEmpty()) if (auto modes=flux::resolutions()) ModeRecord::restore(*modes,displays());
+    halls=new Halls(this);
+    connect(halls,&Halls::arrived,this,&Home::visitorArrived);
+    connect(halls,&Halls::ended,this,[this](int,const QString &error){
+        if (!error.isEmpty()) showNotice(tr("Saved access is unavailable. %1").arg(error));
+        QTimer::singleShot(error.isEmpty()?0:5000,this,&Home::listenForSaved);
+    });
     listenForSaved();
     watchSessions();
-    if (served && !Unattended::status().current)
+    if (const auto there=Unattended::status();served && !there.silent && !there.current)
         showNotice(tr("Access before sign-in uses another version of %1. Update it under Settings, Access.").arg(product));
     // AI agents, if the person here turned them on. See mcp.h.
     agents=new McpServer(this);
@@ -438,6 +546,7 @@ Home::Home() {
     agents->start();
     if (McpServer::enabled() && !agents->listening()) showNotice(tr("AI agents can't connect: %1").arg(agents->problem()));
     showAgents();
+    Relays::lookAtSystem(this,[this]{connectionChanged();});
     // macOS reopened the app after Screen Recording was allowed.
     if (SystemAccess::resumes()) {
         showNotice(tr("This Mac can now be shared."),true);
@@ -451,7 +560,8 @@ Home::~Home() {
     search.reset();desk.reset();
     pages->disconnect(this);presenceTimer->stop();presence->cancel();
     if (comeback && comeback->given) *comeback->given=1;
-    stopListeners();
+    leaving=true;stopListeners();
+    for (auto *l:std::exchange(arriving,{})) {l->disconnect(this);QMetaObject::invokeMethod(l,[l]{l->stop();l->deleteLater();});}
     participants.reset();
     auto stop=[this](Link *l) {
         l->disconnect(this);
@@ -459,7 +569,7 @@ Home::~Home() {
     };
     if (link) stop(link);
     for (auto *client:sessions) {auto *l=client->transport;delete client;stop(l);}
-    for (auto *thread:findChildren<QThread *>(QString(),Qt::FindDirectChildrenOnly)) thread->wait();
+    finishTransports(this);
 }
 void Home::showEvent(QShowEvent *event) {
     if (tray) tray->hide();
@@ -476,15 +586,20 @@ void Home::resizeEvent(QResizeEvent *event) {
     if (property("compact").toBool()!=compact) {
         setProperty("compact",compact);
         for (auto *l:findChildren<QLabel *>("title")) repolish(l);
+        for (auto *b:side->findChildren<QPushButton *>()) repolish(b);
         side->findChild<QLabel *>("logo")->setPixmap(sidebarLogo(compact));
     }
     // Larger text needs some more room, but the page needs it too.
-    const int navWidth=qRound((width()<960?164:212)*(1+(ui::textSize()-100)*.003));
+    int navWidth=qRound((width()<960?164:212)*(1+(ui::textSize()-100)*.003));
+    // So do the longer words of some languages, up to a point.
+    int longest=0;
+    for (auto *b:side->findChildren<QPushButton *>()) {b->ensurePolished();longest=qMax(longest,b->sizeHint().width());}
+    navWidth=qBound(navWidth,longest+2*(compact?9:15)+1,navWidth+qBound(16,16+(width()-770)*2/9,48));
     const int x=qMax(compact?14:30,(width()-navWidth-1110)/2),y=qMax(compact?12:24,(height()-820)/2);
     side->setFixedWidth(navWidth);
     side->layout()->setContentsMargins(compact?9:15,compact?17:28,compact?9:15,compact?16:22);
     const int items=int(side->findChildren<QPushButton *>().size());
-    const int itemHeight=qBound(30,(height()-ui::dp(compact?184:242))/items,ui::dp(height()<615?34:height()<675?38:42));
+    const int itemHeight=qBound(30,(height()-ui::dp(compact?190:242))/items,ui::dp(height()<615?34:height()<675?38:42));
     for (auto *b:side->findChildren<QPushButton *>()) b->setFixedHeight(itemHeight);
     local->setText(local->fontMetrics().elidedText(local->toolTip(),Qt::ElideRight,navWidth-ui::dp(compact?72:84)));
     // The pages reach further out than what is on them, which leaves room for shadows.
@@ -496,7 +611,7 @@ void Home::resizeEvent(QResizeEvent *event) {
     for (auto *f:footers) f->setContentsMargins(compact?18:30,compact?10:14,compact?18:30,compact?10:14);
     // Two columns where both have room for their words.
     pageRoom=width()-navWidth-2*x-2;sectionSides=2*(compact?18:30);
-    fold(homeColumns,pageRoom);
+    fold(homeColumns,pageRoom-12); // Next to a scroll bar.
     fitSettings();
     shareColumns->setSpacing(compact?18:28);
     shareDivider->show();
@@ -534,7 +649,12 @@ bool Home::eventFilter(QObject *obj,QEvent *event) {
         if (obj==field) setFlag(inputBox,"active",event->type()==QEvent::FocusIn);
         if (obj==mbps) setFlag(streamLimit,"active",event->type()==QEvent::FocusIn);
     }
-    if (obj==qApp && event->type()==QEvent::Quit) beforeQuit();
+    if (obj==qApp && event->type()==QEvent::Quit) {
+        beforeQuit();
+#ifdef Q_OS_MACOS
+        farewell();
+#endif
+    }
     return QWidget::eventFilter(obj,event);
 }
 void Home::setError(QString message) {
@@ -575,12 +695,32 @@ void Home::updateShareOptions() {
 }
 // A profile can arrive or change while the app runs. It changes the next share and new
 // connections. An open session keeps what the person allowed for it.
+void Home::updateCode() {
+    const auto &docs=SharedDocs::here();
+    const bool news=docs.freshCount()>0;
+    if (codeEntry && codeEntry->property("news").toBool()!=news) {
+        codeEntry->setProperty("news",news);codeEntry->setAccessibleDescription(news?tr("New"):QString());codeEntry->update();
+    }
+    if (!codeButton) return;
+    codeButton->setVisible(docs.allowed() && docs.viewersThere());
+    codeButton->setText(docs.news(nullptr)?tr("Shared code")+"  ·  "+tr("New"):tr("Shared code"));
+}
 void Home::applyProfile() {
     Managed::enforce(options);
+    SharedDocs::here().setAllowed(!Managed::denied("clipboardSync"));
     updateInternetAccess();
+    entrance->setEnabled(Managed::personalAccess());entrance->setToolTip(Managed::personalAccess()?QString():tr("Set by your workspace."));
     if (busy() || !sessions.isEmpty()) return updateShareOptions();
-    // Without an administrator, the service before sign-in can still drop devices.
-    if (Managed::denied("savedAccess") && served) for (const auto &device:Saved::devices(true)) Unattended::revoke(device.key);
+    // Without an administrator, what answers before sign-in can still drop devices.
+    if (!Managed::personalAccess()) {
+        if (const auto service=Unattended::status();service.serving()) {
+            for (const auto &key:service.devices) Unattended::revoke(key);
+            if (!service.entrance.isEmpty()) Unattended::shut();
+        }
+#ifdef FLUX_LOGIN_AGENT
+        LoginWindow::publish({});
+#endif
+    }
     updateWorkspace();
     stopListeners();refreshDevices();listenForSaved();
 }
@@ -598,6 +738,18 @@ void Home::updateInternetAccess() {
         custom?tr("This computer uses a private connection service.") :
         forced?tr("Internet connections are enabled by this computer’s settings.") :
         tr("Turn this off to connect only on the same network."));
+    describeWays();
+}
+void Home::describeWays() {
+    if (!relaysButton) return; // Still being built.
+    const auto ways=Relays::settings();
+    const bool given=Relays::fixed();
+    relaysButton->setText(given?Managed::profileRelays()?tr("Set by your workspace"):tr("Set on this computer"):Relays::summary(ways));
+    relaysButton->setEnabled(!given && !Link::directOnly() && internetAccess->isEnabled());
+    relaysButton->setToolTip(given || !internetAccess->isEnabled()?internetAccess->toolTip():QString());
+    // A name can be longer than the page has room for. The tooltip has all of it.
+    const auto proxy=Relays::proxyFixed()?tr("Set on this computer"):ways.proxy.summary();
+    proxyButton->setText(proxy.size()>32?proxy.left(20)+QChar(0x2026)+proxy.right(10):proxy);proxyButton->setToolTip(proxy.size()>32?proxy:QString());
 }
 void Home::updateMicrophones(MicSelection selection) {
     microphones=std::move(selection);
@@ -626,7 +778,9 @@ void Home::updateMorePermissions() {
     // Devices of the viewer appear here through a USB/IP client of this system.
     allowUsb->setEnabled(personal && UsbShare::canAttach());
     if (!allowUsb->isEnabled()) allowUsb->setChecked(false);
-    morePermissions->setVisible(personal && (padsSupported() || coverSupported() || !padsUnsupported().isEmpty() || UsbShare::canAttach()));
+    // On by itself for whoever works here. It gives them nothing of this computer.
+    allowLend->setEnabled(personal && control->isChecked());
+    morePermissions->setVisible(personal && (padsSupported() || coverSupported() || !padsUnsupported().isEmpty() || UsbShare::canAttach() || allowLend->isEnabled()));
     const bool pads=allowGamepads->isChecked(),cover=allowPrivacy->isChecked(),usb=allowUsb->isChecked();
     morePermissions->setText(pads+cover+usb>1?tr("%1 more").arg(pads+cover+usb):pads?tr("Gamepads"):cover?tr("Privacy mode"):usb?tr("USB devices"):tr("More"));
     summarizeShare();
@@ -636,14 +790,28 @@ void Home::updateMorePermissions() {
 void Home::preparePrivacy() {
 #ifdef Q_OS_MACOS
     return; // Nothing to add. Each cover checks Accessibility and Screen Recording.
+#elif defined(Q_OS_LINUX)
+    if (!coverAwaitsSetup()) return; // X11, or it is there already.
+#else
+    const auto there=Unattended::status();
+    if (there.running) return;
+    // Setting it up now would take away what that service has.
+    if (there.silent || there.asleep) {
+        allowPrivacy->setChecked(false);
+        return showNotice(tr("The Windows service that covers the displays does not answer. Restart this PC, or set it up again under Startup and sign-in."));
+    }
 #endif
-    if (Unattended::status().running) return;
     allowPrivacy->setChecked(false);
     auto *box=new QMessageBox(QMessageBox::Question,product,tr("Set up privacy mode on this computer?"),QMessageBox::Yes|QMessageBox::Cancel,this);
     box->setAttribute(Qt::WA_DeleteOnClose);
     box->button(QMessageBox::Yes)->setText(tr("Set up"));
+#ifdef Q_OS_LINUX
+    box->setInformativeText(tr("On this desktop, only the system itself can block the keyboard and mouse. This adds a small service that does it while a viewer works here. "
+                            "An administrator has to approve it once. Remove it under Settings, Startup and sign-in."));
+#else
     box->setInformativeText(tr("This adds a small Windows service that can cover every window while a viewer works here. "
                             "Windows asks for an administrator once. Remove it under Settings, Startup and sign-in."));
+#endif
     connect(box,&QDialog::finished,this,[this](int result){
         if (result!=QMessageBox::Yes) return;
         stopListeners();
@@ -653,9 +821,19 @@ void Home::preparePrivacy() {
             work->deleteLater();
             refreshDevices();listenForSaved();
             if (done && allowPrivacy->isEnabled()) allowPrivacy->setChecked(true);
+#ifdef Q_OS_LINUX
+            if (!done) showNotice(tr("Privacy mode was not set up. Approve it as an administrator."));
+        });
+        // Whoever may come before sign-in already still may. This adds nobody.
+        const bool before=Unattended::status().running;
+        auto allowed=before && Managed::personalAccess()?Saved::devices(true):QList<Saved::Device>();
+        allowed.removeIf([](const Saved::Device &d){return d.until>0;});
+        work->setFuture(QtConcurrent::run([settings=streamSettings(),allowed,before]{return Unattended::setUp(settings,allowed,before);}));
+#else
             if (!done) showNotice(tr("Privacy mode was not set up. Approve the Windows prompt as an administrator."));
         });
-        work->setFuture(QtConcurrent::run([settings=streamSettings()]{return Unattended::setUp(settings,{});}));
+        work->setFuture(QtConcurrent::run([settings=streamSettings()]{return Unattended::setUp(settings,{},false);}));
+#endif
     });
     box->open();
 }
@@ -678,10 +856,7 @@ void Home::offerGamepads() {
     });
     work->setFuture(QtConcurrent::run([cancel]{return openPadBus(true,cancel);}));
 }
-RelayAccess Home::relayAccess() const {
-    if (!internetAccess->isChecked()) return RelayAccess::Disabled;
-    return qEnvironmentVariableIsSet("FLUXDESK_RELAY_URL") ? RelayAccess::Configured : RelayAccess::Automatic;
-}
+RelayAccess Home::relayAccess() const {return Relays::access(internetAccess->isChecked());}
 void Home::updateConnection() {
     const auto choice=addresses->currentData().toString();
     if (choice=="auto")
@@ -734,15 +909,21 @@ void Home::refresh() {
     QStringList keep;for(int i=0;i<choices.size();++i) if (choices[i]->isChecked()) keep.append(monitors[i].id);
     bool first=choices.isEmpty();
     while(auto *item=monitorList->takeAt(0)) {delete item->widget();delete item;}
-    choices.clear();monitors=displays();
-    if (!monitors.isEmpty() && monitors.first().portal) {
+    choices.clear();monitors=seen();
+    if (!DesktopAsks::control()) {
         control->setChecked(false);control->setEnabled(false);
-        control->setToolTip(tr("Wayland screen sharing is view only."));
+        control->setToolTip(tr("This desktop lets others watch its screen, but not use it."));
     }
     for(int i=0;i<monitors.size();++i) {
         const auto &d=monitors[i];auto *box=new DisplayChoice(d,i);
         if(supported(d.pixels) && (first || keep.contains(d.id))) {box->setChecked(true);first=false;}
         monitorList->addWidget(box);choices.append(box);
+        if (d.portal && (DesktopAsks::remembers(true) || DesktopAsks::remembers(false))) {
+            auto *again=button(tr("Choose another screen next time"),"link");again->setObjectName("forgetScreen");
+            again->setToolTip(tr("Your desktop asks again. Devices with saved access wait until someone answers."));
+            connect(again,&QPushButton::clicked,this,[this]{DesktopAsks::forget();QTimer::singleShot(0,this,&Home::refresh);});
+            monitorList->addWidget(again,0,Qt::AlignLeft);
+        }
         connect(box,&QCheckBox::toggled,this,&Home::updateSelection);
     }
     if (choices.isEmpty()) {
@@ -773,9 +954,11 @@ void Home::refreshNetworks(bool reset) {
         if(!net.flags().testFlag(QNetworkInterface::IsUp) || net.flags().testFlag(QNetworkInterface::IsLoopBack)) continue;
         for(auto addr:net.addressEntries()) {
             auto ip=addr.ip();if(ip.protocol()!=QAbstractSocket::IPv4Protocol || ip.isLinkLocal()) continue;
-            if (teamLocal && !ip.isPrivateUse()) continue;
+            if (teamLocal && !Places::direct(ip)) continue;
             if (separate) {addresses->insertSeparator(addresses->count());separate=false;}
-            addresses->addItem(tr("Only through %1").arg(net.humanReadableName()),ip.toString());
+            // A Mac only has a number for it.
+            const bool tailscale=Places::tailscale(ip) && (net.name().startsWith("utun") || net.humanReadableName().contains("tailscale",Qt::CaseInsensitive));
+            addresses->addItem(tr("Only through %1").arg(tailscale?QStringLiteral("Tailscale"):net.humanReadableName()),ip.toString());
             addresses->setItemData(addresses->count()-1,net.humanReadableName()+" · "+ip.toString(),Qt::ToolTipRole);
         }
     }
@@ -803,6 +986,7 @@ void Home::openLibrary(int index,QString filter) {
     if (index==Library::Computers && (team->signedIn() || team->managed())) return;
     auto section=Library::Section(index);
     allComputers->setVisible(section==Library::Computers && allComputers->count()>0);
+    ownDevices->setVisible(section==Library::Computers && Managed::personalAccess());
     showNotice({});
     libraryNav[index]->setChecked(true);
     libraryTitle->setText(Library::title(section));
@@ -833,6 +1017,8 @@ void Home::openWorkspace(QString page) {
         }
         recipient=id;updateWorkspace();showPage(1);
     });
+    connect(dialog,&Workspace::connectToComputer,this,&Home::joinTeamComputer);
+    connect(dialog,&Workspace::beforeSignIn,this,&Home::openStartup,Qt::QueuedConnection);
     connect(dialog,&Workspace::connectTo,this,[this](QString text){
         if (team->signedIn() && !link) {showPage(0);joinInvitation(text);}
     });
@@ -845,6 +1031,7 @@ void Home::updateWorkspace() {
     bool active=team->signedIn();
     if (active!=inTeam) {
         inTeam=active;
+        QSettings().setValue("teamOpen",active); // The next start goes on where this one is.
         stopListeners();refreshDevices();listenForSaved();
         field->clear();
         if (active && pages->currentIndex()==4 && libraryNav[Library::Computers]->isChecked()) showPage(0);
@@ -858,7 +1045,7 @@ void Home::updateWorkspace() {
     teamSpace->setText(active?tr("Team inbox"):tr("Teams"));
     libraryNav[Library::Computers]->setVisible(!active && !team->managed());
     if (active) connectHint->setText(tr("Signed in to %1. Open the inbox for invitations.").arg(team->title()));
-    else if (field->text().isEmpty()) connectHint->setText(tr("Type the code it shows."));
+    else if (field->text().isEmpty()) connectHint->setText(tr("Type the code it shows, or its address or name."));
     inputBox->setVisible(!active && !team->managed());inviteLabel->setVisible(!active && !team->managed());
     field->setEnabled(!active);paste->setVisible(!active);
     field->setPlaceholderText(active?tr("Delivered to your team inbox"):"0000 0000 0000");
@@ -874,8 +1061,8 @@ void Home::updateWorkspace() {
     // A settings profile can turn files and clipboard off on this computer.
     const int denied=Managed::deniedTools();
     int permissions=(active?(recipient?team->permissions(recipient):0):511)&~Team::toolFlags(denied);
-    control->setEnabled((permissions&32) && (monitors.isEmpty() || !monitors.first().portal));
-    sound->setEnabled(permissions&64);microphoneOptions->setEnabled(permissions&128);
+    control->setEnabled((permissions&32) && DesktopAsks::control());
+    sound->setEnabled((permissions&64) && soundSupported());microphoneOptions->setEnabled(permissions&128);
     if (!control->isEnabled()) control->setChecked(false);
     if (!sound->isEnabled()) sound->setChecked(false);
     if (!microphoneOptions->isEnabled()) updateMicrophones({});
@@ -946,16 +1133,15 @@ void Home::showHelp(QString query) {
     auto keys=[&](QString name,QString value) {
         auto *r=row(v);auto *what=label(name,"subtle");what->setWordWrap(true);r->addWidget(what,1);r->addWidget(label(value,"key"),0,Qt::AlignTop);v->addSpacing(5);
     };
-#ifdef __APPLE__
-    const QString mod="⌘ + ⌥ + ";
-#else
-    const QString mod="Ctrl + Alt + ";
-#endif
     keys(tr("Search"),QKeySequence(Qt::CTRL|Qt::Key_K).toString(QKeySequence::NativeText));
-    keys(tr("In a session: open the menu"),mod+"M");keys(tr("In a session: full screen and back"),"F11");
-    keys(tr("In a session: send or look at a file"),mod+"F");
-    keys(tr("In a session: go to a screen, or tile all"),mod+"1 – 9, 0");
-    keys(tr("In a session: how the connection is doing"),mod+"S");
+    const auto during=[&](const QString &name,Shortcuts::Action action,const QString &more={}) {
+        if (const auto text=Shortcuts::text(action);!text.isEmpty()) keys(name,text+more);
+    };
+    during(tr("In a session: open the menu"),Shortcuts::Menu);during(tr("In a session: full screen and back"),Shortcuts::FullScreen);
+    during(tr("In a session: send or look at a file"),Shortcuts::Files);
+    during(tr("In a session: go to a screen"),Shortcuts::Display,QString::fromUtf8(" – 9"));during(tr("In a session: tile all screens"),Shortcuts::Tile);
+    during(tr("In a session: next computer"),Shortcuts::NextComputer);during(tr("In a session: next tab"),Shortcuts::NextTab);
+    during(tr("In a session: how the connection is doing"),Shortcuts::Statistics);
     v->addStretch();v->addSpacing(9);
     // NOTICE asks a modified version to say so and to keep this line.
     const QString terms=tr("Free software you may share under AGPL 3.0, without warranty. See LICENSE and NOTICE.");
@@ -981,16 +1167,19 @@ void Home::showHelp(QString query) {
     connect(close,&QPushButton::clicked,dialog,&QDialog::accept);actions->addWidget(close);
     ui::fitHeight(dialog,dialog->height());dialog->open();
 }
+bool Home::viewersChoose() {return QSettings().value("viewersChoosePicture",true).toBool();}
 // What the switches of the Share page add up to.
 Config Home::offered() const {
     Config cfg;cfg.mode=Mode(modes->checkedId());cfg.fps=rates->currentData().toInt();cfg.mbps=mbps->value();
-    cfg.resolution=resolutions->currentData().toInt();
+    cfg.resolution=resolutions->currentData().toInt();cfg.pictureChoice=viewersChoose();
     cfg.control=control->isChecked();cfg.audio=sound->isChecked();
+    cfg.lockAfter=!team->signedIn() && !team->managed() && QSettings().value("lockAfterShare",false).toBool();
     cfg.hostMic=microphones.send;cfg.viewerMic=microphones.listen;cfg.viewerMicOutput=microphones.output.id;
     cfg.gamepads=allowGamepads->isChecked();cfg.privacy=allowPrivacy->isChecked() && cfg.control;
     for (int i=0;i<choices.size();++i) if (choices[i]->isChecked()) cfg.screens.append(monitors[i]);
     cfg.options=options;
     if (allowUsb->isChecked() && allowUsb->isEnabled()) cfg.options.tools|=Usb;
+    if (allowLend->isChecked() && allowLend->isEnabled()) lending::allow(cfg,true);
     // Locked profile values and tools the profile turned off, even if they changed since the options were chosen.
     Managed::enforce(cfg.options);
     // Who may only watch gets nothing that was copied here, and puts nothing there.
@@ -1010,10 +1199,11 @@ void Home::host() {
     if (!cfg.supportedDisplays()) return;
     const auto choice=addresses->currentData().toString();
     if (choice.isEmpty()) return showNotice(tr("This computer is not on a network. Connect to Wi-Fi or plug in a cable, then try again."));
+    if ((choice=="auto" || choice=="internet") && askAboutRelays([this]{host();})) return;
     cfg.automaticNetwork=choice=="auto" || choice=="local";
     online=cfg.automaticNetwork || choice=="internet";
     cfg.relays=online && choice!="local" ? relayAccess() : RelayAccess::Disabled;
-    // Up to three more people may come with the same link, without approval.
+    // More people may come with the same link, without approval.
     if (online && !team->signedIn() && !team->managed()) cfg.guests=Participants::maxGuests;
     const bool preapproved=team->signedIn() && advance->isVisible() && advance->isChecked();
     if (preapproved) {
@@ -1078,7 +1268,7 @@ QString Home::describeShare(const Config &cfg) const {
     QStringList can{cfg.screens.size()==1?tr("see this screen"):tr("see %1 screens").arg(cfg.screens.size())};
     const int tools=cfg.options.tools;
     for (const auto &[on,words]:std::initializer_list<std::pair<bool,QString>>{{cfg.control,tr("use the mouse and keyboard")},
-        {cfg.audio,tr("hear the sound")},{cfg.hostMic,tr("hear the microphone")},{cfg.viewerMic,tr("speak here")},{tools&Files,tr("copy files")},
+        {cfg.audio,tr("hear the sound")},{cfg.hostMic,tr("hear the microphone")},{cfg.viewerMic && !cfg.viewerCam,tr("speak here")},{cfg.viewerCam,tr("use their camera and microphone here")},{tools&Files,tr("copy files")},
         {tools&Clipboard,tr("share copied text")},{tools&Chat,tr("chat")},{tools&Board,tr("draw on the screen")},{tools&Recording,tr("record")},
         {tools&Camera,tr("share a camera")},{cfg.gamepads,tr("use gamepads")},{cfg.privacy,tr("turn on privacy mode")},{tools&Usb,tr("lend USB devices")}})
         if (on) can.append(words);
@@ -1099,18 +1289,46 @@ void Home::join() {
     if (!digits.isEmpty()) return joinCode(digits);
     const auto parsed=DeviceId::verify(text);
     if (parsed.link.isEmpty() && text.contains('#')) return setError(tr("The signature of this link does not match. Ask for a fresh one."));
+    if (const auto place=Places::typed(text);place && parsed.link.isEmpty()) return joinAddress(*place);
     joinInvitation(parsed.link.isEmpty()?text:parsed.link);
 }
 void Home::addShells(QMenu *menu,const QByteArray &only) {
-    QMenu *list=nullptr;
+    using First=SshWindow::First;
+    QMenu *list=nullptr,*account=nullptr;
     for (const auto &h:SshHosts::devices()) {
         if (!only.isEmpty() && h.device!=only) continue;
-        if (only.isEmpty() && !list) {list=menu->addMenu(ui::glyph(Icon::Terminal),"SSH");list->setObjectName("sshComputers");}
-        else if (!list) menu->addSeparator();
-        auto *to=list?list:menu;
-        to->addAction(list?QIcon():ui::glyph(Icon::Terminal),list?h.title():tr("Terminal on %1").arg(h.title()),this,[this,h]{SshWindow::open(h,this);})->setObjectName("openSsh");
-        if (!list) {to->addAction(ui::glyph(Icon::Folder),tr("Files on %1").arg(h.title()),this,[this,h]{SshWindow::open(h,this,true);});break;}
+        const auto open=[this,h](First first){return [this,h,first]{SshWindow::open(h,this,first);};};
+        if (only.isEmpty()) {
+            if (!list) {list=menu->addMenu(ui::glyph(Icon::Terminal),"SSH");list->setObjectName("sshComputers");}
+            list->addAction(h.own?h.title():tr("%1, with an account").arg(h.title()),this,open(First::Terminal))->setObjectName("openSsh");
+            continue;
+        }
+        if (h.own) {
+            menu->addSeparator();
+            menu->addAction(ui::glyph(Icon::Terminal),tr("Terminal"),this,open(First::Terminal))->setObjectName("ownTerminal");
+            menu->addAction(ui::glyph(Icon::Folder),tr("Files"),this,open(First::Files))->setObjectName("ownFiles");
+            // Only Windows has it. Whoever did not tell what it runs may too.
+            if (h.system<=1) menu->addAction(ui::glyph(Icon::Window),tr("Remote Desktop (RDP)"),this,[this,h]{openRdp(h);})->setObjectName("ownRdp");
+            menu->addAction(ui::glyph(Icon::Link),tr("Ports…"),this,open(First::Ports))->setObjectName("ownPorts");
+            continue;
+        }
+        account=menu->addMenu(ui::glyph(Icon::Key),tr("SSH with an account"));account->setObjectName("sshAccount");
+        account->setToolTip(tr("Through the SSH server of that computer, which asks for a password or a key"));
+        account->addAction(ui::glyph(Icon::Terminal),tr("Terminal"),this,open(First::Terminal))->setObjectName("openSsh");
+        account->addAction(ui::glyph(Icon::Folder),tr("Files"),this,open(First::Files));
+        account->addAction(ui::glyph(Icon::Link),tr("Ports…"),this,open(First::Ports));
     }
+}
+void Home::openRdp(const SshHost &host) {
+    QString why;
+    if (SshHosts::denied(&why)) return showNotice(why);
+    auto *d=SshDesktop::open(host,this);
+    if (d->property("heard").toBool()) return; // Another window for the same one.
+    d->setProperty("heard",true);
+    connect(d,&SshDesktop::said,this,[this](const QString &text,bool problem){
+        showNotice(text,!problem);
+        if (problem && isHidden()) QMessageBox::information(nullptr,tr("Remote Desktop (RDP)"),text);
+    });
 }
 bool Home::openSsh(const QString &text) {
     QString why;
@@ -1127,13 +1345,13 @@ void Home::joinInvitation(const QString &text) {
     if (team->managed() && !team->signedIn()) return openWorkspace();
     const auto invitation=Invite::parse(text);
     if (!invitation.valid()) {
-        static const QRegularExpression address("^[0-9]{1,3}(\\.[0-9]{1,3}){3}(:[0-9]+)?$");
         setError(text.isEmpty()?tr("Type the code from the other computer first."):
-                 address.match(text).hasMatch()?tr("%1 connects with a code instead of an address. Choose Show code on the other computer.").arg(product):
-                 text.startsWith("flux:")?tr("This link is not complete. Copy all of it."):tr("This is not a code. A code has 12 digits."));
+                 text.startsWith("flux:")?tr("This link is not complete. Copy all of it."):
+                 tr("This is not a code, which has 12 digits, and not the address or name of a computer."));
         field->setFocus();field->selectAll();return;
     }
     online=!invitation.internet.isEmpty();
+    if (online && !invitation.localOnly() && askAboutRelays([this,text]{joinInvitation(text);})) return;
     const auto relays=online && invitation.localOnly() ? RelayAccess::Disabled : relayAccess();
     // A code or a link works again after a short interruption.
     if (!lastAttempt) lastAttempt=[this,text]{joinInvitation(text);};
@@ -1147,14 +1365,6 @@ void Home::joinInvitation(const QString &text) {
         l->joinWithOptions(text,relays);
     });
 }
-void Home::startTransport(Link *transport) {
-    auto *io=new QThread(this);io->setObjectName("Session transport");
-    transport->moveToThread(io);
-    connect(transport,&QObject::destroyed,io,&QThread::quit,Qt::DirectConnection);
-    connect(io,&QThread::finished,io,&QObject::deleteLater);
-    // It does little at a time, and everything waits for it.
-    io->start(QThread::HighestPriority);
-}
 // Everything else waits while one connection is made.
 void Home::enterSession() {
     if (pages->currentIndex()!=3) previous=pages->currentIndex()==4?0:pages->currentIndex();
@@ -1167,8 +1377,9 @@ void Home::enterSession() {
     workspace->setEnabled(false);
     pages->setCurrentIndex(3);clearInvitation();allow->hide();allow->setEnabled(true);access->clear();alert->clear();
     grantRow->setEnabled(true);grantLevel->setCurrent(0);
-    cancel->setText(tr("Cancel"));cancel->setEnabled(true);engines.clear();
+    cancel->setText(tr("Cancel"));cancel->setEnabled(true);engines.clear();setProperty("toldEncoder",false);
     revoke->hide();revoke->setEnabled(true);revokeMics->hide();revokeMics->setEnabled(true);
+    revokeCam->hide();revokeCam->setEnabled(true);
 }
 // Nothing came of it.
 void Home::leaveSession() {
@@ -1176,7 +1387,9 @@ void Home::leaveSession() {
     refreshDevices();listenForSaved();
 }
 void Home::setup(Role role,Link *adopt,QByteArray computer) {
-    stopListeners();presence->cancel();
+    // Saved devices keep their way in, except while a code waits for someone.
+    if (role==Role::Host && !adopt) stopListeners();
+    presence->cancel();
     pendingDevice={};pairingAddresses.clear();reconnecting=adopt!=nullptr;
     groupBase={}; // Only an invitation from host() admits several viewers.
     visitor.clear();awaitingVisit=false;restoreDisplays->hide();
@@ -1192,14 +1405,15 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
     else if (hosting) {
         sharedInput=std::make_shared<SharedInput>();
         std::function<QString(const Display &)> others;
-        link=new Link(&capture,{},sharedInput->participant("Viewer 1",&others));
+        link=new Link(eyes,{},sharedInput->participant("Viewer 1",&others));
         link->displayUsers=std::move(others);
     } else link=new Link;
-    if (!adopt) startTransport(link);
+    if (!adopt) startTransport(link,this);
     auto *client=role==Role::Viewer ? new ViewingSession(link,routeName,this) : nullptr;
-    if (client) client->computer=computer;
+    if (client) {client->computer=computer;client->teamComputer=joiningTeam;client->teamControl=joiningControl;client->teamName=joiningName;}
     // As expectReturn() and expectResume() decide once it is lost.
     if (client) client->returns=[this,client](bool resumes){
+        if (client->teamComputer) return team->signedIn();
         if (team->signedIn() || team->managed()) return false;
         const auto saved=Saved::devices(false);
         return resumes || std::ranges::any_of(saved,[&](const auto &d){return !client->computer.isEmpty() && d.key==client->computer;});
@@ -1220,7 +1434,7 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
         // While the first viewer waits for approval, those who came with the
         // link wait too, and join once it is given.
         if (!participants) {
-            participants=std::make_unique<Participants>(team,groupBase,QHostAddress(),recipient,this,&capture,sharedInput);
+            participants=std::make_unique<Participants>(team,groupBase,QHostAddress(),recipient,this,eyes,sharedInput);
             participants->holdGuests(true);
         }
         participants->adopt(guest,text);
@@ -1233,6 +1447,9 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
             status(tr("Sending invitation"),tr("Checking team permissions…"));
             return teamShare->publish(text);
         }
+        // To nobody but whoever asked.
+        if (letting && letting->give) return letting->give(text);
+        if (letting) {if (!porch->give(letting->question,text)) visitorLost();return;}
         const auto signedLink=DeviceId::signIfEnabled(text);
         if (signedLink.isEmpty()) {
             QMetaObject::invokeMethod(link,[l=link]{l->stop(tr("Cannot sign invitation. Check your ID in Computers."));});
@@ -1257,14 +1474,14 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
         for (int offset=49;offset+6<=original.internet.size();offset+=6)
             pairingAddresses.append(QHostAddress(qFromBigEndian<quint32>(original.internet.constData()+offset)));
         if (localOnly && !std::any_of(pairingAddresses.cbegin(),pairingAddresses.cend(),
-            [](const auto &ip){return ip.isPrivateUse();})) return;
+            [](const auto &ip){return Places::direct(ip);})) return;
         alwaysAllow->show();
         if (Managed::denied("savedAccess")) {
             alwaysAllow->setEnabled(false);alwaysAllow->setToolTip(tr("Set by your workspace."));
             return alert->setText(tr("Your workspace turned this off. This computer asks every time."));
         }
         alert->setText(tr("It can then connect anytime without asking, even when nobody is here. You can change this in Settings, Access.")
-                       +(served?" "+tr("Windows approves access before sign-in separately."):QString()));
+                       +(served?" "+tr("An administrator approves access before sign-in separately."):QString()));
     });
     // The way to SSH there may arrive before or after the computer is saved.
     struct Shell {QByteArray key;QString account;};
@@ -1273,12 +1490,31 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
         *shell={key,account};
         if (client && !client->computer.isEmpty()) Saved::setShell(client->computer,key,account);
     });
-    connect(link,&Link::hostSaved,this,[this,shell,client=QPointer(client)](QByteArray info){
+    struct Own {bool told=false;QByteArray key;QString account;int system=0;};
+    auto own=std::make_shared<Own>();
+    connect(link,&Link::ownShellOffered,this,[this,own,client=QPointer(client)](QByteArray key,QString account,int system){
+        *own={true,key,account,system};
+        if (client && !client->computer.isEmpty() && Saved::setOwnShell(client->computer,key,account,system)) refreshDevices();
+    });
+    // How to wake it when it sleeps, which is also told before or after it is saved.
+    auto cards=std::make_shared<QByteArray>();
+    connect(link,&Link::cardsTold,this,[cards,client=QPointer(client)](const QByteArray &told){
+        *cards=told;
+        if (client && !client->computer.isEmpty()) Saved::setCards(client->computer,told);
+    });
+    // It lets this device bring the others of the same person, see circle.h.
+    connect(link,&Link::mayBring,this,[this,l=QPointer(link),client=QPointer(client)](bool on){
+        if (on && l && client) for (const auto &[key,name]:circle->wanting(client->computer)) QMetaObject::invokeMethod(l.data(),[l=l.data(),key=key,name=name]{l->bring(key,name);});
+    });
+    connect(link,&Link::brought,this,[this,client=QPointer(client)](const QByteArray &key,bool in){if (client) circle->letIn(client->computer,key,in);});
+    connect(link,&Link::hostSaved,this,[this,shell,own,cards,client=QPointer(client)](QByteArray info){
         if (team->signedIn() || team->managed()) return;
         const auto device=Saved::fromHost(info);
         if (client) client->computer=device.key;
         const bool saved=Saved::save(device,false);
         if (saved && !shell->key.isEmpty()) Saved::setShell(device.key,shell->key,shell->account);
+        if (saved && own->told) Saved::setOwnShell(device.key,own->key,own->account,own->system);
+        if (saved && !cards->isEmpty()) Saved::setCards(device.key,*cards);
         if (saved) refreshDevices();
         else showNotice(tr("Could not save this computer."));
     });
@@ -1295,6 +1531,13 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
         if (teamShare && teamShare->unattended()) {
             if (!teamShare->ready() || disconnecting) return end();
             return status(tr("Checking authorization"),tr("Checking the person against this computer's list…"));
+        }
+        if (const auto agreed=std::exchange(letting,{})) {
+            // The person here compared the numbers and said yes a moment ago.
+            if (agreed->always && !alwaysAllow->isHidden() && alwaysAllow->isEnabled()) alwaysAllow->setChecked(true);
+            allow->show();allow->setEnabled(true);
+            showNormal();raise(); // Whoever comes is seen here, and ended here.
+            return allow->click();
         }
         if(help) help->reject();
         const auto name=pendingDevice.name.isEmpty()?tr("Someone"):pendingDevice.name;
@@ -1326,7 +1569,7 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
     auto activity=std::make_shared<Activity>();
     connect(link,&Link::started,this,[this,activity](Config cfg,bool host){
         activity->at=micros();
-        activity->info=tr("%1 · %2 · %3 · %4 display(s)").arg(team->signedIn()?team->title():"Personal",
+        activity->info=tr("%1 · %2 · %3 · %4 display(s)").arg(teamShare && teamShare->client()?teamShare->client()->title():team->signedIn()?team->title():"Personal",
             routeName,Team::describe(Team::permissions(cfg))).arg(cfg.screens.size());
         Workspace::log(host?"Shared":"Connected",activity->info);
     });
@@ -1339,6 +1582,13 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
             populateSessions(menu,client,origin);
         });
         connect(client,&ViewingSession::stopMirroring,this,[this]{setMirroring(false);});
+        connect(client,&ViewingSession::sidesRequested,this,[this,client]{offerSides(client);});
+        connect(link,&Link::sidesAnswered,this,[this,client=QPointer(client)](int answer){if (client) sidesAnswered(client,answer);});
+        connect(client,&ViewingSession::computerStep,this,[this,client](int step,bool *any){
+            const auto n=sessions.size(),at=sessions.indexOf(client);
+            if (any) *any=n>1;
+            if (step && n>1 && at>=0) sessions[(at+step+n)%n]->focus();
+        });
         connect(client,&ViewingSession::keyboardChanged,this,[this](int profile){
             QSettings().setValue("keyboardProfile",profile);
             for (auto *session:sessions) for (auto *window:session->windows()) window->setKeyboard(profile);
@@ -1395,6 +1645,9 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
     tools->setWindowTitle(tr("Primary viewer"));
     tools->attachDropTarget(this);
     connect(tools.get(),&Collaboration::available,toolsButton,&QWidget::setVisible);
+    connect(link,&Link::started,tools.get(),[this]{
+        tools->setPeer(viewerName(true),viewerName(true)!=tr("The viewer"));
+    });
     connect(tools.get(),&Collaboration::fileActionChanged,this,[this](const QString &action){
         sendFileButton->setVisible(!action.isEmpty());
         sendFileButton->setText(action);
@@ -1402,14 +1655,23 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
     connect(link,&Link::toolsChanged,this,[this](int flags){
         if (flags || !sharing) return;
         alert->setText(tr("Session tools revoked."));
-        if (pendingDevice.files && !forgetAccess->isHidden()) {
-            if (Saved::revokeFiles(pendingDevice)) {
-                pendingDevice.files=false;
-                alert->setText(tr("Session tools revoked. Saved file sharing is off."));
-            } else alert->setText(tr("Session tools revoked for this visit. Could not remove saved file sharing."));
+        // An earlier viewer knows only the end of all tools. Its next visits keep the others.
+        if (tools && tools->endedRecordingOnly()) return;
+        if ((pendingDevice.files || pendingDevice.clipboard || pendingDevice.recording) && !forgetAccess->isHidden()) {
+            if (Saved::revokeTools(pendingDevice)) {
+                pendingDevice.files=pendingDevice.clipboard=pendingDevice.recording=false;
+                alert->setText(tr("Session tools revoked. Files, the clipboard and recording are off for its next visits too."));
+            } else alert->setText(tr("Session tools revoked for this visit. Could not turn them off for the next one."));
         }
     });
     connect(tools.get(),&Collaboration::notice,this,[this](QString message){alert->setText(message);});
+    // Nor does whoever comes with the same permission, or comes back.
+    connect(tools.get(),&Collaboration::recordingWithdrawn,this,[this]{
+        groupBase.options.tools&=~Recording;
+        if (participants) participants->withdrawLinkRecording();
+        endRecording(pendingDevice.key);
+        if (teamShare && teamShare->unattended()) if (auto *by=TeamUnattended::of(teamShare->client())) by->endRecording();
+    });
     connect(link,&Link::microphonesChanged,this,[this](bool sending,bool listening,bool revoked){
         if (revoked) {
             revokeMics->hide();
@@ -1418,7 +1680,16 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
             const QString mic=sending && listening ? tr("Sending and receiving") :
                 sending ? tr("Mic on") : listening ? tr("Receiving mic") : tr("Mic available");
             revokeMics->setText(tr("%1   ·   Revoke access").arg(mic));
+            if (sending || listening) revokeMics->show();
         }
+    });
+    connect(link,&Link::webcamChanged,this,[this](int now){
+        using webcam::Status;
+        const auto state=Status(now);
+        revokeCam->setVisible(state==Status::Ready || state==Status::InUse || state==Status::Asking);
+        revokeCam->setText(state==Status::InUse?tr("A program here uses their camera   ·   Stop"):tr("Their camera is ready for programs here   ·   Stop"));
+        if (state==Status::Asking) alert->setText(tr("The viewer offers a camera for programs here. Approve it once as an administrator."));
+        else if (state==Status::Declined || state==Status::Failed) alert->setText(tr("Programs here cannot use the viewer’s camera yet. See Settings, Camera."));
     });
     connect(link,&Link::controlRevoked,this,[this]{
         if (!revoke->isHidden()) {
@@ -1428,13 +1699,25 @@ void Home::setup(Role role,Link *adopt,QByteArray computer) {
         }
     });
     connect(link,&Link::warning,this,[this](QString message){alert->setText(message);});
+    connect(link,&Link::desktopNews,this,[this,asks=false](int,Link::DesktopNews what) mutable {
+        if (what==Link::DesktopNews::Asks) alert->setText(tr("Your desktop asks which screen to share. Answer it there, and allow remote control in it if they should work here."));
+        else if (what==Link::DesktopNews::NoControl) alert->setText(tr("Remote control was not allowed when your desktop asked, so they can only watch."));
+        else if (asks) alert->clear();
+        asks=what==Link::DesktopNews::Asks;
+    });
     connect(link,&Link::encoder,this,[this](int i,QString name){
         while (engines.size()<=i) engines.append("");
         const int extra=i+1-int(originalDisplays.size());
         engines[i]=(extra>0?virtualScreenName(extra):tr("Display %1").arg(i+1))+"   ·   "+name;
         showEngines();
+        // Motion was chosen, so say once why it is made in another way.
+        if (shareRequest.mode!=Mode::Motion || property("toldEncoder").toBool() || (!name.startsWith("VP9") && !name.startsWith("Weave"))) return;
+        setProperty("toldEncoder",true);
+        alert->setText(name.startsWith("VP9")?tr("No graphics card here makes video for this viewer, so the processor does. If this computer gets slow, choose Balanced in Settings."):
+            tr("The picture is sent as in Balanced, because this computer makes no video that the viewer can show."));
     });
     watchHostRequests();
+    watchSides();
     watchElevation();
 }
 void Home::showEngines() {
@@ -1486,28 +1769,44 @@ void Home::running(const Config &cfg,ViewingSession *client) {
         rememberViewer(cfg);
         sharing=true;cancel->setText(tr("Stop sharing"));
         auto ip=online?QHostAddress():QHostAddress(addresses->currentData().toString());
-        if (!participants) participants=std::make_unique<Participants>(team,cfg,ip,recipient,this,&capture,sharedInput);
+        const bool others=participants && participants->count() && reconnecting;
+        if (!participants) participants=std::make_unique<Participants>(team,cfg,ip,recipient,this,eyes,sharedInput);
         participants->holdGuests(false);
-        connect(participants.get(),&Participants::guestJoined,this,[this](QString who){
+        if (!others) connect(participants.get(),&Participants::guestJoined,this,[this](QString who){
             showNotice(tr("%1 joined with the same code. Manage everyone under Viewers.").arg(who),true);
         });
-        viewersButton->setText(tr("Viewers (1)"));viewersButton->show();viewersButton->setEnabled(true);
+        viewersButton->setText(tr("Viewers (%1)").arg(visitors()));viewersButton->show();viewersButton->setEnabled(true);
         if (teamShare && (teamShare->preapproved() || teamShare->unattended())) viewersButton->hide();
         viewersButton->setToolTip(tr("Manage each viewer. Opening this panel pauses remote input."));
-        connect(participants.get(),&Participants::changed,this,[this](int n){
-            int total=n+int(!participants->handedOff());
+        if (!others) connect(participants.get(),&Participants::forgotten,this,[this](const QList<QByteArray> &gone){
+            takeOutThere(gone);
+            refreshDevices();listenForSaved();
+        });
+        if (!others) connect(participants.get(),&Participants::recordingEnded,this,&Home::endRecording);
+        if (!others) connect(participants.get(),&Participants::changed,this,[this](int n){
+            if (!link && !n && sharing && !disconnecting) {
+                // The last one left, after the first had gone.
+                QMetaObject::invokeMethod(this,[this]{if (!link && sharing && participants && !participants->count()) cleanup(nullptr,{});},Qt::QueuedConnection);
+                return;
+            }
+            // A display that changes its size would break the picture of the others.
+            if (link && reconnecting && pendingDevice.displayChanges)
+                QMetaObject::invokeMethod(link,[l=link,alone=!n]{l->grantDisplayModes(alone);});
+            int total=link?n+int(!participants->handedOff()):n;
             viewersButton->setText(tr("Viewers (%1)").arg(total));
             cancel->setText(total>1?tr("Stop all sharing"):tr("Stop sharing"));
         });
-        connect(participants.get(),&Participants::handoff,this,[this](QString name){
+        if (!others) connect(participants.get(),&Participants::handoff,this,[this](QString name){
             if (!link || disconnecting) return;
-            revoke->hide();revokeMics->hide();toolsButton->hide();sendFileButton->hide();alert->clear();
+            revoke->hide();revokeMics->hide();revokeCam->hide();toolsButton->hide();codeButton->hide();sendFileButton->hide();askSwitch->hide();alert->clear();
             access->setText(tr("Lead viewer · %1").arg(name));
             QMetaObject::invokeMethod(link,[l=link]{l->stop();});
         });
-        connect(participants.get(),&Participants::leadEnded,this,[this,room=participants.get()]{
+        if (!others) connect(participants.get(),&Participants::leadEnded,this,[this,room=participants.get()]{
             if (participants.get()==room) end();
         },Qt::QueuedConnection);
+        // More of the saved devices can come as well.
+        QTimer::singleShot(0,this,&Home::listenForSaved);
         deadline=micros();countLabel->show();updateCountdown();countTimer->start();
         sessionLabel->setText(tr("Connected   ·   %1").arg(routeName));
         const auto name=pendingDevice.name;
@@ -1517,10 +1816,27 @@ void Home::running(const Config &cfg,ViewingSession *client) {
         access->clear();
         revoke->setVisible(cfg.control || cfg.gamepads);
         if (cfg.gamepads) offerGamepads();
+#ifdef Q_OS_LINUX
+        // How much of it works depends on the desktop. Neither the window nor the session waits for its answer.
+        if (cfg.privacy) {
+            auto *work=new QFutureWatcher<Abilities>(this);
+            connect(work,&QFutureWatcherBase::finished,this,[this,work,l=QPointer<Link>(link),who=pendingDevice.name]{
+                work->deleteLater();
+                if (l && l==link) QMetaObject::invokeMethod(link,[l=link,who,kinds=work->result()]{
+                    l->enablePrivacy([who](Cover::Style style,std::function<void(Cover::Event)> tell){return coverDisplays(who,style,std::move(tell));},kinds);
+                });
+            });
+            work->setFuture(QtConcurrent::run([]{
+                return Abilities((coverSupported(Cover::Dark)?PrivacyMode:Abilities(0))|(coverSupported(Cover::Clear)?InputBlock:Abilities(0)));
+            }));
+        }
+#else
         if (cfg.privacy) QMetaObject::invokeMethod(link,[l=link,who=pendingDevice.name]{
-            l->enablePrivacy([who](std::function<void(Cover::Event)> tell){return coverDisplays(who,std::move(tell));});
+            l->enablePrivacy([who](Cover::Style style,std::function<void(Cover::Event)> tell){return coverDisplays(who,style,std::move(tell));});
         });
-        revokeMics->setVisible(cfg.hostMic || cfg.viewerMic);
+#endif
+        // A microphone for programs here shows once it is on.
+        revokeMics->setVisible(cfg.hostMic || (cfg.viewerMic && !cfg.viewerCam));
         revokeMics->setText(tr("Turn off microphones"));
         awaitingVisit=false;
         offerHostControls(cfg);
@@ -1537,8 +1853,13 @@ void Home::running(const Config &cfg,ViewingSession *client) {
     if (!target && !sessions.isEmpty() && cfg.screens.size()==1) target=Viewer::freeMonitors().value(0);
     sessions.append(client);link=nullptr;
     // One that comes back by itself leaves the keyboard where someone types.
-    const QPointer<QWidget> typing=comeback && comeback->quiet?QApplication::activeWindow():nullptr;
+    const QPointer<QWidget> typing=comeback && (comeback->quiet || toldInTab())?QApplication::activeWindow():nullptr;
+    client->placed=comeback && !comeback->windows.isEmpty() && (TabWindow::wanted() ||
+        std::any_of(comeback->windows.begin(),comeback->windows.end(),[](const WindowPlace &w){return w.tab>=0;}));
     client->start(cfg,++sessionCounter,target);
+    // The computer there may control this one, through the service from before sign-in.
+    if (served) if (const auto there=Unattended::status().visitors;!there.isEmpty())
+        QMetaObject::invokeMethod(client->transport,[l=client->transport,there]{l->avoid(there);});
     // Also when somebody opens it by hand before it answered.
     if (!comeback) for (int i=0;i<waiting.size();++i) if (waiting[i].device.key==client->computer) {comeback=waiting.takeAt(i);break;}
     if (comeback) restoreWindows(client);
@@ -1582,6 +1903,7 @@ void Home::populateSessions(QMenu *menu,ViewingSession *current,Viewer *origin) 
         };
         menu->addAction(tr("Tile all sessions here"),this,[arrange]{arrange(Viewer::Tile);})->setObjectName("tileSessions");
         menu->addAction(tr("Spread all sessions across monitors"),this,[arrange]{arrange(Viewer::Spread);})->setObjectName("spreadSessions");
+        menu->addAction(tr("Show all sessions as tabs"),this,[arrange]{arrange(Viewer::Tabs);})->setObjectName("tabSessions");
         if (controlled>1 && !team->signedIn()) {
             auto *action=menu->addAction(tr("Mirror keyboard and mouse to %1 sessions").arg(controlled));
             action->setObjectName("mirrorInput");action->setCheckable(true);action->setChecked(mirroring);
@@ -1603,9 +1925,15 @@ void Home::populateSessions(QMenu *menu,ViewingSession *current,Viewer *origin) 
     join->setObjectName("newConnection");
 }
 void Home::end() {
+    teamWaiting.clear();
     stopWaiting();
     if (search) {
         search->cancel();search.reset();
+        return leaveSession();
+    }
+    if (knock) {
+        knock.reset();
+        if (passwordDialog) passwordDialog->close();
         return leaveSession();
     }
     if ((!link && !sharing) || disconnecting) return;
@@ -1618,10 +1946,15 @@ void Home::end() {
 void Home::cleanup(ViewingSession *client,const QString &message) {
     auto text=message;
     const bool wasHosting=hosting && !client;
+    if (!client) letting.reset();
+    const auto other=client?QString():std::exchange(switchTo,{});
+    if (!other.isEmpty()) text.clear();
     const bool closes=std::exchange(closing,false); // The window waits for this to close.
     if (client && sessions.removeOne(client)) {
         setMirroring(false);
+        for (const auto &d:Saved::devices(false)) if (d.key==client->computer && !d.key.isEmpty()) Saved::visitEnds(d,false);
         const bool returning=expectReturn(*client) || expectResume(*client);
+        keepTabs(client,returning,message);
         auto *transport=client->transport;delete client;transport->deleteLater();
         keepSessions();
         if (returning) return showReturn();
@@ -1631,18 +1964,25 @@ void Home::cleanup(ViewingSession *client,const QString &message) {
         sessionCounter=0;resetPermissions();
     } else {
         delete client;
+        QTimer::singleShot(0,this,&Home::receive); // There may be room for someone again.
         auto *old=std::exchange(link,nullptr);
         if (!old && !sharing) return;
         // A visit that was lost, not ended here, may come back for a while.
-        const auto back=old && hosting && sharing && !disconnecting && !(participants && participants->handedOff()) ?
+        const auto back=other.isEmpty() && old && hosting && sharing && !disconnecting && !(participants && participants->handedOff()) ?
             old->resumption() : Resume{};
         if (std::exchange(awaitingVisit,false) && message==tr("The connection request or approval expired."))
             text=tr("%1 did not come back in time. Show a new code to continue.").arg(visitor.isEmpty()?tr("The other computer"):visitor);
-        if (teamShare) std::exchange(teamShare,nullptr)->finish();
-        tools.reset();toolsButton->hide();sendFileButton->hide();screenButton->hide();
+        if (teamShare) {
+            std::exchange(teamShare,nullptr)->finish();
+            // What answers may have to change since that visit began. Not before the workspace has heard of its end.
+            QTimer::singleShot(4000,this,&Home::takeStation);
+        }
+        tools.reset();toolsButton->hide();codeButton->hide();sendFileButton->hide();screenButton->hide();
         restoreDisplays->hide();
         if (old) old->deleteLater();
-        if (wasHosting) releaseScreen();
+        // The others may be looking at the only screen there is.
+        if (wasHosting && (disconnecting || !participants || !(participants->saved() || participants->handedOff()))) releaseScreen();
+        if (wasHosting && reconnecting && !pendingDevice.key.isEmpty()) Saved::visitEnds(pendingDevice,true);
         const bool quietly=!sharing && waitOn(message);
         if (comeback && !sharing) return showReturn();
         if (quietly) {
@@ -1651,6 +1991,7 @@ void Home::cleanup(ViewingSession *client,const QString &message) {
             if (closes) QTimer::singleShot(0,this,&QWidget::close);
             return;
         }
+        if (!disconnecting && participants && participants->saved()) return othersStay();
         if (!disconnecting && participants && participants->handedOff()) {
             sessionLabel->setText(tr("Sharing · Handed off"));
             status(tr("Sharing your screen"),tr("Manage permissions in Viewers. Disconnecting the lead viewer ends sharing for everyone."));
@@ -1663,6 +2004,9 @@ void Home::cleanup(ViewingSession *client,const QString &message) {
         resetPermissions();showPage(previous);
         if (back.valid() && awaitVisit(back)) return;
         if (back.valid()) text=tr("The connection was lost, and the screens here changed since. Show a new code to continue.");
+        // The session that wanted to switch sides goes on, and its window is the one that someone looks at.
+        if (const auto wanted=std::exchange(turning,{});wanted && wanted->client && !wanted->client->ending())
+            wanted->client->tell(text.isEmpty()?tr("Switching sides did not work. Try again in a moment."):text);
         if (!sessions.isEmpty() && isHidden()) return;
     }
     refreshDevices();listenForSaved();
@@ -1672,20 +2016,21 @@ void Home::cleanup(ViewingSession *client,const QString &message) {
     // The same as before, also when it was less than what is offered by default.
     if (expired) offerRemedy(tr("Show a new code"),[this,full=shareRequest.control]{quickLevel->setCurrent(full?0:1);quickShare();});
     else if (!wasHosting && lastAttempt && !text.isEmpty()) offerRemedy(tr("Try again"),lastAttempt);
-    if (text.isEmpty() && served && !allSaved) {
-        showNotice(tr("Windows has to approve the new computer for access before sign-in."),true);
-        offerRemedy(tr("Open settings"),[this]{showSetting(startup);});
-    }
+    if (text.isEmpty() && std::exchange(savedSomeone,false)) remindOfAccess();
     show();raise();
+    // The sides are switched: this computer goes to see the one that saw it.
+    if (!other.isEmpty()) QTimer::singleShot(0,this,[this,other]{if (!busy()) joinInvitation(other);});
 }
 bool Home::availableInBackground() const {
     // Closing during an active share must still stop screen capture.
     // A restart or shutdown for a viewer waits for this app to quit.
-    return !link && !sharing && sessions.isEmpty() && !team->signedIn() && !team->managed() && !served && !powerStarting() &&
-        !Saved::devices(true).isEmpty() && !Managed::denied("savedAccess");
+    if (link || sharing || !sessions.isEmpty() || powerStarting()) return false;
+    if (answersWorkspace()) return true;
+    return !team->signedIn() && !team->managed() && !served &&
+        (!Saved::devices(true).isEmpty() || Entrance::settings().open()) && !Managed::denied("savedAccess");
 }
-void Home::toTray() {
-    listenForSaved();
+void Home::toTray(bool available) {
+    if (available) listenForSaved();
     if (!QSystemTrayIcon::isSystemTrayAvailable()) {
         qCInfo(lcApp)<<"There is no system tray, so the window minimizes instead and stays open to allowed devices.";
         showMinimized(); // Keep a way back on desktops without a tray.
@@ -1693,18 +2038,22 @@ void Home::toTray() {
     }
     if (!tray) {
         tray=new QSystemTrayIcon(mark(),this);
-        tray->setToolTip(tr("%1 - Available to allowed devices").arg(product)+"\n"+brand::madeBy());
         auto *menu=new QMenu(this);
         auto restore=[this]{showNormal();raise();activateWindow();};
         menu->addAction(tr("Open %1").arg(product),this,restore);
         menu->addAction(tr("Show code"),this,[this,restore]{restore();quickShare();});
         if (updates->available()) trayUpdates=menu->addAction(tr("Check for updates…"),this,&Home::openUpdates);
+        // Quick to reach when another app needs the camera.
+        auto *hand=menu->addAction(tr("Hand control"));hand->setCheckable(true);
+        connect(hand,&QAction::triggered,hands,&HandControl::setWanted);
+        connect(menu,&QMenu::aboutToShow,hand,[hand]{hand->setChecked(HandControl::wanted());});
         menu->addAction(tr("Quit %1").arg(product),qApp,&QCoreApplication::quit);
         tray->setContextMenu(menu);
         connect(tray,&QSystemTrayIcon::activated,this,[restore](auto reason){
             if (reason==QSystemTrayIcon::Trigger || reason==QSystemTrayIcon::DoubleClick) restore();
         });
     }
+    tray->setToolTip((available?tr("%1 - Available to allowed devices"):tr("%1 - An AI agent works on another computer")).arg(product)+"\n"+brand::madeBy());
     tray->show();
     hide();
 }
@@ -1746,12 +2095,17 @@ void Home::closeEvent(QCloseEvent *e) {
         return toTray();
     }
     e->accept();
-    if (sessions.isEmpty() && !SshWindow::windows().isEmpty()) {
-        // SSH connections go on. The app ends with the last of them.
-        e->ignore();hide();
-        for (auto *w:SshWindow::windows()) connect(w,&QObject::destroyed,this,[this]{
-            if (isHidden() && SshWindow::windows().isEmpty() && sessions.isEmpty() && !busy() && !availableInBackground()) quitSoon();
-        });
+    const auto open=[this]{return !SshWindow::windows().isEmpty() || !SshDesktop::all().isEmpty() || CodeWindow::now() || (agents && agents->tools().working());};
+    if (sessions.isEmpty() && open()) {
+        // SSH connections, what someone writes and what agents do elsewhere go on. The app ends with the last of them.
+        e->ignore();
+        if (agents && agents->tools().working()) toTray(false); // It has no window of its own to come back from.
+        else hide();
+        const auto last=[this,open]{if (isHidden() && !open() && sessions.isEmpty() && !busy() && !availableInBackground()) quitSoon();};
+        for (auto *w:SshWindow::windows()) connect(w,&QObject::destroyed,this,last);
+        for (auto *d:SshDesktop::all()) connect(d,&QObject::destroyed,this,last);
+        if (auto *w=CodeWindow::now()) connect(w,&QObject::destroyed,this,last);
+        if (agents) connect(&agents->tools(),&McpTools::jobsOver,this,last);
         return;
     }
     if (sessions.isEmpty()) quitSoon();
@@ -1784,6 +2138,8 @@ Launch Launch::parse(const QStringList &arguments) {
 QStringList Launch::arguments() const {
     if (!invitation.isEmpty()) return {"--connect",invitation};
     if (!saved.isEmpty()) return {"--saved",saved};
+    // An app that runs already says that a link does not work, as a new one does.
+    if (rejected) return {"--connect","?"};
     return {};
 }
 QString Launch::savedId(const QByteArray &key) {
@@ -1826,8 +2182,9 @@ QString Launch::shortcut(const QString &folder,const QString &name,const QByteAr
         text.replace("\\","\\\\\\\\").replace("\"","\\\\\"").replace("`","\\\\`").replace("$","\\\\$").replace("%","%%");
         return "\""+text+"\"";
     };
-    const auto flatpak=qEnvironmentVariable("FLATPAK_ID"),image=qEnvironmentVariable("APPIMAGE");
-    const auto command=!flatpak.isEmpty()?"flatpak run "+quote(flatpak):quote(image.isEmpty()?program:image);
+    const auto flatpak=qEnvironmentVariable("FLATPAK_ID"),image=qEnvironmentVariable("APPIMAGE"),started=image.isEmpty()?program:image;
+    // GNOME looks for the program before it reads %% as a percent sign, so a path with one needs a program in front.
+    const auto command=!flatpak.isEmpty()?"flatpak run "+quote(flatpak):QString(started.contains('%')?"env ":"")+quote(started);
     const QString text="[Desktop Entry]\nType=Application\nName="+title+"\nComment="+about+"\nExec="+command+
         " --saved "+id+"\nIcon="+QString::fromUtf8(brand::id)+"\nTerminal=false\n";
 #endif

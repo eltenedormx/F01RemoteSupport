@@ -163,11 +163,11 @@ Uygulama 22 dil konuşur ve sisteminizin dilini izler.
 - [TeamViewer, AnyDesk, Parsec ve RustDesk ile karşılaştırma](https://fluxdeskk.github.io/compare/)
 - [Kendi sunucunuzu çalıştırma](https://fluxdeskk.github.io/docs/self-hosted-server/)
 - [Sorun giderme](https://fluxdeskk.github.io/docs/troubleshooting/)
-- [Masaüstü kılavuzu](../../guides/desktop.md) · [Teams kılavuzu](../../guides/teams.md)
+- [Masaüstü kılavuzu](../../guides/desktop.md) · [Teams kılavuzu](../../guides/teams.md) · [Tailscale](../../guides/tailscale.md)
 
-## 1.0.1 sürümünün durumu
+## 1.0.2 sürümünün durumu
 
-En çok Windows test edildi. Mac veya Linux bilgisayar paylaşımı ile Android görüntüleyici önizleme aşamasında. [Paketlere](../../guides/distribution.md) bakın ya da [kendiniz derleyin](../../guides/desktop.md#build-from-source).
+En çok Windows test edildi. Mac veya Linux bilgisayar paylaşımı ile Android uygulaması önizleme aşamasında. [Paketlere](../../guides/distribution.md) bakın ya da [kendiniz derleyin](../../guides/desktop.md#build-from-source).
 
 ## Lisans
 

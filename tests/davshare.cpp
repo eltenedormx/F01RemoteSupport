@@ -72,7 +72,9 @@ struct Pair {
     std::unique_ptr<DriveShare> share;
     std::unique_ptr<DriveServer> server;
     QObject context;
-    std::map<quint32,qint64> sentUp,ackedUp;
+    std::map<quint32,qint64> sentUp,ackedUp,down; // `down`: what the reader of a file has not confirmed yet.
+    std::map<quint32,qint64> seen;
+    bool reading() const {return std::any_of(down.begin(),down.end(),[](const auto &one){return one.second>0;});}
     qint64 maxUnacked=0;
     int pieces=0,cancels=0;
     bool mute=false;   // Drop everything the viewer sends once set.
@@ -92,7 +94,9 @@ struct Pair {
                         ++pieces;sentUp[id]+=m.size()-13;
                         maxUnacked=std::max(maxUnacked,sentUp[id]-ackedUp[id]);
                     }
-                    if (m.size()==5 && m[0]=='X') ++cancels;
+                    if (m.size()==5 && m[0]=='X') {++cancels;down.erase(qFromBigEndian<quint32>(m.constData()+1));}
+                    if (m.size()==13 && m[0]=='K') if (const auto it=down.find(qFromBigEndian<quint32>(m.constData()+1));it!=down.end())
+                        it->second=it->second-qint64(qFromBigEndian<quint64>(m.constData()+5))+std::exchange(seen[it->first],qint64(qFromBigEndian<quint64>(m.constData()+5)));
                     check(m.size()<=drive::maxMessage,"Host message over the tool channel limit");
                     if (share) share->receive(m);
                 },Qt::QueuedConnection);
@@ -100,6 +104,7 @@ struct Pair {
                 enroll(*server);
                 return;
             }
+            if (m.size()>13 && m[0]=='B') down[qFromBigEndian<quint32>(m.constData()+1)]+=m.size()-13;
             if (m.size()==13 && m[0]=='K') {
                 const auto id=qFromBigEndian<quint32>(m.constData()+1);
                 ackedUp[id]=std::max(ackedUp[id],qint64(qFromBigEndian<quint64>(m.constData()+5)));
@@ -418,7 +423,32 @@ int main(int argc,char **argv) {
         auto put=http(net,"PUT",at("upload.bin"),upload,{{"Content-Type","application/octet-stream"}});
         check(put.status==201 && load(root+"/upload.bin")==upload,"PUT of 8 MiB, status "+QString::number(put.status));
         check(pair.pieces>=upload.size()/drive::piece,"Upload pieces "+QString::number(pair.pieces));
-        check(pair.maxUnacked<=qint64(drive::window)*drive::piece,"Upload outran the window: "+QString::number(pair.maxUnacked));
+        check(pair.maxUnacked<=qint64(drive::Pace().window)*drive::piece,"Upload outran the window: "+QString::number(pair.maxUnacked));
+        // Between two new versions it goes as fast as files do.
+        const auto film=noise(24*1024*1024,12);
+        pair.share->setPace(drive::wide);pair.server->setPace(drive::wide);pair.maxUnacked=0;
+        QElapsedTimer took;took.start();
+        check(http(net,"PUT",at("film.bin"),film,{{"Content-Type","application/octet-stream"}}).status==201 && load(root+"/film.bin")==film,"PUT at full speed");
+        const auto there=took.restart();
+        check(http(net,"GET",at("film.bin")).body==film,"GET at full speed");
+        const auto back=took.elapsed();
+        check(pair.maxUnacked<=qint64(drive::wide.window)*drive::piece,"A fast upload outran its window: "+QString::number(pair.maxUnacked));
+        qInfo().noquote()<<QString("24 MiB took %1 ms there and %2 ms back").arg(there).arg(back);
+        check(there<2600 && back<2600,"The drive is no faster than 300 messages a second");
+        check(until([&]{return !pair.reading();},3000),"A file that was read stays open on the other computer");
+        // A program that reads more slowly than the file arrives, such as a player or one with a slow disk.
+        {
+            QTcpSocket slow;slow.setReadBufferSize(256*1024);slow.connectToHost(QHostAddress(QHostAddress::LocalHost),quint16(url.port()));
+            const auto target=at("film.bin");
+            check(until([&]{return slow.state()==QAbstractSocket::ConnectedState;}),"no connection");
+            slow.write("GET "+target.path(QUrl::FullyEncoded).toLatin1()+" HTTP/1.1\r\nHost: "+target.authority().toLatin1()+"\r\nAuthorization: "+keys[quint16(url.port())]+"\r\n\r\n");
+            qint64 got=0;
+            check(until([&]{wait(4);got+=slow.read(256*1024).size();return got>film.size();},30000),"a slow program does not get the file");
+            check(until([&]{return !pair.reading();},3000),"A file that was read slowly stays open on the other computer");
+        }
+        // The last piece can be here before the other side has closed the file, and Windows deletes none that is open.
+        check(until([&]{return !QFile::exists(root+"/film.bin") || QFile::remove(root+"/film.bin");},5000),"The film stays");
+        pair.share->setPace({});pair.server->setPace({});
         check(http(net,"PUT",at("upload.bin"),"replaced").status==204 && load(root+"/upload.bin")=="replaced","Replace");
         check(http(net,"PUT",at("empty.txt"),"").status==201 && QFileInfo(root+"/empty.txt").size()==0,"Empty file");
         check(http(net,"PUT",at("sub"),"x").status==405,"PUT over a folder");
@@ -532,7 +562,9 @@ int main(int argc,char **argv) {
             QObject::connect(&flooded,&DriveShare::ended,&flooded,[&](QString text){why=text;});
             flooded.start();
             flooded.receive(QByteArray("A\1",2));
-            for (quint32 id=1;id<=5000 && flooded.active();++id) flooded.receive(request('Q',id,1,{{"path",""}}));
+            check(until([&]{return flooded.active();}),"The flooded drive did not begin");
+            for (quint32 id=1;id<=5000 && why.isEmpty();++id) flooded.receive(request('Q',id,1,{{"path",""}}));
+            check(until([&]{return !why.isEmpty();}),"A flood of requests went on");
             check(!flooded.active() && !why.isEmpty() && !sent.empty() && sent.back()=="Z" && sent.size()<1000,
                   "A flood of requests was queued: "+QString::number(sent.size())+" messages sent");
         }
@@ -740,6 +772,7 @@ int main(int argc,char **argv) {
         QString why;
         QObject::connect(&missing,&DriveShare::ended,&missing,[&](QString text){why=text;});
         missing.start();
+        until([&]{return !why.isEmpty();});
         check(!why.isEmpty() && !missing.active(),"Missing folder");
         check(!DriveServer::readOffer("H",nullptr,nullptr) && !DriveServer::readOffer("X\1\1a",nullptr,nullptr),"Offer parsing");
         check(DriveServer::decline()=="N","Decline");

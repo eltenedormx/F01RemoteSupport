@@ -8,6 +8,7 @@
 #include <QDialog>
 #include <QFile>
 #include <QFileInfo>
+#include <QHelpEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -26,6 +27,7 @@
 #include <QTimer>
 #include <QDebug>
 #include <cstdio>
+#include <algorithm>
 #include <stdexcept>
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -99,6 +101,17 @@ void checkContrast() {
         {c.onAccent,c.primary},{c.onAccent,c.hover},{c.onAccent,c.pressed}});
     least("A line around a control",3,{{c.outline,c.surface},{c.outline,c.field},{c.outline,c.raised},{c.outline,c.canvas}});
 }
+// A name or message of another computer must not be read as HTML, which could open a file or call a server.
+void checkForeignText() {
+    const QString bad="x<img src=\"//server/share/a.png\">";
+    QWidget w;w.show();
+    const auto hint=[&](const QString &tip){w.setToolTip(tip);QHelpEvent e(QEvent::ToolTip,QPoint(1,1),w.mapToGlobal(QPoint(1,1)));QApplication::sendEvent(&w,&e);return w.toolTip();};
+    const auto tip=hint(bad);
+    check(!tip.contains("<img") && tip.contains("&lt;img") && hint(tip)==tip && hint("Plain & simple")=="Plain & simple","A hint reads the name of another computer as HTML");
+    QMessageBox box(QMessageBox::Question,"Title",bad,QMessageBox::Ok);box.setInformativeText(bad);box.open();settle();
+    for (auto *l:box.findChildren<QLabel *>()) if (l->text().contains("img")) check(l->textFormat()==Qt::PlainText,"A question reads the name of another computer as HTML");
+    box.close();
+}
 int main(int argc,char **argv) {
     QApplication app(argc,argv);app.setQuitOnLastWindowClosed(false);
     QTemporaryDir scratch; if (!scratch.isValid()) return 2;
@@ -112,6 +125,7 @@ int main(int argc,char **argv) {
     const auto started=micros();
     styleApp();
     try {
+        checkForeignText();
         Home window;
         auto *pages=window.findChild<QStackedWidget *>();
         auto *device=window.findChild<QLabel *>("device");device->setToolTip("Studio PC");
@@ -292,10 +306,17 @@ int main(int argc,char **argv) {
         capture(ws,"team-login");
         button(*ws,"","Done")->click();settle();
         button(window,"nav","Home")->click();settle();
-        for (auto wrong:{"123456","4821 0937 5515","192.168.1.20","flux://auto/AAAA","something"}) {
+        for (auto wrong:{"123456","4821 0937 5515","192.168.1.300","flux://auto/AAAA","two words"}) {
             entry->setText(wrong);button(window,"primary","Connect")->click();settle();
             check(pages->currentIndex()==0 && window.findChild<QLabel *>("error")->isVisible(),"An unusable code or link is not explained");
         }
+        // An address is looked up, and one on the internet leads nowhere.
+        entry->setText("192.0.2.77");settle();
+        check(std::ranges::any_of(window.findChildren<QLabel *>(),[](auto *l){return l->text().contains("Connects to the computer at 192.0.2.77");}),"An address is not recognized");
+        button(window,"primary","Connect")->click();
+        for (int i=0;i<200 && !window.findChild<QLabel *>("noticeText")->text().contains("internet");++i) {QThread::msleep(10);settle();}
+        check(window.findChild<QLabel *>("noticeText")->text().contains("is on the internet") && pages->currentIndex()==0,"An address on the internet is not explained");
+        entry->setText("again");
         button(window,"paste","Clear")->click();
         check(entry->text().isEmpty() && !window.findChild<QLabel *>("error")->isVisible(),"Clear did not reset error");
         button(window,"link","More sharing options")->click();settle();
@@ -444,6 +465,9 @@ int main(int argc,char **argv) {
                                  QString("https://example.com/"),invitation+"#forged",invitation.left(40)}) {
             const auto refused=Launch::parse({"F01Remote","--connect",bad});
             check(refused.empty() && refused.rejected && Launch::parse({"F01Remote",bad}).empty(),"Invalid invitation accepted");
+            // The app that runs already is told, so that it can say so.
+            const auto told=Launch::parse(QStringList{"F01Remote"}+refused.arguments());
+            check(told.rejected && told.empty() && !refused.arguments().join(' ').contains(bad),"Rejected invitation not passed on");
         }
         check(Launch::parse({"F01Remote","--connect","4821-0937-5514"}).invitation=="4821 0937 5514" &&
               Launch::parse({"F01Remote","--connect","482109375515"}).rejected,"Code argument");

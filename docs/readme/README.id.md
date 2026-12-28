@@ -163,11 +163,11 @@ Aplikasi ini tersedia dalam 22 bahasa dan mengikuti sistem Anda.
 - [Perbandingan dengan TeamViewer, AnyDesk, Parsec, dan RustDesk](https://fluxdeskk.github.io/compare/)
 - [Menjalankan server Anda sendiri](https://fluxdeskk.github.io/docs/self-hosted-server/)
 - [Mengatasi masalah](https://fluxdeskk.github.io/docs/troubleshooting/)
-- [Panduan desktop](../../guides/desktop.md) · [Panduan Teams](../../guides/teams.md)
+- [Panduan desktop](../../guides/desktop.md) · [Panduan Teams](../../guides/teams.md) · [Tailscale](../../guides/tailscale.md)
 
-## Status 1.0.1
+## Status 1.0.2
 
-Windows paling banyak diuji. Berbagi komputer Mac atau Linux, serta penampil Android, masih dalam tahap pratinjau. Lihat [paket](../../guides/distribution.md) atau [bangun sendiri](../../guides/desktop.md#build-from-source).
+Windows paling banyak diuji. Berbagi komputer Mac atau Linux, serta aplikasi Android, masih dalam tahap pratinjau. Lihat [paket](../../guides/distribution.md) atau [bangun sendiri](../../guides/desktop.md#build-from-source).
 
 ## Lisensi
 

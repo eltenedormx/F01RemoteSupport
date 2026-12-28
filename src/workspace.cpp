@@ -226,7 +226,7 @@ void reveal(QWidget *parent,QString title,QString secret,qint64 until,Team *team
     text->clear();secret.fill(QChar(0));
 }
 }
-void configureShare(QWidget *parent,ShareOptions &options,int allowed) {
+void configureShare(QWidget *parent,ShareOptions &options,int allowed,bool *lock) {
     QDialog dialog(parent);dialog.setWindowTitle(tr("Session options"));dialog.setMinimumWidth(470);
     auto *v=new QVBoxLayout(&dialog);v->setContentsMargins(24,22,24,22);v->setSpacing(15);
     v->addWidget(caption(tr("Collaboration"),"heading"));
@@ -238,6 +238,9 @@ void configureShare(QWidget *parent,ShareOptions &options,int allowed) {
     auto *camera=new QCheckBox(tr("Camera assistance · each person starts their own camera"));
     camera->setEnabled(allowed&256);camera->setChecked((allowed&256) && (options.tools&Camera));
     v->addWidget(camera);
+    auto *locks=new QCheckBox(tr("Lock this computer when the session ends"));locks->setObjectName("lockAfterShare");
+    locks->setToolTip(tr("Whoever sits here then has to sign in again. If the connection breaks, it locks after 20 seconds."));
+    locks->setChecked(lock && *lock);locks->setVisible(lock);v->addWidget(locks);
     auto *form=new QFormLayout;v->addLayout(form);
     auto *ttl=number(options.invitationSeconds/60,1,10,tr(" min"));
     auto *duration=number(options.durationSeconds/60,0,1440,tr(" min"));
@@ -251,6 +254,7 @@ void configureShare(QWidget *parent,ShareOptions &options,int allowed) {
     v->addWidget(caption(tr("Idle time counts from the last remote input or collaboration action. Viewing alone counts as idle. Team limits and required watermarks take precedence.")));
     finishButtons(v,&dialog);
     if (dialog.exec()!=QDialog::Accepted) return;
+    if (lock) *lock=locks->isChecked();
     options.tools=bits(boxes)|(camera->isChecked()?Camera:0);options.watermark=mark->text().trimmed();
     options.invitationSeconds=ttl->value()*60;options.durationSeconds=duration->value()*60;options.idleSeconds=idle->value()*60;
     Managed::enforce(options);
@@ -261,7 +265,12 @@ Workspace::Workspace(Team *client,bool available,QWidget *parent) : QDialog(pare
     auto *v=new QVBoxLayout(this);v->setContentsMargins(22,18,22,18);v->setSpacing(12);
     auto *top=bar(v);heading=caption("","heading");top->addWidget(heading,1);
     auto *reload=action(top,tr("Refresh"),[this]{if (team->signedIn()) refresh();else render();},"quiet");
-    auto *leave=action(top,team->managed()?tr("Sign out"):tr("Use Personal"),[this]{team->signOut();render();},"link");
+    // Both lead back to Personal. Only one of them ends the sign-in on this computer.
+    const auto stays=[this]{return !team->managed() && team->signedIn() && Team::remembered(team->origin());};
+    auto *out=action(top,tr("Sign out"),[this]{resumed=true;team->signOut();render();},"link");
+    out->setObjectName("teamSignOut");out->setVisible(stays());
+    connect(team,&Team::changed,out,[out,stays]{out->setVisible(stays());});
+    auto *leave=action(top,team->managed()?tr("Sign out"):tr("Use Personal"),[this,stays]{resumed=true;team->signOut(stays());render();},"link");
     leave->setEnabled(available);leave->setToolTip(tr("Disconnect all sessions before switching workspaces."));
     action(top,tr("Done"),[this]{accept();});
     tabs=new QTabWidget;v->addWidget(tabs,1);
@@ -342,6 +351,10 @@ void Workspace::login() {
     code->setAccessibleName(tr("Authenticator code"));v->addWidget(code);
     auto *device=new QCheckBox(tr("Use a device certificate (.p12 or .pfx) for this sign-in"));
     v->addWidget(device);
+    auto *stay=new QCheckBox(tr("Stay signed in on this computer"));stay->setObjectName("teamRemember");
+    stay->setChecked(QSettings().value("teamRemember",true).toBool());v->addWidget(stay);
+    connect(stay,&QCheckBox::toggled,this,[this](bool on){QSettings().setValue("teamRemember",on);team->remember(on);});
+    team->remember(stay->isChecked());
     auto *row=bar(v);
     auto joined=[this](QUrl url){
         return [w=QPointer<Workspace>(this),url](QJsonObject,QString error){
@@ -394,8 +407,14 @@ void Workspace::login() {
         password.fill(QChar(0));code->clear();
     })->setEnabled(canHost);
     connect(code,&QLineEdit::returnPressed,go,&QPushButton::click);
-    row->addWidget(caption(canHost?tr("Sign-in lasts up to 12 hours. Keys are never saved in settings."):tr("Disconnect active sessions to switch workspaces.")),1);
+    row->addWidget(caption(canHost?tr("Your key is never saved. The workspace decides how long a sign-in lasts and can end it at any time."):tr("Disconnect active sessions to switch workspaces.")),1);
     v->addStretch();v->addWidget(caption(tr("Running your own team? The included Teams guide covers server setup, roles and policy.")));
+    // Someone who stayed signed in here is asked for nothing.
+    const QUrl last(server->text().trimmed(),QUrl::StrictMode);
+    if (canHost && !resumed && Team::remembered(last)) {
+        resumed=true;tabs->setEnabled(false);status->setText(tr("Signing in…"));
+        team->resume(last,joined(last));
+    }
 }
 void Workspace::directory() {
     auto *in=page(tr("Sessions"));
@@ -932,7 +951,7 @@ static QList<SshHost> sshHosts() {
 }
 static QStringList sshColumns(const SshHost &h) {
     return {h.title(),h.device.isEmpty()?h.address():h.user,h.source==SshHost::Source::Saved?h.group:QString(),
-            h.source==SshHost::Source::Device?tr("Through F01Remote"):h.source==SshHost::Source::Config?tr("OpenSSH configuration"):tr("Saved here")};
+            h.own?tr("Through F01Remote"):h.source==SshHost::Source::Device?tr("Through F01Remote, with an account"):h.source==SshHost::Source::Config?tr("OpenSSH configuration"):tr("Saved here")};
 }
 static QStringList columns(Library::Section section,const QJsonObject &entry) {
     switch (section) {
@@ -1161,7 +1180,7 @@ bool Workspace::validTarget(QString value) {
     return true;
 }
 void Library::shells(QVBoxLayout *v) {
-    v->addWidget(caption(tr("Terminals, files and tunnels on any computer with an SSH server. Saved F01Remote computers need no address.")));
+    v->addWidget(caption(tr("Terminals, files and ports on any computer with an SSH server. Saved F01Remote computers need no address, and no server or account where that was allowed.")));
     QString why;
     if (SshHosts::denied(&why)) {
         v->addWidget(caption(why,"warning"));
@@ -1199,7 +1218,7 @@ void Library::shells(QVBoxLayout *v) {
         if (SshHosts::edit(this,h)) render();
     })->setIcon(ui::glyph(ui::Icon::Plus));
     const auto open=[this,t,hosts](bool files){
-        if (selected(t).isValid()) SshWindow::open(hosts.at(selected(t).toInt()),this,files);
+        if (selected(t).isValid()) SshWindow::open(hosts.at(selected(t).toInt()),this,files?SshWindow::First::Files:SshWindow::First::Terminal);
     };
     const auto change=[this,t,hosts]{
         if (!selected(t).isValid()) return;
@@ -1403,11 +1422,11 @@ void Library::personal(QVBoxLayout *v) {
     });
     needsSelection(t,wake);r->removeWidget(wake);r->insertWidget(1,wake);
 #ifdef _WIN32
-    auto *identity=bar(v);
     auto *sign=new QCheckBox(tr("Sign Personal invitations"));
     sign->setChecked(DeviceId::enabled());
     sign->setToolTip(tr("Include the same public ID with every Personal invitation from this Windows profile and edition."));
-    identity->addWidget(sign);
+    v->addWidget(sign); // Above it, as large text leaves no room beside it.
+    auto *identity=bar(v);
     auto *local=new QLineEdit(DeviceId::local());local->setReadOnly(true);
     local->setPlaceholderText(tr("Signing creates a local ID"));identity->addWidget(local,1);
     connect(sign,&QCheckBox::clicked,this,[this,sign,local](bool on){

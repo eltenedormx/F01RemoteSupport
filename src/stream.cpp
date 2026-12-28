@@ -1,4 +1,5 @@
 #include "stream.h"
+#include "rhythm.h"
 #include "workload.h"
 #include "language.h"
 #include "scale.h"
@@ -6,9 +7,14 @@
 #include "screen.h"
 #include "log.h"
 #include <future>
+#include <QFontMetrics>
+#include <QGuiApplication>
 #include <QPainter>
+#include <cmath>
 #ifdef _WIN32
 #include <windows.h>
+#elif defined(__APPLE__) && !defined(Q_OS_IOS)
+#include <ApplicationServices/ApplicationServices.h>
 #endif
 extern "C" void fx_prompt(int on);
 namespace flux {
@@ -18,12 +24,100 @@ struct Prompt {
     Prompt() {fx_prompt(1);}
     ~Prompt() {fx_prompt(0);}
 };
+// White letters on nothing. Qt draws text only in a program with windows. The
+// ones that answer before anyone signs in have none, so there the system does.
+QImage lettering(QString text,int pixels,int room) {
+    if (qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
+        QFont font;
+        font.setPixelSize(pixels);font.setBold(true);
+        const QFontMetrics metrics(font);
+        text=metrics.elidedText(text,Qt::ElideRight,room);
+        QImage image(qMax(1,metrics.horizontalAdvance(text)),metrics.height(),QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::transparent);
+        QPainter paint(&image);
+        if (!paint.isActive()) return {};
+        paint.setFont(font);paint.setPen(Qt::white);paint.drawText(image.rect(),Qt::AlignCenter,text);
+        return image;
+    }
+#ifdef _WIN32
+    const auto words=text.toStdWString();
+    auto dc=CreateCompatibleDC(nullptr);
+    auto font=CreateFontW(-pixels,0,0,0,FW_BOLD,FALSE,FALSE,FALSE,DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,
+                          ANTIALIASED_QUALITY,DEFAULT_PITCH,L"Segoe UI");
+    QImage image;
+    if (dc && font) {
+        const auto before=SelectObject(dc,font);
+        RECT box{};
+        DrawTextW(dc,words.c_str(),-1,&box,DT_CALCRECT|DT_SINGLELINE|DT_NOPREFIX);
+        const int width=std::clamp(int(box.right),1,room),height=std::max(1,int(box.bottom));
+        BITMAPINFO about{};
+        about.bmiHeader={sizeof(BITMAPINFOHEADER),width,-height,1,32,BI_RGB,0,0,0,0,0};
+        void *bits=nullptr;
+        if (auto bitmap=CreateDIBSection(dc,&about,DIB_RGB_COLORS,&bits,nullptr,0)) {
+            const auto old=SelectObject(dc,bitmap);
+            SetBkMode(dc,TRANSPARENT);SetTextColor(dc,RGB(255,255,255));
+            box={0,0,width,height};
+            DrawTextW(dc,words.c_str(),-1,&box,DT_SINGLELINE|DT_NOPREFIX|DT_END_ELLIPSIS|DT_VCENTER);
+            GdiFlush();
+            image=QImage(width,height,QImage::Format_ARGB32_Premultiplied);
+            // GDI knows no transparency. How bright a pixel became is how much of a letter it has.
+            for (int y=0;y<height;++y) for (int x=0;x<width;++x) {
+                const auto ink=static_cast<const quint32 *>(bits)[y*width+x]&0xff;
+                reinterpret_cast<quint32 *>(image.scanLine(y))[x]=ink*0x01010101u;
+            }
+            SelectObject(dc,old);DeleteObject(bitmap);
+        }
+        SelectObject(dc,before);
+    }
+    if (font) DeleteObject(font);
+    if (dc) DeleteDC(dc);
+    return image;
+#elif defined(__APPLE__) && !defined(Q_OS_IOS)
+    const auto font=CTFontCreateUIFontForLanguage(kCTFontUIFontEmphasizedSystem,pixels,nullptr);
+    const void *keys[]{kCTFontAttributeName,kCTForegroundColorFromContextAttributeName},*values[]{font,kCFBooleanTrue};
+    const auto style=CFDictionaryCreate(nullptr,keys,values,font?2:0,&kCFTypeDictionaryKeyCallBacks,&kCFTypeDictionaryValueCallBacks);
+    const auto line=[&](const QString &words) {
+        const auto string=words.toCFString();
+        const auto rich=CFAttributedStringCreate(nullptr,string,style);
+        const auto result=CTLineCreateWithAttributedString(rich);
+        CFRelease(rich);CFRelease(string);
+        return result;
+    };
+    auto all=line(text);
+    CGFloat up=0,down=0;
+    double width=CTLineGetTypographicBounds(all,&up,&down,nullptr);
+    if (width>room) {
+        const auto dots=line(QString(QChar(0x2026)));
+        if (const auto less=CTLineCreateTruncatedLine(all,room,kCTLineTruncationEnd,dots)) {
+            CFRelease(all);all=less;
+            width=CTLineGetTypographicBounds(all,&up,&down,nullptr);
+        }
+        CFRelease(dots);
+    }
+    QImage image(std::clamp(int(std::ceil(width)),1,room),qMax(1,int(std::ceil(up+down))),QImage::Format_ARGB32_Premultiplied);
+    image.fill(Qt::transparent);
+    const auto colors=CGColorSpaceCreateDeviceRGB();
+    const auto context=CGBitmapContextCreate(image.bits(),size_t(image.width()),size_t(image.height()),8,size_t(image.bytesPerLine()),colors,
+                                             uint32_t(kCGImageAlphaPremultipliedFirst)|uint32_t(kCGBitmapByteOrder32Host));
+    if (context) {
+        CGContextSetRGBFillColor(context,1,1,1,1);
+        CGContextSetTextPosition(context,0,down);
+        CTLineDraw(all,context);
+        CGContextRelease(context);
+    } else image={};
+    CGColorSpaceRelease(colors);CFRelease(all);CFRelease(style);
+    if (font) CFRelease(font);
+    return image;
+#else
+    return {};
+#endif
+}
 // Never expose the original texture. Repaint the mark only on pixels that
 // have just been replaced, so translucent ink cannot accumulate over time.
 class MarkedCapture final : public Capture {
     std::unique_ptr<Capture> input;
     QString mark;
-    QImage image;
+    QImage image,letters;
     bool incremental=false;
 public:
     MarkedCapture(std::unique_ptr<Capture> source,QString text)
@@ -64,26 +158,30 @@ public:
 private:
     QImage replace(const QImage &frame) {
         incremental=false;
+        if (image.width()!=frame.width()) letters={};
         image=frame.copy();
         if (image.isNull()) throw std::runtime_error("Could not watermark the desktop.");
         draw(image.rect());
         return image;
     }
     void draw(const QRegion &dirty) {
+        if (letters.isNull()) {
+            letters=lettering(mark,qBound(11,image.width()/80,28),qMax(1,image.width()-16));
+            // A little transparent already here. With an opacity, a part of it would be rounded in another way than the whole.
+            if (letters.isNull()) throw std::runtime_error("Cannot draw the required watermark.");
+            QPainter fade(&letters);
+            fade.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+            fade.fillRect(letters.rect(),QColor(0,0,0,205));
+        }
         QPainter paint(&image);
         if (!paint.isActive()) throw std::runtime_error("Cannot draw the required watermark.");
         paint.setClipRegion(dirty);
-        QFont font=paint.font();
-        font.setPixelSize(qBound(11,image.width()/80,28));font.setBold(true);paint.setFont(font);
-        const int height=paint.fontMetrics().height()+8;
-        const auto text=paint.fontMetrics().elidedText(mark,Qt::ElideRight,image.width()-16);
-        const int width=paint.fontMetrics().horizontalAdvance(text)+12;
-        paint.setPen(QColor(255,255,255,205));
+        const int width=letters.width()+12,height=letters.height()+8;
         for (int y=image.height()-height-4;y>=0;y-=height*10) {
             const QRect area(image.width()-width-4,y,width,height);
             if (!dirty.intersects(area)) continue;
             paint.fillRect(area,QColor(10,23,39,135));
-            paint.drawText(area,Qt::AlignCenter,text);
+            paint.drawImage(area.topLeft()+QPoint(6,4),letters);
         }
         paint.end();
     }
@@ -107,7 +205,7 @@ struct Pacer {
             }
         }
 #endif
-        wake.wait_until(lock,next,[&]{return stop || !rate;});
+        waitPrecisely(wake,lock,next,[&]{return stop || !rate;});
     }
 };
 std::unique_ptr<Capture> markedCapture(std::unique_ptr<Capture> source,QString text) {
@@ -150,14 +248,30 @@ Report Sender::ack(quint32 seq,int viewerUs) {
     if (upgraded) report.mbps=int(std::clamp<std::int64_t>((measure().rate+62500)/125000,1,500));
     return report;
 }
+bool Sender::release(const Config &agreed) {
+    std::lock_guard lock(mutex);
+    if (broken) return false;
+    cfg.compactStart=agreed.compactStart;cfg.compactUpdates=agreed.compactUpdates;
+    held=false;
+    wake.notify_one();
+    return true;
+}
+bool Sender::failed() {
+    std::lock_guard lock(mutex);
+    return broken;
+}
+void Sender::fail(const QString &why) {
+    {std::lock_guard lock(mutex);broken=true;}
+    emit failure(translated(why));
+}
 void Sender::upgrade() {
     std::lock_guard lock(mutex);
     upgraded=true;
     wake.notify_one();
 }
-void Sender::deepen(bool on,bool full,bool newer) {
+void Sender::deepen(bool on,bool full,bool newer,Encoder::Shows shows) {
     std::lock_guard lock(mutex);
-    deep=on;hevc444=full;finer=newer;deepKnown=true;
+    deep=on;hevc444=full;finer=newer;shown=shows;deepKnown=true;
     wake.notify_one();
 }
 // Called with the lock held.
@@ -188,11 +302,19 @@ void Sender::work() {
     const Prompt prompt;
     try {
         auto d=cfg.screens.at(index);
+        d.control=cfg.control;
         const QSize size=cfg.streamSize(index);
 #ifdef __APPLE__
         // ScreenCaptureKit can produce the requested dimensions directly.
         if (source==&capture) d.pixels=size;
 #endif
+        if (cfg.otherVideo) {
+            // It has no H.264, so its answer decides between Motion as something
+            // else and Weave. Every version since 1.0 answers right away.
+            std::unique_lock lock(mutex);
+            wake.wait_for(lock,std::chrono::seconds(1),[&]{return stopping || deepKnown;});
+            if (shown.vp9 || shown.av1) cfg.mode=Mode::Motion;
+        }
         const bool exact=cfg.mode==Mode::Weave || cfg.mode==Mode::Exact;
         // The memory of the screen takes a few milliseconds to set up. That can
         // happen while the capture starts.
@@ -204,23 +326,32 @@ void Sender::work() {
         if (!cfg.options.watermark.isEmpty())
             src=markedCapture(std::move(src),cfg.options.watermark);
         Pacer pacer;
+        {
+            std::unique_lock lock(mutex);
+            wake.wait(lock,[&]{return stopping || !held;});
+            if (stopping) return;
+        }
         if (exact) {
             // A viewer that understands Weave 2 says so right after it
             // accepts. Its first picture is worth this short wait.
             std::unique_lock lock(mutex);
             // What else it understands follows at once.
             wake.wait_for(lock,std::chrono::milliseconds(60),[&]{return stopping || (upgraded && deepKnown);});
-        } else if (src->white()>0 || (cfg.mode==Mode::Studio && Encoder::supportsHevc444())) {
-            // The same for HDR, and for Studio, which may need H.265 4:4:4.
+        } else if (src->white()>0 || (cfg.mode==Mode::Studio && Encoder::supportsHevc444()) ||
+                   (cfg.mode==Mode::Motion && (Encoder::supportsAv1() || Encoder::supportsVp9()))) {
+            // The same for HDR, for Studio, which may need H.265 4:4:4, and for
+            // Motion, which may be AV1 or VP9.
             // Changing over later costs a second full picture.
             std::unique_lock lock(mutex);
             wake.wait_for(lock,std::chrono::milliseconds(150),[&]{return stopping || deepKnown;});
         }
         Encoder encoder(size,cfg);
-        auto next = Clock::now();
+        Rhythm rhythm;
+        auto next = rhythm.due;
         for (;;) {
             int target=cfg.mbps*1000,hz=0;
             bool wide=false,full=false;
+            Encoder::Shows shows;
             {
                 std::unique_lock lock(mutex);
                 if (exact && upgraded) {
@@ -240,19 +371,28 @@ void Sender::work() {
                 pacer.wait(next,lock,wake,stopping,frameRate);
                 if (stopping) return;
                 if (!frameRate) continue;
-                hz=frameRate;wide=deep;full=hevc444;
+                hz=frameRate;wide=deep;full=hevc444;shows=shown;
                 if (internet) target=delay.kbps();
             }
             encoder.setTargetKbps(target);
             encoder.allowDeep(wide);
             encoder.allowHevc444(full);
+            encoder.allowVideo(shows);
             src->showPointer(pointerDrawn);
-            if (!src->acquire(45)) continue;
+            // A coarse picture gets sharp while nothing moves.
+            const auto asked=Clock::now();
+            const bool coarse=encoder.coarse(),moved=src->acquire(coarse?25:45);
+            if (!moved && !coarse) continue;
             const auto acquired=micros();
             const auto start=Clock::now();
-            next = start+std::chrono::nanoseconds(1000000000/hz);
-            auto packetData = encoder.encode(*src);
-            src->release();
+            const std::chrono::nanoseconds step(1000000000/hz);
+            if (moved) rhythm.took(asked,start,step);
+            else rhythm.due=start+step;
+            next=rhythm.due;
+            auto packetData = moved ? encoder.encode(*src) : encoder.refine();
+            if (moved) src->release();
+            // The processor needs time for other things too.
+            if (const auto rest=encoder.spacingUs()) next=std::max(next,start+std::chrono::microseconds(rest));
             if (packetData.data.isEmpty()) continue;
             {
                 std::lock_guard lock(mutex);
@@ -271,14 +411,16 @@ void Sender::work() {
             }
             emit packet(std::move(packetData),encoder.name());
         }
-    } catch (const std::exception &e) { emit failure(translated(QString::fromUtf8(e.what()))); }
-    catch (...) { emit failure(translated("The picture ended with an error of the system.")); } // Such as an exception of macOS.
+    } catch (const std::exception &e) { fail(QString::fromUtf8(e.what())); }
+    catch (...) { fail("The picture ended with an error of the system."); } // Such as an exception of macOS.
 }
 // Weave 2. Wait until the connection wants more, then look at the display,
 // then encode what matters most at that moment. Nothing that leaves is older
 // than one turn of this loop, however slow the connection is.
 void Sender::live(Capture &src,weave::HostScreen &screen,QSize size,Pacer &pacer) {
-    auto due=Clock::now(),myTurn=due;    // `myTurn` only counts beside someone's work.
+    Rhythm rhythm;
+    const auto &due=rhythm.due;
+    auto myTurn=due;    // Only counts beside someone's work.
     qint64 acquired=0,polishAfter=0,filmAfter=0;
     quint32 inputs=0;
     bool opened=false,resting=false,aside=false;
@@ -343,8 +485,9 @@ void Sender::live(Capture &src,weave::HostScreen &screen,QSize size,Pacer &pacer
             // From the first look after the last picture. Later ones only follow
             // because this one waits in short steps.
             if (!askedAt) askedAt=micros();
+            const auto asked=Clock::now();
             if (src.acquire(!behind ? 45 : resting ? int(turn>0 ? qMin<qint64>(turn,12) : 12) : 0)) {
-                due=Clock::now()+std::chrono::nanoseconds(1000000000/hz);
+                rhythm.took(asked,Clock::now(),std::chrono::nanoseconds(1000000000/hz));
                 acquired=micros();
                 // Letters beside a film take nothing worth counting.
                 if (cost>0 && (aside || filmed)) {
@@ -471,10 +614,13 @@ bool Receiver::push(Packet pkt) {
     wake.notify_one();
     return true;
 }
+// Where the viewer said that it decodes this, and the host has another way.
+static bool replaceable(Codec c) {return c==Codec::VP9 || c==Codec::AV1 || c==Codec::Deep || c==Codec::HEVC444;}
 void Receiver::run() {
     const Prompt prompt;
     try {
         Decoder dec(size);
+        int beyond=0; // What it cannot decode, by the number of the codec.
         // Setting up takes longer than drawing. Do it before the first picture
         // arrives.
         if (weave) dec.prepare();
@@ -499,10 +645,23 @@ void Receiver::run() {
                 pkt = std::move(queue.front());
                 queue.pop_front();
             }
-            auto image=dec.decode(pkt);
-            if (pkt.codec==Codec::Weave2) {
+            const int bit=1<<int(pkt.codec);
+            Picture image;
+            if (!(beyond&bit)) try {image=dec.decode(pkt);}
+            catch (...) {
+                if (!replaceable(pkt.codec)) throw;
+                beyond|=bit;
+                emit unable(pkt.codec);
+            }
+            if (beyond&bit) {
+                image.sequence=pkt.sequence;image.codec=pkt.codec;image.missing=true;
+                emit picture(std::move(image));
+                continue;
+            }
+            if (pkt.codec==Codec::Weave2 && !image.little) {
                 // One picture may take several packets. Show it when it is
-                // complete, or after a moment if the rest is slow to come.
+                // complete, or after a moment if the rest is slow to come. A
+                // letter beside a film is shown at once and leaves its rhythm alone.
                 std::unique_lock lock(mutex);
                 const auto since=Clock::now()-shown;
                 if (!pkt.whole && queue.empty() && since<std::chrono::milliseconds(40))

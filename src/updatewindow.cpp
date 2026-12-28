@@ -3,12 +3,13 @@
 #include "brandinfo.h"
 #include "design.h"
 #include "home.h"
+#include "participants.h"
 #include "managed.h"
 #include "log.h"
 #include "sshwindow.h"
 #include "team.h"
 #include "viewingsession.h"
-#ifdef Q_OS_MACOS
+#ifdef FLUX_LOGIN_AGENT
 #include "loginwindow.h"
 #endif
 #include <QApplication>
@@ -284,7 +285,7 @@ void Home::startUpdates() {
     showUpdates();
 }
 void Home::checkAccessVersion() {
-#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+#if defined(Q_OS_WIN) || defined(FLUX_LOGIN_AGENT)
     auto *work=new QFutureWatcher<bool>(this);
     connect(work,&QFutureWatcherBase::finished,this,[this,work]{
         work->deleteLater();
@@ -296,7 +297,7 @@ void Home::checkAccessVersion() {
     work->setFuture(QtConcurrent::run([]{
 #ifdef Q_OS_WIN
         const auto access=Unattended::status();
-        return access.serving() && !access.current;
+        return (access.serving() || access.answersTeam()) && !access.silent && !access.current;
 #else
         const auto access=LoginWindow::status();
         return access.serving() && !access.current;
@@ -311,8 +312,9 @@ void Home::leaveForUpdate() {
     for (auto *client:sessions) if (!client->computer.isEmpty() && !client->ending())
         prefs.setValue(returnKey,QStringList{QString::fromLatin1(client->computer.toHex()),QString::number(QDateTime::currentSecsSinceEpoch())});
     // Its viewer waits for this computer instead of taking the end for final.
-    const bool visited=link && hosting;
-    if (visited) QMetaObject::invokeMethod(link,[l=link]{l->leave();});
+    const bool visited=(link && hosting) || (participants && participants->saved());
+    if (link && hosting) QMetaObject::invokeMethod(link,[l=link]{l->leave();});
+    if (participants) participants->leave();
     Handover::giveSecrets();
     // A held copy only goes back to its place. There is nothing new to watch.
     Handover::arm(updates->where(),updates->release().version,!isVisible(),!updates->where().held);

@@ -163,11 +163,11 @@ L'app parla 22 lingue e segue quella del sistema.
 - [Confronto con TeamViewer, AnyDesk, Parsec e RustDesk](https://fluxdeskk.github.io/compare/)
 - [Usare un server proprio](https://fluxdeskk.github.io/docs/self-hosted-server/)
 - [Risolvere un problema](https://fluxdeskk.github.io/docs/troubleshooting/)
-- [Guida desktop](../../guides/desktop.md) · [Guida Teams](../../guides/teams.md)
+- [Guida desktop](../../guides/desktop.md) · [Guida Teams](../../guides/teams.md) · [Tailscale](../../guides/tailscale.md)
 
-## Stato della 1.0.1
+## Stato della 1.0.2
 
-Windows è il sistema più testato. La condivisione di un computer Mac o Linux e il visualizzatore Android sono in anteprima. Consulta i [pacchetti](../../guides/distribution.md) oppure [compilalo da te](../../guides/desktop.md#build-from-source).
+Windows è il sistema più testato. La condivisione di un computer Mac o Linux e l’app Android sono in anteprima. Consulta i [pacchetti](../../guides/distribution.md) oppure [compilalo da te](../../guides/desktop.md#build-from-source).
 
 ## Licenza
 

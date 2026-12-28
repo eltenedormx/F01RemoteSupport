@@ -1,6 +1,7 @@
 #pragma once
 #include "model.h"
 #include <QByteArray>
+#include <QHostAddress>
 #include <QList>
 #include <QObject>
 #include <atomic>
@@ -23,6 +24,12 @@ struct Code {
     static QString grouped(const QString &digits); // "4821 0937 5516"
     // For the person who types: more to come, a slip, or nothing to say.
     static QString trouble(const QString &digits);
+    // Whether what someone typed for an address can be right: a password or the
+    // code that the other computer shows. Without all six digits of the
+    // authenticator app beside it, it would count as a wrong password there.
+    static bool complete(const QString &typed,bool showsCode,bool wantsSecond,const QString &second) {
+        return !typed.isEmpty() && (!wantsSecond || (showsCode && valid(digits(typed))) || digits(second).size()==6);
+    }
     static qint64 day();
     // Today and the day whose border is nearer, as clocks can differ.
     static QList<qint64> days(qint64 seconds);
@@ -43,7 +50,7 @@ signals:
     void failed(); // Nobody can find the code.
 private:
     void open(const QByteArray &secret);
-    void answerNearby();
+    void answerNearby(QUdpSocket *from,bool six);
     const QString digits;
     const RelayAccess relays;
     void *desk=nullptr;
@@ -58,7 +65,9 @@ public:
     Q_ENUM(Problem)
     explicit CodeSearch(QObject *parent=nullptr):QObject(parent) {}
     ~CodeSearch() override {cancel();}
-    void start(const QString &digits,RelayAccess relays);
+    // `also`: computers to ask besides everyone on our networks, such as the
+    // address someone typed or those on Tailscale.
+    void start(const QString &digits,RelayAccess relays,const QList<QHostAddress> &also={});
     void cancel();
 signals:
     void found(QString invitation);

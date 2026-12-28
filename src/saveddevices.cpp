@@ -1,15 +1,22 @@
 #include "saveddevices.h"
+#include "wake.h"
+#include "webcam.h"
 #include "language.h"
 #include "log.h"
+#include "marks.h"
+#include "places.h"
 #include <QDataStream>
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QHostInfo>
 #include <QMessageAuthenticationCode>
+#include <QSaveFile>
 #include <QSettings>
 #ifdef FLUX_MOBILE
 #include "phone.h"
-#elif defined(Q_OS_MACOS)
+#elif defined(FLUX_LOGIN_AGENT)
 #include "loginwindow.h"
 #endif
 #include <QStandardPaths>
@@ -19,6 +26,8 @@
 #include <openssl/rand.h>
 #include <atomic>
 #include <cerrno>
+#include <functional>
+#include <utility>
 #ifdef Q_OS_WIN
 #include <windows.h>
 #include <dpapi.h>
@@ -58,7 +67,8 @@ QByteArray pairingMessage(const QByteArray &invitation,const QByteArray &info) {
 QString cleanName(QString value) {
     QString name;
     for (QChar c:value.left(64))
-        if (c.isLetterOrNumber() || QString(" ._-").contains(c)) name+=c;
+        if (c.isSpace()) name+=' '; // A line break parts words as well.
+        else if (c.isLetterOrNumber() || QString("._-").contains(c)) name+=c;
     name=name.simplified();
     return name.isEmpty()?tr("Computer"):name;
 }
@@ -68,8 +78,9 @@ QByteArray nameBytes() {
     return name.toUtf8();
 }
 bool validRoutes(const Device &device) {
+    // A name leads there as well, when it is looked up.
     if (device.key.size()!=32 || device.routes.size()>24 || device.routes.size()%6 ||
-        (device.local && device.routes.isEmpty())) return false;
+        (device.local && device.routes.isEmpty() && device.place.isEmpty())) return false;
     for (int i=0;i<device.routes.size();i+=6) {
         const auto *candidate=device.routes.constData()+i;
         if (!QHostAddress(qFromBigEndian<quint32>(candidate)).isPrivateUse() ||
@@ -78,6 +89,8 @@ bool validRoutes(const Device &device) {
     return true;
 }
 QString displayId(const Display &screen) {
+    // The desktop itself chooses which one it is, so that has no place or size.
+    if (screen.portal) return screen.id;
     return screen.id+"|"+screen.name+"|"+screen.hardwareId+QString("|%1,%2,%3,%4,%5,%6")
         .arg(screen.bounds.x()).arg(screen.bounds.y()).arg(screen.bounds.width())
         .arg(screen.bounds.height()).arg(screen.pixels.width()).arg(screen.pixels.height());
@@ -109,8 +122,13 @@ QByteArray grantTag(const Device &d,const QByteArray &key) {
           <<qint32(d.duration)<<qint32(d.idle)<<(d.watermark.isEmpty()?QStringLiteral(""):d.watermark);
     // Later permissions only change the message when they are granted, so that
     // earlier grants stay valid.
-    if (d.gamepads || d.privacy || d.displayChanges || d.powerControls)
-        stream<<quint8(int(d.gamepads)|int(d.privacy)<<1|int(d.displayChanges)<<2|int(d.powerControls)<<3);
+    // The clipboard is the other way around: it was always shared before.
+    if (const int more=int(d.gamepads)|int(d.privacy)<<1|int(d.displayChanges)<<2|int(d.powerControls)<<3|int(!d.clipboard)<<4|
+                       int(d.everyDisplay)<<5|int(d.byItself)<<6) stream<<quint8(more);
+    if (d.until) stream<<d.until;
+    // No grant without these has the same length.
+    if (const int later=int(d.terminal)|int(d.recording)<<1|int(d.lockAfter)<<2|int(d.everySession)<<3|int(d.brings)<<4) stream<<quint8(255)<<quint16(later);
+    if (!d.broughtBy.isEmpty()) stream<<quint8(254)<<d.broughtBy;
     return QMessageAuthenticationCode::hash(message,key,QCryptographicHash::Sha256);
 }
 bool write(const QList<Device> &list,bool incoming) {
@@ -124,13 +142,31 @@ bool write(const QList<Device> &list,bool incoming) {
         QVariantMap row{{"name",d.name},{"key",d.key},{"routes",d.routes},{"local",d.local},
             {"control",d.control},{"screens",d.displays},
             {"duration",d.duration},{"idle",d.idle},{"watermark",d.watermark}};
-        if (!incoming && d.shell.size()==32) {row.insert("shell",d.shell);row.insert("account",d.account);}
+        if (!incoming && d.shell.size()==32) {
+            row.insert("shell",d.shell);row.insert("account",d.account);
+            if (d.terminal) row.insert("terminal",true);
+            // Older entries only knew the SSH server.
+            if (!d.sshServer) row.insert("noSshServer",true);
+        }
+        if (!incoming && d.system) row.insert("system",d.system);
+        if (!incoming && !d.cards.isEmpty()) row.insert("cards",d.cards);
+        if (!incoming && !d.place.isEmpty()) row.insert("place",d.place);
+        if (d.until) row.insert("until",d.until);
         if (incoming) {
             row.insert("files",d.files);
             if (d.gamepads) row.insert("gamepads",true);
             if (d.privacy) row.insert("privacy",true);
             if (d.displayChanges) row.insert("displayChanges",true);
             if (d.powerControls) row.insert("powerControls",true);
+            if (!d.clipboard) row.insert("noClipboard",true);
+            if (d.everyDisplay) row.insert("everyDisplay",true);
+            if (d.byItself) row.insert("byItself",true);
+            if (d.terminal) row.insert("terminal",true);
+            if (d.recording) row.insert("recording",true);
+            if (d.lockAfter) row.insert("lockAfter",true);
+            if (d.everySession) row.insert("everySession",true);
+            if (d.brings) row.insert("brings",true);
+            if (!d.broughtBy.isEmpty()) row.insert("broughtBy",d.broughtBy);
             const auto tag=grantTag(d,key);
             if (tag.size()!=32) return false;
             row.insert("grantTag",tag);
@@ -143,7 +179,7 @@ bool write(const QList<Device> &list,bool incoming) {
     if (prefs.status()!=QSettings::NoError)
         qCWarning(lcAccess).noquote()<<QString("Could not save the %1 to %2: settings error %3.")
             .arg(incoming?"allowed devices":"recent computers",prefs.fileName()).arg(int(prefs.status()));
-#if defined(Q_OS_MACOS) && !defined(FLUX_MOBILE)
+#ifdef FLUX_LOGIN_AGENT
     // A device or permission taken away here is taken away at the login window too.
     if (incoming && prefs.status()==QSettings::NoError && !LoginWindow::publish(list)) {
         const int error=errno;
@@ -175,6 +211,8 @@ void collapse(QList<Device> &rows) {
 }
 }
 
+QByteArray ownLabel() {return nameBytes();}
+QString cleaned(const QString &name) {return cleanName(name);}
 QByteArray seed(Identity role,bool create) {
     // The roles never share a key. A LAN-only grant cannot be
     // used on the internet listener, even if both have the same owner.
@@ -244,6 +282,63 @@ QByteArray seed(Identity role,bool create) {
 #endif
     return secret;
 }
+#ifdef Q_OS_WIN
+QByteArray kept(const QString &name) {
+    QSettings prefs;
+    prefs.setFallbacksEnabled(false);
+    auto data=prefs.value(name).toByteArray();
+    DATA_BLOB blob{DWORD(data.size()),reinterpret_cast<BYTE *>(data.data())},plain{};
+    if (data.isEmpty() || data.size()>65536) return {};
+    if (!CryptUnprotectData(&blob,nullptr,nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&plain)) {
+        qCWarning(lcAccess).noquote()<<"Could not unprotect"<<name+":"<<Log::systemError(GetLastError());
+        return {};
+    }
+    const QByteArray result(reinterpret_cast<const char *>(plain.pbData),plain.cbData);
+    SecureZeroMemory(plain.pbData,plain.cbData);
+    LocalFree(plain.pbData);
+    return result;
+}
+bool keep(const QString &name,const QByteArray &data) {
+    QSettings prefs;
+    if (data.isEmpty()) prefs.remove(name);
+    else {
+        DATA_BLOB plain{DWORD(data.size()),reinterpret_cast<BYTE *>(const_cast<char *>(data.constData()))},result{};
+        if (!CryptProtectData(&plain,L"F01Remote saved devices",nullptr,nullptr,nullptr,CRYPTPROTECT_UI_FORBIDDEN,&result)) {
+            qCWarning(lcAccess).noquote()<<"Could not protect"<<name+":"<<Log::systemError(GetLastError());
+            return false;
+        }
+        prefs.setValue(name,QByteArray(reinterpret_cast<const char *>(result.pbData),result.cbData));
+        LocalFree(result.pbData);
+    }
+    prefs.sync();
+    return prefs.status()==QSettings::NoError;
+}
+#else
+QByteArray kept(const QString &name) {
+    const auto path=QFile::encodeName(QDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation)).filePath(name));
+    const int fd=::open(path.constData(),O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_NONBLOCK);
+    if (fd<0) return {};
+    struct stat st{};
+    QByteArray data;
+    if (::fstat(fd,&st)==0 && S_ISREG(st.st_mode) && st.st_uid==::geteuid() && !(st.st_mode&0077) && st.st_size>0 && st.st_size<=65536) {
+        data.resize(st.st_size);
+        if (::read(fd,data.data(),size_t(data.size()))!=st.st_size) data.clear();
+    } else qCWarning(lcAccess).noquote()<<QFile::decodeName(path)<<"is not a private file of this user, so it is not used.";
+    ::close(fd);
+    return data;
+}
+bool keep(const QString &name,const QByteArray &data) {
+    const QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation));
+    const auto path=dir.filePath(name);
+    if (data.isEmpty()) return !QFile::exists(path) || QFile::remove(path);
+    // Nobody else may read it, not even while it is being written.
+    QSaveFile file(path);
+    const bool ok=dir.mkpath(QFileInfo(path).path()) && file.open(QIODevice::WriteOnly) &&
+        file.setPermissions(QFile::ReadOwner|QFile::WriteOwner) && file.write(data)==data.size() && file.commit();
+    if (!ok) qCWarning(lcAccess).noquote()<<"Could not write"<<path+":"<<file.errorString();
+    return ok;
+}
+#endif
 QByteArray viewerSecret(const QByteArray &root,const QByteArray &hostKey) {
     // A relay keeps only one active connection per endpoint identity.
     // Scope the viewer identity to a host so parallel sessions do not
@@ -298,13 +393,7 @@ QByteArray hostInfo(const QByteArray &key,bool local,const QList<QHostAddress> &
     if (key.size()!=32) return QByteArray(1,0)+nameBytes();
     QByteArray data=key;
     // Never add an interface that was absent from the approved invitation.
-    for (const auto &ip:addresses) {
-        if (data.size()>=56 || ip.protocol()!=QAbstractSocket::IPv4Protocol || !ip.isPrivateUse()) continue;
-        char route[6];
-        qToBigEndian(ip.toIPv4Address(),route);
-        qToBigEndian(port(key),route+4);
-        data.append(route,6);
-    }
+    for (const auto &ip:addresses) if (data.size()<56) data+=Places::told(ip,port(key));
     QByteArray result;
     result.append(char(local?2:1)).append(char(data.size())).append(data).append(nameBytes());
     return result;
@@ -324,7 +413,7 @@ Device fromViewer(const QByteArray &info,const QByteArray &invitation,bool local
         return {};
     }
     for (const auto &screen:cfg.screens) {
-        if (screen.portal || screen.id.isEmpty()) return {};
+        if (screen.id.isEmpty() || (screen.portal && screen.virtualScreen)) return {};
         device.displays.append(displayId(screen));
     }
     device.name=cleanName(QString::fromUtf8(identity.mid(32)));
@@ -332,11 +421,14 @@ Device fromViewer(const QByteArray &info,const QByteArray &invitation,bool local
     device.local=local;
     device.control=cfg.control;
     device.files=cfg.options.tools&Files;
+    device.clipboard=cfg.options.tools&Clipboard;
     device.gamepads=cfg.gamepads;
     device.privacy=cfg.privacy && cfg.control;
     device.duration=cfg.options.durationSeconds;
     device.idle=cfg.options.idleSeconds;
     device.watermark=cfg.options.watermark;
+    // Being recorded is agreed to for one visit. For all of them it takes a choice of its own.
+    device.lockAfter=cfg.lockAfter;
     return device;
 }
 Device fromHost(const QByteArray &info) {
@@ -360,23 +452,29 @@ Device fromHost(const QByteArray &info) {
     return device;
 }
 bool Device::settle(Config &cfg,const QVector<Display> &available) const {
-    if (!control || displays.isEmpty()) return false;
+    if (!control || everyDisplay || displays.isEmpty()) return false;
     // As many as before, those that are still there first and then the main one.
     QVector<Display> chosen;
     for (const auto &id:displays) for (const auto &d:available)
-        if (!d.portal && displayId(d)==id && std::none_of(chosen.begin(),chosen.end(),[&](const Display &c){return c.id==d.id;})) chosen.append(d);
+        if (displayId(d)==id && std::none_of(chosen.begin(),chosen.end(),[&](const Display &c){return c.id==d.id;})) chosen.append(d);
     for (const auto &d:available)
-        if (!d.portal && chosen.size()<displays.size() && std::none_of(chosen.begin(),chosen.end(),[&](const Display &c){return c.id==d.id;})) chosen.append(d);
+        if (chosen.size()<displays.size() && std::none_of(chosen.begin(),chosen.end(),[&](const Display &c){return c.id==d.id;})) chosen.append(d);
     auto stand=*this;
     stand.displays.clear();
     for (const auto &d:std::as_const(chosen)) stand.displays.append(displayId(d));
     return stand.restore(cfg,available);
 }
 bool Device::restore(Config &cfg,const QVector<Display> &available) const {
-    if (key.size()!=32 || displays.isEmpty() || duration<0 || idle<0) return false;
+    if (key.size()!=32 || (displays.isEmpty() && !everyDisplay) || duration<0 || idle<0) return false;
     Config restored;
-    for (const auto &id:displays) {
-        auto found=std::find_if(available.begin(),available.end(),[&](const Display &d){return !d.portal && displayId(d)==id;});
+    if (everyDisplay) for (const auto &d:available) {
+        // The main one comes first, and what does not fit is left out.
+        if (!supported(d.pixels) || restored.screens.size()==maxDisplays) continue;
+        restored.screens.append(d);
+        if (!restored.supportedDisplays()) restored.screens.removeLast();
+    }
+    for (const auto &id:everyDisplay?QStringList():displays) {
+        auto found=std::find_if(available.begin(),available.end(),[&](const Display &d){return displayId(d)==id;});
         if (found==available.end())
             found=std::find_if(available.begin(),available.end(),[&](const Display &d){return !d.portal && anywhere(displayId(d))==anywhere(id);});
         if (found==available.end()) {
@@ -397,26 +495,41 @@ bool Device::restore(Config &cfg,const QVector<Display> &available) const {
     restored.control=control;
     restored.gamepads=gamepads;
     restored.privacy=privacy && control;
-    // Only the explicitly approved file tool follows this device, and the
-    // clipboard, which every session shares. Never copy the current Share
-    // page or the rest of a previous tool mask.
-    restored.options.tools=(files?Files:0)|Clipboard;
+    // Only the tools that were approved for this device follow it. Never copy
+    // the current Share page or the rest of a previous tool mask.
+    restored.options.tools=(files?Files:0)|(clipboard?Clipboard:0)|(recording?Recording:0);
+    restored.lockAfter=lockAfter;
     restored.options.durationSeconds=duration;
     restored.options.idleSeconds=idle;
     restored.options.watermark=watermark;
+    lending::allow(restored);
     cfg=std::move(restored);
     return true;
 }
+const QString outList=QStringLiteral("reconnect/taken-out");
+static QString outName(const QByteArray &key) {return QString::fromLatin1(key.left(16).toHex());}
+static void noteOut(const QList<QByteArray> &keys,bool out) {
+    QSettings prefs;
+    auto names=prefs.value(outList).toStringList();
+    const auto before=names;
+    for (const auto &key:keys) if (key.size()==32) {names.removeAll(outName(key));if (out) names.prepend(outName(key));}
+    if (names!=before) prefs.setValue(outList,names.mid(0,500));
+}
+// Everyone who may come in is listed and listened for. The computers of someone who looks after many are only a list.
+static qsizetype most(bool incoming) {return incoming?32:200;}
 QList<Device> devices(bool incoming) {
     QList<Device> result;
     QSettings prefs;
     prefs.setFallbacksEnabled(false);
-    prefs.sync();
+#ifndef Q_OS_WIN
+    prefs.sync(); // Windows reads the registry anyway, and this would write it to the disk.
+#endif
     if (prefs.status()!=QSettings::NoError) return {};
     const auto rows=prefs.value(group(incoming)).toList();
     if (rows.isEmpty()) return {};
     const auto key=incoming?seed(Identity::GrantIntegrity):QByteArray();
     int seen=0;
+    const auto now=QDateTime::currentSecsSinceEpoch();
     for (const auto &item:rows) {
         ++seen;
         auto v=item.toMap();
@@ -435,6 +548,16 @@ QList<Device> devices(bool incoming) {
         d.privacy=granted("privacy");
         d.displayChanges=granted("displayChanges");
         d.powerControls=granted("powerControls");
+        d.clipboard=!granted("noClipboard");
+        d.everyDisplay=granted("everyDisplay");
+        d.byItself=granted("byItself");
+        d.terminal=granted("terminal");
+        d.recording=granted("recording");
+        d.lockAfter=granted("lockAfter");
+        d.everySession=granted("everySession");
+        d.brings=granted("brings");
+        if (incoming) d.broughtBy=v.value("broughtBy").toByteArray().left(32);
+        d.until=v.value("until").toLongLong();
         d.displays=v.value("screens").toStringList();
         d.duration=v.value("duration").toInt();
         d.idle=v.value("idle").toInt();
@@ -442,8 +565,15 @@ QList<Device> devices(bool incoming) {
         if (!incoming) {
             d.shell=v.value("shell").toByteArray();d.account=v.value("account").toString().left(64);
             if (d.shell.size()!=32) d.shell.clear();
+            d.terminal=!d.shell.isEmpty() && v.value("terminal").toBool();
+            d.sshServer=!d.shell.isEmpty() && !v.value("noSshServer").toBool();
+            d.system=qBound(0,v.value("system").toInt(),3);
+            if (const auto cards=v.value("cards").toByteArray();Wake::unpack(cards)) d.cards=cards;
+            if (const auto place=Places::typed(v.value("place").toString())) d.place=place->text();
+            // The computer stays in the list, but it asks again who comes.
+            if (d.until && d.until<=now) {d.key.clear();d.routes.clear();d.shell.clear();d.terminal=d.sshServer=false;d.until=0;}
         }
-        if (incoming && (d.key.size()!=32 || d.displays.isEmpty())) continue;
+        if (incoming && (d.key.size()!=32 || (d.displays.isEmpty() && !d.everyDisplay))) continue;
         if (incoming) {
             if (key.isEmpty()) {
                 // Pre-upgrade grants did not include files. A missing key
@@ -454,11 +584,12 @@ QList<Device> devices(bool incoming) {
                 const auto expected=grantTag(d,key);
                 if (tag.size()!=32 || expected.size()!=32 || CRYPTO_memcmp(tag.constData(),expected.constData(),32)!=0) continue;
             }
+            if (d.until && d.until<=now) {--seen;continue;}
         }
         if (!incoming && !d.key.isEmpty() && !validRoutes(d)) continue;
         if (!d.key.isEmpty() && d.key.size()!=32) continue;
         result.append(d);
-        if (result.size()==32) break;
+        if (result.size()==most(incoming)) break;
     }
     // The lists are read often. A change in what was left out is noted once.
     static std::atomic<int> left[2]{};
@@ -472,8 +603,35 @@ QList<Device> devices(bool incoming) {
 bool setShell(const QByteArray &key,const QByteArray &shell,const QString &account) {
     auto rows=devices(false);
     for (auto &entry:rows) if (key.size()==32 && entry.key==key) {
-        if (entry.shell==shell && entry.account==account) return true;
-        entry.shell=shell;entry.account=account;
+        const bool there=shell.size()==32;
+        if (entry.shell==shell && entry.account==account && entry.sshServer==there) return true;
+        if (entry.shell!=shell) entry.terminal=false; // Another door.
+        entry.shell=shell;entry.account=account;entry.sshServer=there;
+        return write(rows,false);
+    }
+    return false;
+}
+bool setOwnShell(const QByteArray &key,const QByteArray &shell,const QString &account,int system) {
+    auto rows=devices(false);
+    for (auto &entry:rows) if (key.size()==32 && entry.key==key) {
+        auto next=entry;
+        next.terminal=shell.size()==32;
+        if (system) next.system=system;
+        if (next.terminal) {
+            if (next.shell!=shell) next.sshServer=false;
+            next.shell=shell;next.account=account;
+        }
+        if (next.terminal==entry.terminal && next.system==entry.system && next.shell==entry.shell && next.account==entry.account) return true;
+        entry=next;
+        return write(rows,false);
+    }
+    return false;
+}
+bool setCards(const QByteArray &key,const QByteArray &cards) {
+    auto rows=devices(false);
+    for (auto &entry:rows) if (key.size()==32 && entry.key==key) {
+        if (entry.cards==cards) return true;
+        entry.cards=cards;
         return write(rows,false);
     }
     return false;
@@ -481,53 +639,143 @@ bool setShell(const QByteArray &key,const QByteArray &shell,const QString &accou
 bool save(const Device &given,bool incoming) {
     auto d=given;
     // A new invitation says nothing about SSH, so what is known stays.
-    if (!incoming && d.shell.isEmpty() && !d.key.isEmpty())
-        for (const auto &old:devices(false)) if (old.key==d.key) {d.shell=old.shell;d.account=old.account;}
-    if (d.name.isEmpty() || (incoming && (d.key.size()!=32 || d.displays.isEmpty()))) return false;
+    if (!incoming && !d.key.isEmpty()) for (const auto &old:devices(false)) if (old.key==d.key) {
+        if (d.shell.isEmpty()) {d.shell=old.shell;d.account=old.account;d.terminal=old.terminal;d.sshServer=old.sshServer;}
+        if (!d.system) d.system=old.system;
+        if (d.cards.isEmpty()) d.cards=old.cards;
+        if (d.place.isEmpty()) d.place=old.place;
+    }
+    if (d.name.isEmpty() || (incoming && (d.key.size()!=32 || (d.displays.isEmpty() && !d.everyDisplay)))) return false;
     if (!incoming && !d.key.isEmpty() && !validRoutes(d)) return false;
     auto rows=devices(incoming);
     rows.removeIf([&](const Device &old){return same(old,d) || (old.key.isEmpty() && old.name==d.name);});
-    if (rows.size()>=32 && incoming) return false;
+    if (incoming && rows.size()>=most(incoming)) {
+        // Whoever knows the password comes back. Someone's own choices stay.
+        const auto oldest=std::find_if(rows.crbegin(),rows.crend(),[](const Device &old){return old.byItself;});
+        if (oldest==rows.crend()) return false;
+        rows.removeAt(rows.size()-1-(oldest-rows.crbegin()));
+    }
     rows.prepend(d);
+    if (incoming && d.broughtBy.isEmpty() && !d.byItself) noteOut({d.key},false);
     if (!incoming) collapse(rows);
-    if (rows.size()>32) rows.removeLast();
+    while (rows.size()>most(incoming)) rows.removeLast();
     return write(rows,incoming);
 }
-// Off by default. Read again so a stale window cannot bring back a removed grant.
-bool setHostControls(const Device &d,bool displayChanges,bool powerControls) {
+// Read again so a stale window or session cannot bring back a removed grant.
+// Whether the device was there, and then whether the change was saved.
+static std::pair<bool,bool> change(const Device &d,const std::function<bool(Device &)> &how) {
     auto rows=devices(true);
-    bool found=false;
-    for (auto &entry:rows) if (same(entry,d) && entry.local==d.local) {
+    bool found=false,changed=false;
+    for (auto &entry:rows) if (same(entry,d) && entry.local==d.local) {found=true;changed=how(entry) || changed;}
+    return {found,!changed || write(rows,true)};
+}
+// Off by default.
+bool setHostControls(const Device &d,bool displayChanges,bool powerControls) {
+    const auto [found,saved]=change(d,[&](Device &entry){
         entry.displayChanges=displayChanges;entry.powerControls=powerControls;
-        found=true;
-    }
-    return found && write(rows,true);
+        return true;
+    });
+    return found && saved;
+}
+bool setClipboard(const Device &d,bool on) {return permit(d,&Device::clipboard,on);}
+bool permit(const Device &d,bool Device::*what,bool on) {
+    const auto [found,saved]=change(d,[&](Device &entry){return std::exchange(entry.*what,on)!=on;});
+    return found && saved;
 }
 bool revokeFiles(const Device &d) {
-    // Read again so a stale session cannot recreate a removed grant.
+    return change(d,[](Device &entry){return std::exchange(entry.files,false);}).second;
+}
+bool revokeTools(const Device &d) {
+    return change(d,[](Device &entry){
+        const bool files=std::exchange(entry.files,false),clipboard=std::exchange(entry.clipboard,false),recording=std::exchange(entry.recording,false);
+        return files || clipboard || recording;
+    }).second;
+}
+bool endRecording(const QByteArray &key) {
     auto rows=devices(true);
     bool changed=false;
-    for (auto &entry:rows) if (same(entry,d) && entry.local==d.local && entry.files) {
-        entry.files=false;
-        changed=true;
+    for (auto &entry:rows) if (!key.isEmpty() && entry.key==key) changed=std::exchange(entry.recording,false) || changed;
+    return !changed || write(rows,true);
+}
+bool welcome(const Device &d) {
+    auto next=d;
+    for (const auto &known:devices(true)) if (same(known,d)) {
+        if (!known.byItself) return true;
+        next.recording=next.recording && known.recording; // Someone here ended that for this one.
+    }
+    return save(next,true);
+}
+bool foundAt(const Device &d) {
+    auto rows=devices(false);
+    bool changed=false;
+    for (auto &entry:rows) if (!d.key.isEmpty() && same(entry,d) && entry.place!=d.place) {entry.place=d.place;changed=true;}
+    return !changed || write(rows,false);
+}
+int removeByItself() {
+    auto rows=devices(true);
+    const auto count=rows.removeIf([](const Device &d){return d.byItself;});
+    return !count || write(rows,true)?int(count):-1;
+}
+bool permitByItself(const Device &like,const Device &before) {
+    auto rows=devices(true);
+    bool changed=false;
+    for (auto &d:rows) if (d.byItself) {
+        for (auto may:{&Device::control,&Device::clipboard,&Device::files,&Device::gamepads,&Device::privacy,&Device::displayChanges,&Device::powerControls,
+                         &Device::terminal,&Device::recording,&Device::lockAfter}) {
+            const bool next=like.*may && (like.*may!=before.*may || d.*may);
+            changed=changed || d.*may!=next;
+            d.*may=next;
+        }
     }
     return !changed || write(rows,true);
 }
-static QString nickname(const QByteArray &key) {return "computerNames/"+QString::fromLatin1(key.left(12).toHex());}
+static void lasts(const Device &d,bool incoming,qint64 seconds) {
+    auto rows=devices(incoming);
+    bool changed=false;
+    for (auto &entry:rows) if (!d.key.isEmpty() && same(entry,d) && entry.until) {
+        entry.until=QDateTime::currentSecsSinceEpoch()+seconds;changed=true;
+    }
+    if (changed) write(rows,incoming);
+}
+// A week, for a program that ended before it could note the end of the visit.
+void visitBegins(const Device &d,bool incoming) {lasts(d,incoming,7*86400);}
+void visitEnds(const Device &d,bool incoming) {lasts(d,incoming,comeBackSeconds);}
+void settleVisits() {
+    const auto soon=QDateTime::currentSecsSinceEpoch()+comeBackSeconds;
+    for (const bool incoming:{false,true}) {
+        auto rows=devices(incoming);
+        bool changed=false;
+        for (auto &entry:rows) if (entry.until>soon) {entry.until=soon;changed=true;}
+        if (changed) write(rows,incoming);
+    }
+}
 QString nameOf(const Device &device) {
-    if (device.key.size()!=32) return device.name;
-    const auto name=QSettings().value(nickname(device.key)).toString();
-    return name.trimmed().isEmpty()?device.name:cleanName(name);
+    const auto name=Mark::of(device.key).name;
+    return name.isEmpty()?device.name:name;
 }
 void setNickname(const QByteArray &key,const QString &name) {
-    if (key.size()!=32) return;
-    if (name.trimmed().isEmpty()) QSettings().remove(nickname(key));
-    else QSettings().setValue(nickname(key),cleanName(name));
+    auto mark=Mark::of(key);
+    mark.name=name;
+    Mark::set(key,mark);
 }
 bool remove(const Device &d,bool incoming) {
-    if (!incoming) setNickname(d.key,{});
-    auto rows=devices(incoming);
+    if (incoming) return !takeOut(d).isEmpty();
+    Mark::forget(d.key);
+    auto rows=devices(false);
     rows.removeIf([&](const Device &old){return same(old,d);});
-    return write(rows,incoming);
+    return write(rows,false);
 }
+QList<QByteArray> takeOut(const Device &d) {
+    QList<QByteArray> gone{d.key};
+    auto rows=devices(true);
+    rows.removeIf([&](const Device &old){
+        const bool brought=d.key.size()==32 && old.broughtBy==d.key;
+        if (brought) gone.append(old.key);
+        return brought || same(old,d);
+    });
+    if (!write(rows,true)) return {};
+    noteOut(gone,true);
+    return gone;
+}
+bool takenOut(const QByteArray &key) {return key.size()==32 && QSettings().value(outList).toStringList().contains(outName(key));}
 }

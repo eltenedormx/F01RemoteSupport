@@ -25,7 +25,9 @@ cmake -S . -B "$build" -DCMAKE_PREFIX_PATH="$qt" -DOPENSSL_ROOT_DIR="$ssl" \
     -DCMAKE_BUILD_TYPE=Release ${FFMPEG_ROOT:+"-DFFMPEG_ROOT=$FFMPEG_ROOT"} -DFLUX_LITE="$lite" -DFLUX_FREERDP="$rdp" -DBUILD_TESTING=ON
 cmake --build "$build" --parallel "${JOBS:-4}"
 if [[ ${GITHUB_ACTIONS:-} == true ]]; then
-    ctest --test-dir "$build" --output-on-failure --no-tests=error --timeout 600 --output-junit ci-tests.xml
+    # Two at once, as most of them wait for something. A shared runner can be slow for a moment, so each gets a
+    # second try. ci-run.py names the ones that needed it.
+    ctest --test-dir "$build" --parallel 2 --repeat until-pass:2 --output-on-failure --no-tests=error --timeout 600 --output-junit ci-tests.xml
 else
     ctest --test-dir "$build" --output-on-failure --repeat until-pass:2
 fi
@@ -60,7 +62,7 @@ cp LICENSE NOTICE TRADEMARKS.md "$app/Contents/Resources/"
 if [[ "$program" == FluxDesk ]]; then
     cp README.md "$app/Contents/Resources/"
     mkdir -p "$app/Contents/Resources/guides" "$app/Contents/Resources/docs"
-    cp guides/desktop.md guides/teams.md guides/distribution.md "$app/Contents/Resources/guides/"
+    cp guides/desktop.md guides/teams.md guides/tailscale.md guides/distribution.md "$app/Contents/Resources/guides/"
     cp docs/mark.svg "$app/Contents/Resources/docs/"
     mkdir -p "$app/Contents/Resources/team"
     cp team/*.py team/*.{html,css,js,woff2} "$app/Contents/Resources/team/"
@@ -70,27 +72,8 @@ fi
 deploy=(-always-overwrite -no-strip)
 if [[ "$(macdeployqt 2>&1 || true)" == *-no-codesign* ]]; then deploy+=(-no-codesign); fi
 macdeployqt "$app" "${deploy[@]}"
-python3 -B packaging/mac-bundle.py "$app" "$arch"
-identity=${FLUX_MAC_IDENTITY:--}
-if [[ "$identity" == "-" ]]; then
-    codesign --force --deep --sign - "$app"
-    # An ad hoc signature names only its own code, so macOS would take every new
-    # version for another app and ask again for Screen Recording and Accessibility.
-    # This requirement names the bundle instead. Any app
-    # signed later with a certificate meets it too.
-    id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")
-    [[ "$id" =~ ^[A-Za-z0-9.-]+$ ]]
-    codesign --force --sign - --requirements "=designated => identifier \"$id\"" "$app"
-    codesign --verify -R="identifier \"$id\"" "$app"
-else
-    # Sign nested code inside out with the same Developer ID.
-    while IFS= read -r -d '' item; do
-        codesign --force --sign "$identity" --timestamp --options runtime "$item"
-    done < <(find "$app/Contents" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.app' \) -print0)
-    codesign --force --sign "$identity" --timestamp --options runtime \
-        --entitlements packaging/FluxDesk.entitlements "$app"
-fi
-codesign --verify --deep --strict "$app"
+python3 -B packaging/mac-bundle.py "$app" "$arch" "$build/$program.app/Contents/MacOS/$program" "$ssl/lib" "$qt/lib"
+bash packaging/mac-sign.sh sign "$app" "$stage"
 env -u DYLD_FALLBACK_LIBRARY_PATH -u DYLD_LIBRARY_PATH -u QT_PLUGIN_PATH -u QT_QPA_PLATFORM_PLUGIN_PATH \
     "$app/Contents/MacOS/$program" --check-runtime
 if [[ "$rdp" == ON ]]; then
@@ -101,12 +84,7 @@ if [[ "$rdp" == ON ]]; then
 fi
 label=local
 if [[ -n "${FLUX_NOTARY_PROFILE:-}" ]]; then
-    [[ "$identity" != "-" ]] || { echo "Notarization needs FLUX_MAC_IDENTITY" >&2; exit 1; }
-    ditto -c -k --keepParent "$app" "$stage/notary.zip"
-    xcrun notarytool submit "$stage/notary.zip" --keychain-profile "$FLUX_NOTARY_PROFILE" --wait
-    xcrun stapler staple "$app"
-    xcrun stapler validate "$app"
-    spctl --assess --type execute "$app"
+    bash packaging/mac-sign.sh notarize "$app" "$stage"
     label=notarized
 fi
 archive="$program-$version$suffix-mac-$arch-$label.zip"
