@@ -52,14 +52,14 @@ jobs:
         id: vcpkg
         with:
           path: ${{ runner.temp }}/vcpkg-cache
-          key: vcpkg-${{ matrix.target == 'arm64' && 'windows-11-arm' || 'windows-2022' }}-${{ env.CACHE_IMAGE }}-${{ env.VCToolsVersion }}
+          key: vcpkg-zlib-${{ matrix.target == 'arm64' && 'windows-11-arm' || 'windows-2022' }}-${{ env.CACHE_IMAGE }}-${{ env.VCToolsVersion }}
       - name: Prepare native tools
         run: |
           rustup default stable-${{ matrix.target == 'arm64' && 'aarch64' || 'x86_64' }}-pc-windows-msvc
           if ($LASTEXITCODE) {throw 'Rust installation failed'}
           $env:VCPKG_DEFAULT_BINARY_CACHE=Join-Path $env:RUNNER_TEMP 'vcpkg-cache'
           New-Item -ItemType Directory -Force $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
-          vcpkg install openssl:${{ matrix.target }}-windows
+          vcpkg install openssl:${{ matrix.target }}-windows zlib:${{ matrix.target }}-windows
       - name: Save OpenSSL for subsequent builds
         if: steps.vcpkg.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
